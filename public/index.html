@@ -210,7 +210,7 @@ table.tb tfoot td{padding:13px 12px;font-weight:600;background:var(--cell)}
 .wv-l{display:flex;flex-direction:column;min-width:0}
 .wv-l .k{font-size:14px;color:var(--txt-2)}
 .wv-n{display:flex;align-items:baseline;gap:7px;white-space:nowrap;margin-top:2px}
-.wv-n .vl{font-size:clamp(34px,3.5vw,46px);font-weight:700;letter-spacing:-.045em;line-height:1.15;font-variant-numeric:tabular-nums}
+.wv-n .vl{font-size:clamp(34px,3.5vw,46px);font-weight:700;letter-spacing:-.045em;line-height:1.15;}
 .wv-n small{font-size:20px;font-weight:600;color:var(--txt-2)}
 .wv-n.neg .vl{color:var(--red)}
 .wv-s{margin:4px 0 0;font-size:14px;color:var(--txt-2)}
@@ -709,6 +709,193 @@ table.ts tr.sum td{border-top:1px solid var(--line);height:40px;font-size:12.5px
 .shot table.ts td.cell.ot input{background:var(--v1) !important;color:var(--ink) !important}
 /* Máy rất hẹp: nhường chỗ cho ô chọn tháng, tình trạng lương vẫn ghi ở hàng chỉ số */
 @media(max-width:380px){.ph-r .tag{display:none}}
+/* ================= BIỂU ĐỒ ================= */
+.tip{position:fixed;z-index:9990;left:0;top:0;padding:9px 13px;border-radius:10px;background:#16293b;color:#dbe8f4;font-size:13px;line-height:1.5;pointer-events:none;opacity:0;visibility:hidden;max-width:270px;transition:opacity .12s,visibility .12s;font-variant-numeric:tabular-nums}
+.tip.on{opacity:1;visibility:visible}
+.tip b{display:block;color:#fff;font-weight:600}.tip span{display:block}
+.fig:not(.seen) :is(.card-b,.card-b *){animation-play-state:paused !important}
+.rl{position:relative;display:inline-block}
+.rl-t{position:absolute;left:0;top:0;opacity:0;white-space:nowrap}
+.rl-d{display:flex}
+.rl-d i{position:relative;display:block;height:1.15em;overflow:hidden;font-style:normal}
+.rl-d i::after{content:attr(data-c);visibility:hidden;line-height:1.15}
+.rl-d u{position:absolute;left:-.3em;right:-.3em;top:0;text-align:center;text-decoration:none;transition:transform 1.1s cubic-bezier(.2,.85,.2,1)}
+.rl-d u::before{content:"0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";white-space:pre;display:block;line-height:1.15}
+.rl-d s{text-decoration:none;line-height:1.15}.rl-d s::before{content:attr(data-c)}
+.shot .rl-d{display:none}.shot .rl-t{position:static;opacity:1}
+/* nút gạt */
+.sg{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);padding:3px;border-radius:10px;background:var(--cell)}
+.sg::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/var(--n));border-radius:8px;background:#fff;box-shadow:0 1px 3px rgba(var(--shc),.16);transform:translateX(calc(var(--i)*100%));transition:transform .45s var(--ease)}
+.sg button{position:relative;height:30px;padding:0 13px;font-size:13px;font-weight:500;color:var(--txt-2);white-space:nowrap;transition:color .2s}
+.sg button.on{color:var(--d2);font-weight:600}
+.shot .sg{display:none}
+.modal.huge{max-width:1080px}
+.fig-z{display:flex;margin:0 0 14px}
+.fig-t{margin-top:20px;font-size:13.5px}.fig-t td{padding:8px 12px !important}
+.fig{display:flex;flex-direction:column}.fig > .card-b{flex:1;display:flex;flex-direction:column;justify-content:center}
+.modal .fig{display:block}
+.card-h .card-shot + .card-shot{margin-left:-8px !important}
+.key.kt{justify-content:flex-end;margin:-4px 0 6px}
+.key u{width:11px;height:11px;border-radius:3px;background:#dbe5ee}
+.wv-y .key{margin-left:auto}
+/* dải nước */
+.wq-r{display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline;font-size:14px;color:var(--txt-2);margin-bottom:14px;font-variant-numeric:tabular-nums;min-height:24px}
+.wq-r > b{font-size:16px;font-weight:600;color:var(--txt);min-width:86px;letter-spacing:-.02em}
+.wq-r span{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}.wq-r span b{color:var(--txt);font-weight:600}
+.wq-r i{width:11px;height:11px;border-radius:3px;align-self:center}.wq-r .thu{background:#a5c9ea}.wq-r .chi{background:#2d6ca5}
+.wq-r .ln{width:16px;height:0;border-top:2px dotted #29343f;border-radius:0}
+.wq-p{position:relative;outline-offset:6px;border-radius:6px;touch-action:pan-y;cursor:crosshair;-webkit-tap-highlight-color:transparent}
+.wq-p > s{position:absolute;left:0;right:0;border-top:1px solid var(--line-soft)}
+.wq-p > s em{position:absolute;left:0;top:4px;font-style:normal;font-size:12px;color:var(--txt-3);font-variant-numeric:tabular-nums}
+.wq-s{position:absolute;left:46px;right:0;top:0;bottom:0;border-bottom:1px solid var(--line-2);overflow:hidden}
+.wq-s svg{display:block;position:absolute;left:0;top:0}
+.wq-s .wl{transition:opacity .6s}
+.wq-s .p{animation:fade .6s .7s backwards}
+.wq-n{position:absolute;right:0;top:0;bottom:0;background:var(--wash);border-left:1px dashed var(--line-2);display:grid;place-items:center;font-size:12.5px;color:var(--txt-3)}
+.wq-v{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed rgba(17,27,35,.45);transition:left .28s var(--ease);animation:fade .5s .8s backwards}
+.wq-v i{position:absolute;left:-7px;width:13px;height:13px;margin-top:-6px;border-radius:50%;background:#5a97cf;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(var(--shc),.4);transition:top .28s var(--ease)}
+.wq-v i.chi{background:#1f5484}
+.wq-x{position:relative;height:24px;margin-left:46px;font-size:12.5px;color:var(--txt-3);font-variant-numeric:tabular-nums}
+.wq-x span,.wq-x b{position:absolute;top:7px;transform:translateX(-50%)}
+.wq-x b{color:var(--txt);font-weight:700;transition:left .28s var(--ease)}
+/* đường nhỏ */
+.spk{position:relative;height:40px;margin-top:10px;padding-right:6px}
+.spk svg{display:block;overflow:visible}
+.spk .sf{animation:fade .8s .35s backwards}
+.spk .sl{stroke-linejoin:round;animation:wipe 1.1s var(--ease) backwards}
+@keyframes wipe{from{clip-path:inset(-10px 100% -10px 0)}to{clip-path:inset(-10px -10px -10px 0)}}
+.spk i{position:absolute;right:1px;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--d);border:2px solid #fff;box-shadow:0 0 0 1px var(--d);animation:dotIn .4s .75s var(--ease) backwards}
+@keyframes dotIn{from{transform:scale(0)}}
+/* nửa vòng */
+.gg-a{position:relative;width:min(100%,290px);margin:0 auto}
+.gg-a svg{display:block}
+.gg .ga{transition:stroke-dasharray 1s var(--ease);animation:arcIn 1.2s var(--ease) backwards}
+@keyframes arcIn{from{stroke-dasharray:0 400}}
+.gg .gm{animation:fade .4s .9s backwards}
+.gg-n{position:absolute;left:0;right:0;bottom:2px;text-align:center}
+.gg-n b{display:block;font-size:29px;font-weight:700;letter-spacing:-.045em;line-height:1.15;font-variant-numeric:tabular-nums}
+.gg-n small{font-size:13px;color:var(--txt-2)}
+.gg ul{list-style:none;margin:16px 0 0;padding:0}
+.gg li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line-soft);font-size:14px;color:var(--txt-2)}
+.gg li b{font-weight:600;color:var(--txt);font-variant-numeric:tabular-nums}
+/* cột 12 tháng */
+.cols .z i{left:18%;right:18%;border-radius:6px 6px 2px 2px;background:linear-gradient(#97c0e6,#c4dcf2);transition:height .7s var(--ease),bottom .7s var(--ease)}
+.cols .z i.n{background:linear-gradient(#e7a49f,#d6675f);border-radius:2px 2px 6px 6px;opacity:1}
+.cols .on .z i{background:linear-gradient(#2d6ca5,#5a97cf)}.cols .on .z i.n{background:linear-gradient(#d6675f,#b3312a)}
+.cols .z i.e{background:var(--line)}
+.cols .z u{position:absolute;left:10%;width:30%;border-radius:4px 4px 1px 1px;background:#dbe5ee;transform-origin:50% 100%;animation:rise .8s var(--ease) backwards;animation-delay:calc(var(--i)*35ms);transition:height .7s var(--ease),bottom .7s var(--ease)}
+.cols .z u.n{background:#eedcda;transform-origin:50% 0;border-radius:1px 1px 4px 4px}
+.cols .two .z i{left:43%;right:8%}
+.cols em{transition:bottom .7s var(--ease);animation:fade .4s calc(.3s + var(--i)*35ms) backwards}
+/* vách đá */
+.cliff .rock,.cliff .cut{left:9%;right:9%;border-radius:6px 6px 2px 2px;transition:height .7s var(--ease),bottom .7s var(--ease)}
+.cliff .rock{background:#edf4fb;animation-delay:calc(var(--i)*70ms)}
+.cliff .cut{background:linear-gradient(#8dbae2,#b4d2ee);border-radius:6px}
+.cliff .peak .rock{background:linear-gradient(#5a97cf,#97c0e6)}.cliff .end .rock{background:linear-gradient(#1f5484,#3f7fba)}
+.cliff .end.neg .rock{background:linear-gradient(#d6675f,#b3312a);border-radius:2px 2px 6px 6px}
+.cliff u{position:absolute;left:91%;width:18%;border-top:1.5px dashed #9fb4c7;animation:fade .3s calc(.35s + var(--i)*80ms) backwards;transition:bottom .7s var(--ease)}
+.cliff b{transition:bottom .7s var(--ease);animation:fade .4s calc(.3s + var(--i)*80ms) backwards}
+.cliff > div{border-radius:8px;transition:background-color .2s}
+@media(hover:hover){.cliff > div:not(.sea0):hover{background:var(--wash)}}
+.cliff .sea0{border-radius:0}
+/* thanh ngang */
+.bar-fill{background:linear-gradient(90deg,#b9d5ef,#8dbae2);animation-delay:calc(var(--i)*45ms);transition:width .7s var(--ease)}
+.bar-row:first-child .bar-fill{background:linear-gradient(90deg,#78abdb,#2d6ca5)}
+.bar-track u{animation:fade .3s calc(.5s + var(--i)*45ms) backwards;transition:left .7s var(--ease)}
+/* 100 đồng */
+.hd{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center}
+.hd-g{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.hd-g i{aspect-ratio:1;border-radius:6px;animation:cellIn .45s calc(var(--i)*8ms) var(--ease) backwards;transition:opacity .2s}
+@keyframes cellIn{from{opacity:0;transform:scale(.3)}}
+.dim{opacity:.28}
+.lgd{list-style:none;margin:0;padding:0}
+.lgd li{display:grid;grid-template-columns:12px minmax(0,1fr) auto 92px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:14px;transition:opacity .2s;font-variant-numeric:tabular-nums}
+.lgd li:last-child{border:none}
+.lgd i{width:12px;height:12px;border-radius:4px}.lgd span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lgd b{font-weight:600}.lgd small{text-align:right;font-size:13px;color:var(--txt-2)}
+/* vòng */
+.rg-a{position:relative;width:min(100%,232px);margin:0 auto 14px}
+.rg-a svg{display:block}
+.rg .ra{animation:ringIn .9s calc(var(--i)*90ms) var(--ease) backwards;transition:opacity .2s,stroke-dasharray .7s var(--ease)}
+@keyframes ringIn{from{stroke-dasharray:0 600}}
+.rg-n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 48px}
+.rg-n b{font-size:25px;font-weight:700;letter-spacing:-.045em;line-height:1.2;white-space:nowrap}.rg-n small{font-size:12.5px;color:var(--txt-2);line-height:1.3}
+/* khối */
+.tr{position:relative;margin:0 -2px}
+.tr button{position:absolute;padding:2px;animation:cellIn .5s calc(var(--i)*45ms) var(--ease) backwards;transition:left .6s var(--ease),top .6s var(--ease),width .6s var(--ease),height .6s var(--ease)}
+.tr span{display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:9px 11px;border-radius:10px;overflow:hidden;text-align:left;transition:filter .2s}
+.tr button:hover span{filter:brightness(.94)}
+.tr b{font-size:17px;font-weight:700;letter-spacing:-.04em;line-height:1.2}.tr small{font-size:12.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* viên nước */
+.cp{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+.cp > div{text-align:center}
+.cp-b{position:relative;border-radius:99px;overflow:hidden;background:#edf4fb}
+.cp-b i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#a5c9ea,#c4dcf2);transition:height .9s var(--ease);animation:capUp 1.2s calc(var(--i)*70ms) var(--ease) backwards}
+.cp-b i::before{content:"";position:absolute;left:0;width:220%;bottom:calc(100% - 1px);height:8px;background:#a5c9ea;clip-path:polygon(0 100%,0 55%,6% 30%,12% 14%,18% 14%,25% 34%,31% 62%,38% 82%,44% 82%,50% 55%,56% 30%,62% 14%,68% 14%,75% 34%,81% 62%,88% 82%,94% 82%,100% 55%,100% 100%);animation:swell 5s linear infinite}
+@keyframes capUp{from{transform:translateY(112%)}}
+@keyframes swell{to{transform:translateX(-50%)}}
+.cp .mx .cp-b i{background:linear-gradient(#2d6ca5,#5a97cf)}.cp .mx .cp-b i::before{background:#2d6ca5}
+.cp-b b{position:absolute;left:0;right:0;top:50%;margin-top:-.7em;line-height:1.4;font-size:15px;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cp .mx b.wt{color:#fff}
+.cp small{display:block;margin-top:9px;font-size:13px;color:var(--txt-2)}.cp .mx small{color:var(--txt);font-weight:600}
+.shot .cp-b i::before{display:none}
+/* lịch đậm nhạt */
+.ht{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.ht em{font-style:normal;font-size:12px;color:var(--txt-3);text-align:center;padding-bottom:2px}
+.ht i{font-style:normal;height:50px;border-radius:8px;padding:3px 6px;display:flex;flex-direction:column;justify-content:space-between;animation:cellIn .4s calc(var(--i)*14ms) var(--ease) backwards}
+.ht i small{font-size:10.5px;line-height:1.2;opacity:.85}.ht i b{font-size:13px;line-height:1.2;font-weight:600;text-align:right;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ht .no{background:#fff;border:1px dashed var(--line);color:var(--txt-3)}
+.ht.big i{height:58px;padding:6px 9px}.ht.big b{font-size:16px}
+/* ================= TỜ BÁO CÁO ================= */
+.send .card-b{background:var(--cell);border-radius:0 0 var(--r-l) var(--r-l);padding:26px 22px 30px}
+.send .report{background:#fff;max-width:640px;margin:0 auto;max-height:none}
+.paper-w{container-type:inline-size;max-width:794px;margin:0 auto}
+.paper{background:#fff;border-radius:4px;border-top:6px solid var(--d);box-shadow:0 18px 40px -22px rgba(var(--shc),.45),0 0 0 1px var(--line);padding:34px 40px 26px;font-size:13.5px;line-height:1.45;color:var(--txt)}
+.paper header{display:flex;align-items:center;gap:14px}
+.paper header img{width:46px;height:46px;object-fit:contain;border-radius:10px;flex:none}
+.paper header b{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.01em}.paper header span{display:block;font-size:12.5px;color:var(--txt-2)}
+.pp-t{margin-left:auto;text-align:right}
+.pp-t h4{margin:0;font-size:23px;font-weight:700;letter-spacing:-.04em;line-height:1.2;color:var(--d2)}.paper header .pp-t span{font-size:14px}
+.pp-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pp-k > div{padding:12px 14px 13px;border-left:1px solid var(--line)}.pp-k > div:first-child{border-left:none}
+.pp-k span{display:block;font-size:12.5px;color:var(--txt-2)}.pp-k b{display:block;font-size:19px;font-weight:700;letter-spacing:-.045em;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}.pp-k small{display:block;font-size:11.5px;color:var(--txt-2);line-height:1.35}
+.pp-k .hi{background:var(--d2);color:#fff}.pp-k .hi :is(span,small){color:#dbe8f4}.pp-k .neg{background:#a52d26}
+.pp-s{margin:16px 0 0;font-size:14px;color:var(--txt-2)}.pp-s b{color:var(--txt);font-weight:600}
+.paper h5{margin:22px 0 9px;font-size:14.5px;font-weight:700;letter-spacing:-.02em}
+.pp-b{display:flex;gap:2px;height:22px;border-radius:7px;overflow:hidden}
+.pp-b i{display:block;min-width:2px;animation:grow .7s calc(var(--i)*80ms) var(--ease) backwards;transform-origin:0 50%;transition:width .7s var(--ease)}
+.pp-l{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:9px;font-size:12.5px;color:var(--txt-2)}
+.pp-l span{white-space:nowrap}.pp-l i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.pp-l b{color:var(--txt);font-weight:600}
+.pp-2{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:34px;align-items:start}
+.paper table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.paper td{padding:5px 0 6px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.paper td + td{text-align:right;white-space:nowrap;padding-left:12px}
+.paper td u{display:block;height:4px;margin-top:4px;background:var(--cell);border-radius:4px;text-decoration:none}
+.paper td u i{display:block;height:100%;border-radius:4px;background:#78abdb;animation:grow .8s calc(var(--i)*35ms) var(--ease) backwards;transform-origin:0 50%;transition:width .7s var(--ease)}
+.paper tr.on td{font-weight:600}.paper tr.on u i{background:var(--d)}
+.paper td u i.neg,.paper tr.on u i.neg{background:#d6675f}
+.paper tfoot td{border-bottom:none;border-top:1.5px solid var(--d2);font-weight:700;padding-top:9px}
+.paper footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:11px;border-top:1px solid var(--line);font-size:12px;color:var(--txt-3)}
+@container (max-width:640px){
+  .paper{padding:20px 16px 18px}
+  .paper header{flex-wrap:wrap;gap:10px}.pp-t{margin:6px 0 0;text-align:left;width:100%}
+  .pp-k{grid-template-columns:1fr 1fr}.pp-k > div:nth-child(3){border-left:none}.pp-k > div:nth-child(n+3){border-top:1px solid var(--line)}
+  .pp-2{grid-template-columns:minmax(0,1fr);gap:0}
+}
+.shot.a4{width:794px;padding:0}.shot.a4 .paper-w{width:794px;max-width:none}.shot.a4 .paper{border-radius:0;box-shadow:none;min-height:1122px}
+@media(max-width:760px){
+  .card-h > div:not(.sp){padding-right:30px}
+  .card-h .card-shot + .card-shot{right:44px}
+  .sg button{padding:0 11px}
+  .wq-s{left:34px}.wq-x{margin-left:34px}.wq-r{gap:2px 14px;font-size:13px;min-height:44px}.wq-r > b{width:100%}
+  .hd{grid-template-columns:minmax(0,1fr);gap:16px}.hd-g{max-width:300px;width:100%;margin:0 auto}
+  .cp{gap:6px}.cp-b b{font-size:13px}
+  .ht i{height:40px;padding:3px 4px}.ht i b{font-size:11.5px}.ht.big i{height:44px;padding:3px 5px}.ht.big b{font-size:12px}
+  .cliff b{font-size:11px}
+  .send .card-b{padding:14px 10px 16px}.send .card-h{padding-right:16px}.send .card-h .sp{width:100%}
+  .send .sp .btn{flex:1 1 auto}.send .sp .sg{flex:1 1 100%}
+  .modal .tb.fig-t{font-size:12.5px}.fig-t td{padding:7px 8px !important}
+}
+@media print{*{animation:none !important}}
 </style>
 </head>
 <body>
@@ -832,6 +1019,7 @@ const Ic = {
   arrowU: mkIc(<><path d="M12 19V5M6 11l6-6 6 6" /></>),
   arrowD: mkIc(<><path d="M12 5v14M6 13l6 6 6-6" /></>),
   chev: mkIc(<><path d="M9 5l7 7-7 7" /></>),
+  zoom: mkIc(<><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" /></>),
   shot: mkIc(<><rect x="3" y="6.5" width="18" height="13" rx="3" /><path d="M8.5 6.5L10 4h4l1.5 2.5" /><circle cx="12" cy="13" r="3.3" /></>),
   search: mkIc(<><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></>),
   dots: mkIc(<><circle cx="5" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="19" cy="12" r="1.6" /></>, 1),
@@ -897,7 +1085,7 @@ function RollSwap({ k, children }) {
    Nếu React đổi text giữa chừng (người dùng bấm sang tháng khác) thì bỏ node đó, không ghi đè. */
 function countUp(root) {
   if (!root) return;
-  const els = root.querySelectorAll('.stat .vl,.wv-n .vl,.wv-m b');
+  const els = root.querySelectorAll('.stat .vl,.wv-m b');
   const jobs = [];
   els.forEach(el => {
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -1463,6 +1651,8 @@ function cloneWithValues(el) {
   const c = el.cloneNode(true);
   const a = el.querySelectorAll('input,select,textarea'), b = c.querySelectorAll('input,select,textarea');
   /* cloneNode bỏ lại nét vẽ trong canvas — chép tay sang bản sao */
+  /* Dải nước có thể đang chảy dở hoặc chưa cuộn tới: ảnh chụp lấy luôn hình cuối */
+  c.querySelectorAll('path[data-d]').forEach(x => x.setAttribute('d', x.getAttribute('data-d')));
   const ca = el.querySelectorAll('canvas'), cb = c.querySelectorAll('canvas');
   ca.forEach((x, i) => { if (x.width && cb[i]) cb[i].getContext('2d').drawImage(x, 0, 0); });
   a.forEach((x, i) => {
@@ -1568,7 +1758,7 @@ function Modal({ title, sub, wide, onClose, children, foot, shot }) {
   }, [onClose]);
   return (
     <div className="mask" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className={cls('modal', wide && 'wide')}>
+      <div className={cls('modal', wide && 'wide', wide === 'huge' && 'huge')}>
         <div className="modal-h">
           <div style={{ minWidth: 0 }}><h3>{title}</h3>{sub && <p>{sub}</p>}</div>
           {shot && <ShotBtn pick={(b) => b.closest('.modal')} name={String(title || 'Cliff House')} />}
@@ -1641,11 +1831,11 @@ function Bars({ rows, onPick }) {
   return (
     <div>
       {rows.map((r, i) => (
-        <Tag className="bar-row" key={r.key || i} onClick={onPick ? () => onPick(r) : undefined}>
-          <span className="nm" title={r.label}>{r.emoji ? r.emoji + ' ' : ''}{r.label}</span>
+        <Tag className="bar-row" key={r.key || i} data-tip={r.label + '\n' + moneyD(r.value) + (r.pct != null ? ', ' + pct1(r.pct) : '') + (r.prev ? '\nTháng trước ' + moneyD(r.prev) : '')} onClick={onPick ? () => onPick(r) : undefined}>
+          <span className="nm">{r.emoji ? r.emoji + ' ' : ''}{r.label}</span>
           <span className="bar-track">
-            <span className="bar-fill" style={{ display: 'block', width: Math.max(1, Math.abs(r.value) / top * 100) + '%', animationDelay: i * 35 + 'ms' }} />
-            {r.prev ? <u style={{ left: 'calc(' + Math.min(100, r.prev / top * 100) + '% - 1px)' }} title={'Tháng trước: ' + moneyD(r.prev)} /> : null}
+            <span className="bar-fill" style={{ display: 'block', width: Math.max(1, Math.abs(r.value) / top * 100) + '%', '--i': i }} />
+            {r.prev ? <u style={{ left: 'calc(' + Math.min(100, r.prev / top * 100) + '% - 1px)', '--i': i }} /> : null}
           </span>
           <span className="vl">{money(r.value)}</span>
           <span className="pc">{r.pct != null ? pct1(r.pct) : ''}</span>
@@ -1660,21 +1850,22 @@ function Bars({ rows, onPick }) {
 const colNum = (v) => (Math.abs(v) >= 1e8 ? String(Math.round(v / 1e6)) : (v / 1e6).toFixed(1).replace('.', ',')).replace('-', '−');
 function Cols({ data, height, active, onPick }) {
   const H = height || 200, PAD = 24;
-  const vals = data.map(d => d.value);
+  const old = data.map(d => d.old || 0), vals = data.map(d => d.value).concat(old);
   const hi = Math.max(0, ...vals), lo = Math.min(0, ...vals);
   const base = lo < 0 ? PAD : 0, room = H - PAD - base, span = (hi - lo) || 1;
   const zero = base - lo / span * room;
   return (
     <div className="cols">
       {data.map((d, i) => {
-        const h = Math.max(3, Math.abs(d.value) / span * room), neg = d.value < 0;
+        const len = (v) => Math.max(3, Math.abs(v) / span * room), h = len(d.value), neg = d.value < 0, oh = len(old[i]);
         const Tag = onPick && !d.off ? 'button' : 'div';
         return (
-          <Tag key={i} className={active === i ? 'on' : ''} title={d.empty ? d.label + ': chưa có dữ liệu' : d.label + ': ' + moneyD(d.value)}
+          <Tag key={i} className={cls(active === i && 'on', old[i] && 'two')} data-tip={d.tip || (d.empty ? d.label + '\nchưa có dữ liệu' : d.label + '\n' + moneyD(d.value))}
             onClick={onPick && !d.off ? () => onPick(i) : undefined}>
             <span className="z" style={{ height: H }}>
+              {old[i] ? <u className={old[i] < 0 ? 'n' : ''} style={{ bottom: old[i] < 0 ? zero - oh : zero, height: oh, '--i': i }} /> : null}
               <i className={cls(d.empty && 'e', neg && 'n')} style={{ bottom: neg ? zero - h : zero, height: h, '--i': i }} />
-              {!d.empty && <em style={{ bottom: neg ? zero - h - 20 : zero + h + 2 }}>{colNum(d.value)}</em>}
+              {!d.empty && <em style={{ bottom: neg ? zero - h - 20 : zero + h + 3, '--i': i }}>{colNum(d.value)}</em>}
             </span>
             <small>{d.label}</small>
           </Tag>
@@ -1684,36 +1875,474 @@ function Cols({ data, height, active, onPick }) {
   );
 }
 
+/* ===================== BỘ BIỂU ĐỒ =====================
+   Quy ước chung: hình vẽ bằng thẻ thường hoặc SVG ghi màu thẳng (không qua biến CSS), chữ luôn là HTML,
+   để nút Copy ảnh và PDF chụp ra đúng như trên màn hình.
+   Mọi hiệu ứng đều chạy TỪ trạng thái đầu VỀ hình cuối, nên tắt hiệu ứng là thấy ngay hình cuối. */
+const RAMP = ['#2d6ca5', '#5a97cf', '#8dbae2', '#aecdea', '#c8ddf1', '#d9e7f4', '#e5eef7'];
+const rampOf = (i) => RAMP[Math.min(i, RAMP.length - 1)];
+const inkOn = (i) => (i < 1 ? '#fff' : '#111b23');
+const WDS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+const cumOf = (a) => { let t = 0; return a.map(x => (t += x)); };
+const sumOf = (a) => a.reduce((x, y) => x + y, 0);
+/* Vạch thang tròn số, 3 tới 5 vạch: trả { top, at: [các vạch] } */
+const niceAxis = (v) => {
+  if (v <= 0) return { top: 1, at: [] };
+  const p = Math.pow(10, Math.floor(Math.log10(v)) - 1), st = [2, 2.5, 5, 10, 20, 25, 50].map(k => k * p).find(k => v / k <= 4.6), n = Math.ceil(v * 1.02 / st);
+  return { top: n * st, at: Array.from({ length: n }, (_, i) => (i + 1) * st) };
+};
+const axNum = (v, top) => (top >= 1e9 ? String(+(v / 1e9).toFixed(2)).replace('.', ',') + ' tỷ' : String(+(v / 1e6).toFixed(1)).replace('.', ','));
+
+/* Nhãn nổi dùng chung: phần tử nào có data-tip thì rê chuột, chạm hoặc Tab tới là hiện. Dòng đầu in đậm. */
+function TipLayer() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current; let t = 0, cur = null;
+    const hide = () => { cur = null; el.className = 'tip'; };
+    const put = (q, x, y) => {
+      if (q !== cur) {
+        const [a, ...b] = q.dataset.tip.split('\n');
+        el.textContent = ''; const h = document.createElement('b'); h.textContent = a; el.appendChild(h);
+        b.forEach(s => { const i = document.createElement('span'); i.textContent = s; el.appendChild(i); });
+        cur = q; el.className = 'tip on';
+      }
+      const w = el.offsetWidth, hh = el.offsetHeight, up = y - hh - 16;
+      el.style.transform = 'translate(' + Math.max(8, Math.min(window.innerWidth - w - 8, x - w / 2)) + 'px,' + (up < 8 ? y + 22 : up) + 'px)';
+    };
+    const move = (e) => {
+      const q = e.target.closest && e.target.closest('[data-tip]');
+      if (!q) { if (cur) hide(); return; }
+      put(q, e.clientX, e.clientY);
+      clearTimeout(t); if (e.pointerType !== 'mouse') t = setTimeout(hide, 2200);
+    };
+    const foc = (e) => { const q = e.target.matches('[data-tip]:focus-visible') && e.target; if (q) { const r = q.getBoundingClientRect(); put(q, r.left + r.width / 2, r.top + 10); } else hide(); };
+    const on = [['pointermove', move], ['pointerdown', move], ['pointercancel', hide], ['focusin', foc], ['focusout', hide]];
+    on.forEach(([k, f]) => document.addEventListener(k, f, { passive: true }));
+    document.addEventListener('scroll', hide, { passive: true, capture: true });
+    document.documentElement.addEventListener('pointerleave', hide);
+    return () => { clearTimeout(t); on.forEach(([k, f]) => document.removeEventListener(k, f)); document.removeEventListener('scroll', hide, { capture: true }); document.documentElement.removeEventListener('pointerleave', hide); };
+  }, []);
+  return <div ref={ref} className="tip" aria-hidden="true" />;
+}
+
+/* Số lăn như công-tơ. Chữ thật nằm ở .rl-t (máy đọc màn hình, copy, Copy ảnh dùng), dãy số lăn chỉ để nhìn. */
+function Roll({ text }) {
+  const [go, setGo] = useState(false);
+  useEffect(() => { const r = requestAnimationFrame(() => setGo(true)); return () => cancelAnimationFrame(r); }, []);
+  const a = String(text).split('');
+  return (
+    <span className="rl">
+      <span className="rl-t">{text}</span>
+      <span className="rl-d" aria-hidden="true">
+        {a.map((ch, i) => {
+          const k = a.length - i;
+          return /\d/.test(ch)
+            ? <i key={k} data-c={ch}><u style={{ transform: 'translateY(' + (go ? -ch * 10 : 0) + '%)', transitionDelay: i * 35 + 'ms' }} /></i>
+            : <s key={k} data-c={ch} />;
+        })}
+      </span>
+    </span>
+  );
+}
+
+/* Nút gạt chọn kiểu xem */
+const Sg = ({ v, set, opts }) => (
+  <div className="sg" role="tablist" style={{ '--n': opts.length, '--i': Math.max(0, opts.findIndex(o => o[0] === v)) }}>
+    {opts.map(([k, l]) => <button key={k} role="tab" aria-selected={k === v} className={k === v ? 'on' : ''} onClick={() => set(k)}>{l}</button>)}
+  </div>
+);
+
+/* Bảng số đi kèm biểu đồ khi phóng to: { h: [đầu cột], r: [[ô]], f: [dòng cộng] } */
+const FigTable = ({ t }) => (
+  <div className="scroll-x"><table className="tb fig-t">
+    <thead><tr>{t.h.map((x, i) => <th key={i} className={i ? 'r' : ''}>{x}</th>)}</tr></thead>
+    <tbody>{t.r.map((r, i) => <tr key={i}>{r.map((x, j) => <td key={j} className={j ? 'r' : ''}>{x}</td>)}</tr>)}</tbody>
+    {t.f && <tfoot><tr>{t.f.map((x, i) => <td key={i} className={i ? 'r' : ''}>{x}</td>)}</tr></tfoot>}
+  </table></div>
+);
+
+/* Khung một biểu đồ: tiêu đề, nút gạt kiểu xem, nút phóng to (hình lớn kèm bảng số), nút Copy ảnh.
+   children(kiểu xem, đang phóng to). Hiệu ứng đứng chờ tới khi thẻ lọt vào màn hình mới chạy (lớp .seen). */
+function Fig({ c, title, sub: sb, views, head, table, children }) {
+  const [v, setV] = useState(views ? views[0][0] : ''), [zoom, setZoom] = useState(false), [seen, setSeen] = useState(!window.IntersectionObserver);
+  const ref = useRef(null), at = views && !views.some(x => x[0] === v) ? views[0][0] : v;
+  useEffect(() => {
+    if (seen) return;
+    const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { setSeen(true); io.disconnect(); } }, { threshold: .12 });
+    io.observe(ref.current); return () => io.disconnect();
+  }, []);
+  const close = useCallback(() => setZoom(false), []), sub = typeof sb === 'function' ? sb(at) : sb;
+  const sw = views && views.length > 1 && <Sg v={at} set={setV} opts={views} />;
+  return (
+    <div ref={ref} className={cls('card fig', c, seen && 'seen')}>
+      <div className="card-h">
+        <CopyCard />{table && <button className="btn shot-btn card-shot" onClick={() => setZoom(true)} title="Phóng to, kèm bảng số" aria-label={'Phóng to ' + title}><Ic.zoom size={16} /></button>}
+        <div><h3>{title}</h3>{sub && <p>{sub}</p>}</div>
+        {(sw || head) && <div className="sp">{head}{sw}</div>}
+      </div>
+      <div className="card-b">{children(at, false)}</div>
+      {zoom && ReactDOM.createPortal(
+        <Modal wide="huge" title={title} sub={sub} onClose={close} shot>
+          {sw && <div className="fig-z">{sw}</div>}
+          <div className="fig seen">{children(at, true)}</div>
+          <FigTable t={table(at)} />
+        </Modal>, document.body)}
+    </div>
+  );
+}
+
+/* Đường cong mềm đi qua đủ mọi điểm, không vọt quá điểm nào: lấy 121 mẫu từ mép trái tới end (0–1) */
+const WM = 121;
+function softLine(y, n, end) {
+  const k = y.length;
+  if (!k) return Array(WM).fill(0);
+  const sl = y.map((_, i) => (i === 0 || i === k - 1 || (y[i] - y[i - 1]) * (y[i + 1] - y[i]) <= 0 ? 0 : (y[i + 1] - y[i - 1]) / 2));
+  return Array.from({ length: WM }, (_, j) => {
+    const p = Math.max(0, Math.min(k - 1, j / (WM - 1) * end * n - .5)), i = Math.min(Math.max(0, k - 2), Math.floor(p)), u = p - i, b = u * u, a = b * u;
+    return k < 2 ? y[0] : (2 * a - 3 * b + 1) * y[i] + (a - 2 * b + u) * sl[i] + (3 * b - 2 * a) * y[i + 1] + (a - b) * sl[i + 1];
+  });
+}
+const wPath = (e, y) => y.map((v, j) => (j ? 'L' : 'M') + (j / (WM - 1) * e * 1000).toFixed(1) + ' ' + v.toFixed(1)).join('');
+const TONE = {
+  thu: { a: '#b4d2ee', b: '#e3eef9', s: '#5a97cf' },
+  chi: { a: '#2d6ca5', b: '#6ba3d6', s: '#1f5484' },
+};
+
+/* ---- DẢI NƯỚC ----
+   Các lớp vẽ chồng từ cùng một đáy (không cộng dồn lên nhau): lớp thu nằm sau, lớp chi nằm trước.
+   Đổi tháng hoặc đổi kiểu xem thì từng lớp chảy từ dáng cũ sang dáng mới.
+   layers [{ tone, v }], v ngắn hơn n nghĩa là phần còn lại chưa tới; line = đường chấm để so. */
+function Wave({ n, layers, line, h, at0, when, read, ax, unit }) {
+  const svg = useRef(null), cur = useRef(null), raf = useRef(0), [hv, setHv] = useState(null);
+  const gid = useMemo(() => 'w' + Math.random().toString(36).slice(2, 8), []);
+  const H = h || 270, k = layers[0].v.length, end = k / n;
+  const { top, at: ticks } = niceAxis(Math.max(0, ...layers.flatMap(l => l.v), ...(line || []))), Y = (v) => H - 2 - v / top * (H - 16);
+  const goal = layers.map(l => ({ e: end, y: softLine(l.v.map(Y), n, end) }));
+  const ds = goal.map(g => wPath(g.e, g.y)), key = ds.join('|');
+  const fill = (d, e) => d + 'V' + (H + 2) + 'H0Z';
+  useLayoutEffect(() => {
+    const el = svg.current; if (!el) return;
+    const F = el.querySelectorAll('.f'), L = el.querySelectorAll('.l');
+    const from = cur.current && cur.current.length === goal.length ? cur.current : goal.map(g => ({ e: g.e, y: Array(WM).fill(H) }));
+    const put = (s) => { cur.current = s; s.forEach((g, i) => { const d = wPath(g.e, g.y); F[i].setAttribute('d', fill(d)); L[i].setAttribute('d', d); }); };
+    const last = () => { cur.current = goal; ds.forEach((d, i) => { F[i].setAttribute('d', fill(d)); L[i].setAttribute('d', d); }); };
+    const run = () => {
+      let t0 = 0; const w0 = 8.2, Z = .86, W = w0 * Math.sqrt(1 - Z * Z);
+      const ease = (t) => (t <= 0 ? 0 : t > 1.2 ? 1 : 1 - Math.exp(-Z * w0 * t) * (Math.cos(W * t) + Z * w0 / W * Math.sin(W * t)));
+      const f = (now) => {
+        t0 = t0 || now; const s = (now - t0) / 1000;
+        if (s > 1.6) return last();
+        put(goal.map((g, i) => ({ e: from[i].e + (g.e - from[i].e) * ease(s), y: g.y.map((y, j) => Math.min(H + 2, from[i].y[j] + (y - from[i].y[j]) * ease(s - i * .08 - j * .0022))) })));
+        raf.current = requestAnimationFrame(f);
+      };
+      raf.current = requestAnimationFrame(f);
+    };
+    let io = null;
+    if (from !== cur.current && window.IntersectionObserver) {
+      put(from); io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); run(); } }, { threshold: .15 }); io.observe(el);
+    } else run();
+    return () => { if (io) io.disconnect(); cancelAnimationFrame(raf.current); };
+  }, [key]);
+  useEffect(() => setHv(null), [key]);
+  const at = Math.max(0, Math.min(k - 1, hv == null ? at0 : hv)), X = (i) => (i + .5) / n * 100;
+  const pick = (e) => { const r = svg.current.getBoundingClientRect(); setHv(Math.max(0, Math.min(k - 1, Math.floor((e.clientX - r.left) / r.width * n)))); };
+  const ld = line && line.length ? softLine(line.slice(0, n).map(Y), n, Math.min(1, line.length / n)) : null;
+  return (
+    <div className="wq">
+      <div className="wq-r"><b>{when(at)}</b>{read(at).map(([l, v, t]) => <span key={l}>{t && <i className={t} />}{l} <b>{v}</b></span>)}</div>
+      <div className="wq-p" style={{ height: H }} tabIndex={0} role="img" aria-label={when(at) + ': ' + read(at).map(r => r[0] + ' ' + r[1]).join(', ') + '. Dùng phím mũi tên để xem điểm khác.'}
+        onKeyDown={e => { const d = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0; if (d) { e.preventDefault(); setHv(Math.max(0, Math.min(k - 1, at + d))); } }}
+        onPointerMove={pick} onPointerDown={pick} onPointerLeave={e => e.pointerType === 'mouse' && setHv(null)}>
+        {ticks.map(q => <s key={q} style={{ top: Y(q) }}><em>{axNum(q, top)}</em></s>)}
+        <div className="wq-s">
+          {end < 1 && <div className="wq-n" style={{ left: end * 100 + '%' }}>{(1 - end) > .16 && <span>chưa tới</span>}</div>}
+          <svg ref={svg} width="100%" height={H} viewBox={'0 0 1000 ' + H} preserveAspectRatio="none" aria-hidden="true">
+            <defs>{layers.map((l, i) => <linearGradient key={i} id={gid + i} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={TONE[l.tone].a} /><stop offset="1" stopColor={TONE[l.tone].b} /></linearGradient>)}</defs>
+            {layers.map((l, i) => <g key={i} className="wl" opacity={l.v.some(x => x) ? 1 : 0}>
+              <path className="f" data-d={fill(ds[i])} d={fill(ds[i])} fill={'url(#' + gid + i + ')'} />
+            </g>)}
+            {layers.map((l, i) => <g key={'l' + i} className="wl" opacity={l.v.some(x => x) ? 1 : 0}>
+              <path className="l" data-d={ds[i]} d={ds[i]} fill="none" stroke={TONE[l.tone].s} strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+            </g>)}
+            {ld && <path className="p" d={wPath(Math.min(1, line.length / n), ld)} fill="none" stroke="#29343f" strokeWidth="1.7" strokeDasharray="1.5 6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
+          </svg>
+          <div className="wq-v" style={{ left: X(at) + '%' }}>
+            {layers.map((l, i) => (l.v[at] > 0 ? <i key={i} className={l.tone} style={{ top: Y(l.v[at]) }} /> : null))}
+          </div>
+        </div>
+      </div>
+      <div className="wq-x">
+        {Array.from({ length: n }, (_, i) => (ax(i) && Math.abs(i - at) > (n > 12 ? 1 : 0) ? <span key={i} style={{ left: X(i) + '%' }}>{ax(i)}</span> : null))}
+        <b style={{ left: X(at) + '%' }}>{n > 12 ? at + 1 : ax(at)}</b>
+        {unit && <small>{unit}</small>}
+      </div>
+    </div>
+  );
+}
+
+/* Đường nhỏ trong thẻ chỉ số, chấm ở điểm cuối */
+function Spark({ v }) {
+  if (v.length < 2) return <div className="spk" />;
+  const hi = Math.max(...v), lo = Math.min(0, ...v), Y = (x) => 36 - (x - lo) / ((hi - lo) || 1) * 31;
+  const pts = softLine(v.map(Y), v.length, 1).map((y, j) => [Math.max(0, Math.min(200, (j / (WM - 1) * v.length - .5) / (v.length - 1) * 200)), y]);
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+  return (
+    <div className="spk" aria-hidden="true">
+      <svg width="100%" height="40" viewBox="0 0 200 40" preserveAspectRatio="none">
+        <path className="sf" d={d + 'V40H0Z'} fill="#e6f0fa" />
+        <path className="sl" d={d} fill="none" stroke="#5a97cf" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
+      </svg>
+      <i style={{ top: Y(v[v.length - 1]) }} />
+    </div>
+  );
+}
+
+/* Nửa vòng: đậm = đã có, nhạt = ước tới cuối tháng, vạch đen = mốc để so */
+function Gauge({ got, est, mark, big, sub, kv }) {
+  const mx = Math.max(got, est || 0, mark || 0, 1) * 1.08, R = 88, C = Math.PI * R;
+  const A = 'M22 108A' + R + ' ' + R + ' 0 0 1 198 108', on = (v) => ({ strokeDasharray: (Math.min(1, v / mx) * C).toFixed(1) + ' ' + (C + 20).toFixed(1) });
+  const g = Math.PI * (1 - (mark || 0) / mx), P = (r) => (110 + r * Math.cos(g)).toFixed(1) + ' ' + (108 - r * Math.sin(g)).toFixed(1);
+  return (
+    <div className="gg">
+      <div className="gg-a">
+        <svg width="100%" viewBox="0 0 220 116" aria-hidden="true">
+          <path d={A} fill="none" stroke="#eaf1f8" strokeWidth="17" />
+          {est > got && <path className="ga" d={A} fill="none" stroke="#b4d2ee" strokeWidth="17" style={on(est)} />}
+          <path className="ga" d={A} fill="none" stroke="#2d6ca5" strokeWidth="17" style={on(got)} />
+          {mark > 0 && <path className="gm" d={'M' + P(74) + 'L' + P(102)} stroke="#111b23" strokeWidth="2.4" strokeLinecap="round" />}
+        </svg>
+        <div className="gg-n"><b>{big}</b><small>{sub}</small></div>
+      </div>
+      <ul>{kv.filter(Boolean).map(([a, b]) => <li key={a}><span>{a}</span><b>{b}</b></li>)}</ul>
+    </div>
+  );
+}
+
 /* ---- VÁCH ĐÁ ----
    Mép trên là tổng thu; mỗi nhóm chi xén bớt một bậc; bậc cuối cùng còn lại chính là lãi.
    Đường đứt là mực hoà vốn: lỗ thì bậc cuối chìm xuống dưới đường đó. */
-function Cliff({ thu, groups, profit }) {
+function Cliff({ thu, groups, profit, h }) {
   const cut = groups.length > 6 ? groups.slice(0, 5).concat({ g: 'Còn lại', amount: groups.slice(5).reduce((a, x) => a + x.amount, 0) }) : groups;
   let lv = thu;
   const steps = cut.map(x => { const from = lv; lv -= x.amount; return { ...x, from, to: lv }; });
   const hi = Math.max(thu, 1), lo = Math.min(0, profit, ...steps.map(s => s.to));
   const span = (hi - lo) * 1.1, foot = lo < 0 ? 5 : 0;
   const Y = (v) => foot + (v - lo) / span * (100 - foot), px = (a, b) => ({ bottom: Y(Math.min(a, b)) + '%', height: Math.max(.6, Math.abs(Y(a) - Y(b))) + '%' });
-  const col = (v) => colNum(v);
+  const pc = (v) => (thu ? pct1(v / thu * 100) + ' tổng thu' : '');
   return (
-    <>
-      <div className="cliff">
-        <div className="peak"><i className="rock" style={{ ...px(0, thu), '--i': 0 }} /><b style={{ bottom: Y(thu) + 1 + '%' }}>{col(thu)}</b></div>
+    <div className="cf">
+      <div className="cliff" style={h ? { height: h } : null}>
+        <div className="peak" data-tip={'Tổng thu\n' + moneyD(thu)}><i className="rock" style={{ ...px(0, thu), '--i': 0 }} /><b style={{ bottom: Y(thu) + 1 + '%', '--i': 0 }}>{colNum(thu)}</b><u style={{ bottom: Y(thu) + '%', '--i': 0 }} /></div>
         {steps.map((s, i) => (
-          <div key={s.g} title={s.g + ': ' + moneyD(s.amount)}>
+          <div key={i} data-tip={s.g + '\n' + moneyD(s.amount) + '\n' + pc(s.amount) + '\nCòn lại ' + moneyD(s.to)}>
             {s.to > 0 && <i className="rock" style={{ ...px(0, s.to), '--i': i + 1 }} />}
             <i className="cut" style={{ ...px(s.from, s.to), '--i': i + 1 }} />
-            <b style={{ bottom: Y(s.from) + 1 + '%' }}>−{col(s.amount)}</b>
+            <b style={{ bottom: Y(s.from) + 1 + '%', '--i': i + 1 }}>−{colNum(s.amount)}</b>
+            <u style={{ bottom: Y(s.to) + '%', '--i': i + 1 }} />
           </div>
         ))}
-        <div className={cls('end', profit < 0 && 'neg')}><i className="rock" style={{ ...px(0, profit), '--i': steps.length + 1 }} />
-          <b style={{ bottom: Y(Math.max(0, profit)) + 1 + '%' }}>{col(profit)}</b></div>
+        <div className={cls('end', profit < 0 && 'neg')} data-tip={(profit < 0 ? 'Lỗ' : 'Lãi') + '\n' + moneyD(profit) + '\n' + pc(profit)}><i className="rock" style={{ ...px(0, profit), '--i': steps.length + 1 }} />
+          <b style={{ bottom: Y(Math.max(0, profit)) + 1 + '%', '--i': steps.length + 1 }}>{colNum(profit)}</b></div>
         {lo < 0 && <div className="sea0" style={{ bottom: Y(0) + '%' }}><span>mực hoà vốn</span></div>}
       </div>
       <div className="cliff-x">
         <span>Thu</span>{steps.map(s => <span key={s.g}>{s.g}</span>)}<span><b>{profit < 0 ? 'Lỗ' : 'Lãi'}</b></span>
       </div>
-    </>
+    </div>
+  );
+}
+
+/* 100 ô = 100 đồng thu về, mỗi ô một đồng. Làm tròn theo phần dư lớn nhất nên luôn đủ 100. */
+function Hundred({ thu, groups, profit }) {
+  const [on, setOn] = useState(null);
+  const L = [{ g: 'Giữ lại', amount: profit, keep: 1 }].concat(groups.length > 6 ? groups.slice(0, 5).concat({ g: 'Còn lại', amount: sumOf(groups.slice(5).map(x => x.amount)) }) : groups);
+  const raw = L.map(x => x.amount / thu * 100), cnt = raw.map(Math.floor), miss = 100 - sumOf(cnt);
+  raw.map((r, i) => [r - cnt[i], i]).sort((a, b) => b[0] - a[0]).slice(0, miss).forEach(([, i]) => { cnt[i]++; });
+  const col = (i) => (i ? RAMP[Math.min(i, RAMP.length - 1)] : '#1f5484');
+  const cells = L.flatMap((_, i) => Array(cnt[i]).fill(i));
+  return (
+    <div className="hd" onPointerLeave={() => setOn(null)}>
+      <div className="hd-g">{cells.map((q, i) => <i key={i} style={{ background: col(q), '--i': i }} className={on != null && on !== q ? 'dim' : ''} onPointerEnter={() => setOn(q)} data-tip={L[q].g + '\n' + cnt[q] + ' trong 100 đồng thu về\n' + moneyD(L[q].amount)} />)}</div>
+      <ul className="lgd">{L.map((x, i) => (
+        <li key={x.g} className={on != null && on !== i ? 'dim' : ''} onPointerEnter={() => setOn(i)}><i style={{ background: col(i) }} /><span>{x.g}</span><b>{cnt[i] ? cnt[i] + 'đ' : 'dưới 1đ'}</b><small>{trieu(x.amount)}</small></li>
+      ))}</ul>
+    </div>
+  );
+}
+
+/* Vòng tỷ trọng, số tổng nằm giữa */
+function Ring({ rows, total, label }) {
+  const [on, setOn] = useState(null), T = sumOf(rows.map(r => r.value)) || 1;
+  let a = 0; const arcs = rows.map((r, i) => { const p = r.value / T * 100, s = a; a += p; return { ...r, i, p, s }; });
+  const c = on != null && arcs[on];
+  return (
+    <div className="rg" onPointerLeave={() => setOn(null)}>
+      <div className="rg-a">
+        <svg width="100%" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#eaf1f8" strokeWidth="25" />
+          {arcs.map(x => { const C = 2 * Math.PI * 80, w = Math.max(.8, x.p / 100 * C - (arcs.length > 1 ? 2.5 : 0)); return <circle key={x.key} className={cls('ra', c && c.i !== x.i && 'dim')} cx="100" cy="100" r="80" fill="none" stroke={rampOf(x.i)} strokeWidth="25" transform={'rotate(' + (-90 + x.s * 3.6) + ' 100 100)'} style={{ strokeDasharray: w.toFixed(1) + ' ' + C.toFixed(1), '--i': x.i }} onPointerEnter={() => setOn(x.i)} />; })}
+        </svg>
+        <div className="rg-n"><small>{c ? c.label : label}</small><b>{trieu(c ? c.value : total)}</b><small>{c ? pct1(c.p) : rows.length + ' nhóm'}</small></div>
+      </div>
+      <ul className="lgd">{arcs.map(x => (
+        <li key={x.key} className={c && c.i !== x.i ? 'dim' : ''} onPointerEnter={() => setOn(x.i)}><i style={{ background: rampOf(x.i) }} /><span>{x.label}</span><b>{pct1(x.p)}</b><small>{money(x.value)}</small></li>
+      ))}</ul>
+    </div>
+  );
+}
+
+/* Khối chi phí: diện tích = số tiền. Cứ chia đôi theo tiền, cắt ngang cạnh dài hơn. */
+function Tree({ rows, onPick, h, asp }) {
+  const T = sumOf(rows.map(r => r.value)) || 1, out = [];
+  const cut = (L, x, y, w, hh) => {
+    if (!L.length) return;
+    if (L.length === 1) { out.push([L[0], x, y, w, hh]); return; }
+    const s = sumOf(L.map(r => r.value)) || 1; let a = L[0].value, i = 1;
+    while (i < L.length - 1 && a + L[i].value / 2 < s / 2) { a += L[i].value; i++; }
+    const q = a / s;
+    if (w * (asp || 1.9) >= hh) { cut(L.slice(0, i), x, y, w * q, hh); cut(L.slice(i), x + w * q, y, w * (1 - q), hh); }
+    else { cut(L.slice(0, i), x, y, w, hh * q); cut(L.slice(i), x, y + hh * q, w, hh * (1 - q)); }
+  };
+  const pos = rows.filter(r => r.value > 0); cut(pos, 0, 0, 100, 100);
+  if (!pos.length) return <div className="empty">Tháng này chưa có khoản chi nào.</div>;
+  return (
+    <div className="tr" style={{ height: h || 330 }}>
+      {out.map(([r, x, y, w, hh], i) => (
+        <button key={i} style={{ left: x + '%', top: y + '%', width: w + '%', height: hh + '%', '--i': i }} onClick={onPick ? () => onPick(r) : undefined}
+          data-tip={r.label + '\n' + moneyD(r.value) + '\n' + pct1(r.value / T * 100) + (r.prev ? '\nTháng trước ' + moneyD(r.prev) : '')} aria-label={r.label + ' ' + moneyD(r.value)}>
+          <span style={{ background: rampOf(i), color: inkOn(i) }}>{w > 11 && hh > 13 && <><b>{pct1(r.value / T * 100)}</b>{hh > 20 && <small>{r.label}</small>}</>}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/* Nhịp trong tuần: mỗi thứ một viên, mức nước là mức thu trung bình */
+function Caps({ days, y, m, h }) {
+  const by = WDS.map((l, w) => { const a = days.map((v, i) => [v, i + 1]).filter(q => dowOf(y, m, q[1]) === w); return { l, w, n: a.length, avg: a.length ? sumOf(a.map(q => q[0])) / a.length : 0 }; });
+  const L = by.slice(1).concat(by[0]), mx = Math.max(1, ...L.map(x => x.avg)), top = L.reduce((a, x) => (x.avg > a.avg ? x : a), L[0]);
+  return (
+    <div className="cp">{L.map((x, i) => {
+      const p = x.avg / mx * .92;
+      return <div key={x.l} className={cls(x === top && x.avg > 0 && 'mx')} data-tip={(x.w ? 'Thứ ' + (x.w + 1) : 'Chủ nhật') + '\nTrung bình ' + moneyD(Math.round(x.avg)) + '\n' + x.n + ' ngày trong tháng'}>
+        <div className="cp-b" style={{ height: h || 268, '--i': i }}>{p > 0 && <i style={{ height: p * 100 + '%' }} />}<b className={p > .5 ? 'wt' : ''}>{p > 0 ? colNum(x.avg) : ''}</b></div><small>{x.l}</small></div>;
+    })}</div>
+  );
+}
+
+/* Lịch đậm nhạt: ngày thu càng nhiều ô càng đậm */
+const heatOf = (q) => (q <= 0 ? ['#f3f8fd', '#68717a'] : q < .3 ? ['#e3eef9', '#111b23'] : q < .5 ? ['#cadff3', '#111b23'] : q < .7 ? ['#a5c9ea', '#111b23'] : q < .87 ? ['#7fb0de', '#111b23'] : ['#2d6ca5', '#fff']);
+function Heat({ days, n, y, m, big }) {
+  const mx = Math.max(1, ...days), lead = (dowOf(y, m, 1) + 6) % 7;
+  return (
+    <div className={cls('ht', big && 'big')}>
+      {WDS.slice(1).concat('CN').map(l => <em key={l}>{l}</em>)}
+      {Array.from({ length: lead }, (_, i) => <s key={i} />)}
+      {Array.from({ length: n }, (_, i) => {
+        const v = days[i], c = heatOf((v || 0) / mx);
+        return <i key={'d' + i} className={v == null ? 'no' : ''} style={v == null ? { '--i': i } : { background: c[0], color: c[1], '--i': i }} data-tip={WDS[dowOf(y, m, i + 1)] + ' ' + (i + 1) + '/' + m + '\n' + (v == null ? 'chưa tới' : 'Thu ' + moneyD(v))}>
+          <small>{i + 1}</small>{v > 0 && <b>{colNum(v)}</b>}</i>;
+      })}
+    </div>
+  );
+}
+
+/* Thu, chi từng ngày của một tháng. Tháng đang chạy dở thì dừng ở ngày cuối cùng có phiếu. */
+function dayFlow(db, mk) {
+  const { y, m } = mParse(mk), n = daysIn(y, m), thu = Array(n).fill(0), chi = Array(n).fill(0);
+  rowsOfMonth(db, mk).forEach(r => { const i = +r.date.slice(8, 10) - 1; if (r.type === 'thu') thu[i] += r.amount; else if (r.type === 'chi') chi[i] += r.amount; });
+  const k = partOf(db, mk) || n;
+  return { n, thu: thu.slice(0, k), chi: chi.slice(0, k) };
+}
+/* Ước tổng thu cả tháng: phần đã có + mỗi ngày còn lại lấy trung bình đúng thứ đó trong 5 tuần gần nhất */
+function thuEst(db, mk, part) {
+  const { y, m } = mParse(mk), P = mAdd(mk, -1), Q = mAdd(mk, -2), now = dayFlow(db, mk);
+  const line = [Q, P].flatMap(k => { const q = mParse(k); return dayFlow(db, k).thu.map((v, i) => [dowOf(q.y, q.m, i + 1), v]); }).concat(now.thu.map((v, i) => [dowOf(y, m, i + 1), v])).slice(-35);
+  const avg = (w) => { const a = line.filter(x => x[0] === w); return a.length ? sumOf(a.map(x => x[1])) / a.length : 0; };
+  let t = sumOf(now.thu); for (let d = part + 1; d <= now.n; d++) t += avg(dowOf(y, m, d));
+  return t;
+}
+
+/* ---- TỜ BÁO CÁO ----
+   Bản trình bày của báo cáo tháng: xem trên màn hình, copy thành ảnh, hoặc tải PDF khổ A4.
+   Bố cục theo bề rộng của chính tờ giấy (container query), nên ảnh chụp trên điện thoại vẫn ra khổ A4. */
+function Paper({ db, mk }) {
+  const { y, m } = mParse(mk), st = monthStats(db, mk), pr = monthStats(db, mAdd(mk, -1)), ly = monthStats(db, mAdd(mk, -12));
+  const cats = catBreak(db, mk).sort((a, b) => b.amount - a.amount), top = Math.max(1, ...cats.map(c => c.amount));
+  const groups = costGroups(db, mk), say = headline(db, mk), part = partOf(db, mk);
+  const ms = yearStats(db, y).months.filter(s => s.m <= m && !s.empty), run = cumOf(ms.map(s => s.profit)), mTop = Math.max(1, ...ms.map(s => Math.abs(s.profit)));
+  const seg = (st.profit > 0 ? [{ g: 'Giữ lại', amount: st.profit }] : []).concat(groups), sT = sumOf(seg.map(x => x.amount)) || 1;
+  const col = (i) => (st.profit > 0 ? (i ? rampOf(i) : '#1f5484') : rampOf(i));
+  const d = (a, b, l) => { const p = b.empty ? null : pctDiff(a, b.v); return p == null ? 'chưa có kỳ để so' : (p >= 0 ? '+' : '−') + pct1(Math.abs(p)) + ' ' + l; };
+  const vs = part ? 'so cả tháng ' + mParse(mAdd(mk, -1)).m : 'so tháng ' + mParse(mAdd(mk, -1)).m;
+  return (
+    <div className="paper-w"><article className="paper">
+      <header>
+        {BRAND.logo && <img src={BRAND.logo} alt="" />}
+        <div><b>{COMPANY.name}</b><span>{COMPANY.address}</span></div>
+        <div className="pp-t"><h4>Báo cáo tổng hợp</h4><span>Tháng {m} năm {y}{part ? ', tới ngày ' + part + '/' + m : ''}</span></div>
+      </header>
+      <div className="pp-k">
+        <div><span>Tổng thu</span><b>{money(st.thu)}</b><small>{d(st.thu, { empty: pr.empty, v: pr.thu }, vs)}</small></div>
+        <div><span>Tổng chi</span><b>{money(st.chi)}</b><small>{d(st.chi, { empty: pr.empty, v: pr.chi }, vs)}</small></div>
+        <div><span>{st.closed ? 'Lương đã chốt' : 'Lương tạm tính'}</span><b>{money(st.closed ? st.salaryCash : st.salary)}</b><small>{st.closed ? 'đã nằm trong tổng chi' : 'thực nhận, chưa nằm trong tổng chi'}</small></div>
+        <div className={cls('hi', st.profit < 0 && 'neg')}><span>{st.profit < 0 ? 'Lỗ' : 'Lợi nhuận'}</span><b>{money(Math.abs(st.profit))}</b><small>{ly.empty ? 'biên ' + pct1(st.thu ? st.profit / st.thu * 100 : 0) : d(st.profit, { empty: ly.empty, v: ly.profit }, 'so tháng ' + m + '/' + (y - 1))}</small></div>
+      </div>
+      <p className="pp-s"><b>{say.h}.</b> {say.p}</p>
+      <h5>{st.profit > 0 ? 'Tiền thu về đi đâu' : 'Tiền chi cho những việc gì'}</h5>
+      <div className="pp-b">{seg.map((x, i) => <i key={x.g} style={{ width: x.amount / sT * 100 + '%', background: col(i), '--i': i }} data-tip={x.g + '\n' + moneyD(x.amount)} />)}</div>
+      <div className="pp-l">{seg.map((x, i) => <span key={x.g}><i style={{ background: col(i) }} />{x.g} <b>{pct1(x.amount / sT * 100)}</b></span>)}</div>
+      <div className="pp-2">
+        <section>
+          <h5>Chi tiết chi phí</h5>
+          <table><tbody>{cats.map((c, i) => <tr key={c.cat}><td>{capFirst(catLabel(c.cat))}<u><i style={{ width: c.amount / top * 100 + '%', '--i': i }} /></u></td><td>{pct1(c.pct)}</td><td>{money(c.amount)}</td></tr>)}</tbody>
+            <tfoot><tr><td>Tổng chi</td><td /><td>{money(st.chi)}</td></tr></tfoot></table>
+        </section>
+        <section>
+          <h5>Lũy kế lợi nhuận {y}</h5>
+          <table><tbody>{ms.map((s, i) => <tr key={s.m} className={s.m === m ? 'on' : ''}><td>Tháng {s.m}<u><i className={s.profit < 0 ? 'neg' : ''} style={{ width: Math.abs(s.profit) / mTop * 100 + '%', '--i': i }} /></u></td><td>{money(s.profit)}</td></tr>)}</tbody>
+            <tfoot><tr><td>Lũy kế</td><td>{money(run[run.length - 1] || 0)}</td></tr></tfoot></table>
+        </section>
+      </div>
+      <footer><span>Đơn vị: đồng. Nguồn: sổ quỹ KiotViet.</span><span>Lập ngày {dFull(todayKey())}</span></footer>
+    </article></div>
+  );
+}
+async function paperCanvas(el, scale) {
+  await loadPdfLibs();
+  const box = document.createElement('div');
+  box.className = 'shot a4'; box.appendChild(el.cloneNode(true)); document.body.appendChild(box);
+  try {
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    return await window.html2canvas(box, { scale: Math.min(scale, shotScale(box.offsetWidth, box.offsetHeight)), backgroundColor: '#ffffff', useCORS: true, logging: false });
+  } finally { box.remove(); }
+}
+async function paperPdf(el) {
+  const c = await paperCanvas(el, 2.6), pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true });
+  const k = Math.min(210 / c.width, 297 / c.height), w = c.width * k;
+  pdf.addImage(c.toDataURL('image/jpeg', .93), 'JPEG', (210 - w) / 2, 0, w, c.height * k);
+  return pdf.output('blob');
+}
+const paperPng = async (el) => { const c = await paperCanvas(el, 3); return new Promise((ok, err) => c.toBlob(b => (b ? ok(b) : err(new Error('Không tạo được ảnh'))), 'image/png')); };
+
+/* Thẻ "Báo cáo để gửi": tờ báo cáo hoặc bản chữ, kèm ba cách mang đi */
+function SendReport({ db, mk }) {
+  const { toast } = useApp(), [v, setV] = useState('to'), [busy, setBusy] = useState(''), ref = useRef(null);
+  const txt = useMemo(() => buildReport(db, mk), [db, mk]), name = 'Bao cao thang ' + mParse(mk).m + '-' + mParse(mk).y;
+  const run = async (k, f) => { setBusy(k); try { await f(ref.current.querySelector('.paper-w')); } catch (e) { toast(e.message || 'Không tạo được file'); } setBusy(''); };
+  return (
+    <div className="card send" ref={ref}>
+      <div className="card-h">
+        <div><h3>Báo cáo để gửi</h3><p>{v === 'to' ? 'Bản trình bày khổ A4, gửi ảnh hoặc PDF' : 'Bản chữ để dán vào Zalo, Telegram, email'}</p></div>
+        <div className="sp">
+          <Sg v={v} set={setV} opts={[['to', 'Tờ báo cáo'], ['chu', 'Bản chữ']]} />
+          {v === 'to' && <button className="btn" disabled={!!busy} onClick={() => run('png', (el) => copyImage(paperPng(el), name, toast))}><Ic.shot size={16} /> {busy === 'png' ? 'Đang chụp…' : 'Copy ảnh'}</button>}
+          {v === 'to' && <button className="btn" disabled={!!busy} onClick={() => run('pdf', async (el) => { saveBlob(await paperPdf(el), name + '.pdf'); toast('Đã tải báo cáo PDF về máy'); })}><Ic.file size={15} /> {busy === 'pdf' ? 'Đang tạo…' : 'Tải PDF'}</button>}
+          <button className="btn pri" onClick={() => copyReport(db, mk, toast)}><Ic.copy size={15} /> Chép báo cáo</button>
+        </div>
+      </div>
+      <div className="card-b">{v === 'to' ? <Paper db={db} mk={mk} /> : <div className="report">{txt}</div>}</div>
+    </div>
   );
 }
 
@@ -1815,8 +2444,8 @@ function readNumbers(db, mk) {
   const add = (tone, b, s, go) => out.push({ tone, b, s, go });
   const days = part || daysIn(y, m);
   if (!st.empty) {
-    if (part >= 5) add('', 'Cứ đà này, cả tháng thu khoảng ' + trieu(st.thu / part * daysIn(y, m)),
-      'Ước tính từ ' + part + ' ngày đầu, bình quân ' + trieu(st.thu / part) + ' mỗi ngày', { page: 'data', mk });
+    if (part >= 5) add('', 'Cứ đà này, cả tháng thu khoảng ' + trieu(thuEst(db, mk, part)),
+      'Phần đã thu cộng mỗi ngày còn lại theo mức quen của đúng thứ đó', { page: 'data', mk });
 
     /* Khoản chi nhảy vọt so với bình quân 3 tháng trước (chỉ tính tháng có dữ liệu) */
     const past = [1, 2, 3].map(i => mAdd(mk, -i)).filter(k => rowsOfMonth(db, k).length);
@@ -1921,24 +2550,33 @@ function ReportPage() {
   const prevCats = useMemo(() => catBreak(db, mAdd(mk, -1)), [db, mk]);
   const groups = useMemo(() => costGroups(db, mk), [db, mk]);
   const ys = useMemo(() => yearStats(db, y), [db, y]);
-  const txt = useMemo(() => buildReport(db, mk), [db, mk]);
   const say = useMemo(() => headline(db, mk), [db, mk]);
   const reads = useMemo(() => readNumbers(db, mk), [db, mk]);
   const part = partOf(db, mk);
 
   const now = thisMonth();
-  const cols = ys.months.map(s => ({ label: 'T' + s.m, value: s.empty ? 0 : s.profit, empty: s.empty, off: s.mk > now }));
+  const oys = useMemo(() => yearStats(db, y - 1), [db, y]);
+  const cols = ys.months.map((s, i) => {
+    const o = oys.months[i];
+    return { label: 'T' + s.m, value: s.empty ? 0 : s.profit, old: o.empty ? 0 : o.profit, empty: s.empty, off: s.mk > now,
+      tip: 'Tháng ' + s.m + '/' + y + (s.empty ? '\nchưa có dữ liệu' : '\nThu ' + moneyD(s.thu) + '\nLợi nhuận ' + moneyD(s.profit)) + (o.empty ? '' : '\nNăm trước ' + moneyD(o.profit)) };
+  });
   const cumTotal = ys.months.filter(s => !s.empty && s.m <= m).reduce((a, s) => a + s.profit, 0);
   const margin = st.thu ? st.profit / st.thu * 100 : 0;
-  const daily = useMemo(() => {
-    const a = Array(daysIn(y, m)).fill(0);
-    rowsOfMonth(db, mk).forEach(r => { if (r.type === 'thu') a[+r.date.slice(8, 10) - 1] += r.amount; });
-    return a;
-  }, [db, mk]);
-  const dMax = Math.max(1, ...daily), gTot = groups.reduce((a, g) => a + g.amount, 0) || 1;
-  const run = ys.months.filter(s => !s.empty && s.m <= m).reduce((a, s) => a.concat((a[a.length - 1] || 0) + s.profit), []);
-  const rMax = Math.max(1, ...run.map(Math.abs));
+  const fl = useMemo(() => dayFlow(db, mk), [db, mk]);
+  const pf = useMemo(() => dayFlow(db, mAdd(mk, -1)), [db, mk]);
+  /* 12 tháng tính tới tháng đang xem, cho đường nhỏ trong thẻ chỉ số */
+  const l12 = useMemo(() => Array.from({ length: 12 }, (_, i) => monthStats(db, mAdd(mk, i - 11))).filter(s => !s.empty), [db, mk]);
+  const run = cumOf(ys.months.filter(s => !s.empty && s.m <= m).map(s => s.profit));
+  const est = part ? thuEst(db, mk, part) : null;
+  const best = ys.months.concat(oys.months).filter(s => !s.empty && s.mk !== mk).reduce((a, s) => (!a || s.thu > a.thu ? s : a), null);
+  const pm = mParse(mAdd(mk, -1)).m, cumT = cumOf(fl.thu), cumC = cumOf(fl.chi), cumP = cumOf(pf.thu);
+  while (cumP.length < fl.n) cumP.push(cumP[cumP.length - 1]);
+  const dayName = (i) => WDS[dowOf(y, m, i + 1)] + ' ' + (i + 1) + '/' + m;
+  const peak = fl.thu.indexOf(Math.max(...fl.thu));
   const gross = grossOf(db, mk);
+  const rows = cats.map(c => ({ key: c.cat, label: catLabel(c.cat), value: c.amount, pct: c.pct, prev: (prevCats.find(x => x.cat === c.cat) || {}).amount || 0 }));
+  const toCat = (r) => go({ page: 'expense', mk, cat: r.key });
   const vsPrev = part ? 'so cả tháng trước' : 'so tháng trước';
 
   return (
@@ -1954,7 +2592,7 @@ function ReportPage() {
       <section className="card wv">
         <div className="wv-l">
           <div className="k">{st.profit < 0 ? 'Lỗ' : 'Lợi nhuận'} {mLabel(mk).toLowerCase()}</div>
-          <div className={cls('wv-n', st.profit < 0 && 'neg')}><span className="vl">{money(Math.abs(st.profit))}</span><small>đ</small></div>
+          <div className={cls('wv-n', st.profit < 0 && 'neg')}><span className="vl"><Roll text={money(Math.abs(st.profit))} /></span><small>đ</small></div>
           <p className="wv-s">Biên {pct1(margin)} · <Delta cur={st.profit} prev={lastY.empty ? 0 : lastY.profit} suffix={(part ? 'so cả tháng ' : 'so với tháng ') + m + '/' + (y - 1)} /></p>
           <div className="wv-b"><div>
             <h2>{say.h}</h2>
@@ -1962,20 +2600,20 @@ function ReportPage() {
           </div></div>
         </div>
         <div>
-          <div className="wv-y"><b>Lợi nhuận năm {y}</b><span>triệu đồng, bấm một cột để xem tháng đó</span></div>
-          <Cols data={cols} height={172} active={m - 1} onPick={(i) => setMk(mKey(y, i + 1))} />
+          <div className="wv-y"><b>Lợi nhuận năm {y}</b><span>triệu đồng, bấm một cột để xem tháng đó</span>{cols.some(c => c.old) && <span className="key"><span><u /> năm {y - 1}</span></span>}</div>
+          <Cols data={cols} height={186} active={m - 1} onPick={(i) => setMk(mKey(y, i + 1))} />
         </div>
       </section>
       <div className="wv-m">
         <div><div className="k">Tổng thu</div><b>{money(st.thu)}</b><small><Delta cur={st.thu} prev={prev.thu} suffix={vsPrev} /></small>
-          <div className="g">{daily.map((v, i) => <i key={i} className={isWeekend(y, m, i + 1) ? 'on' : ''} style={{ height: Math.max(6, v / dMax * 100) + '%' }} />)}</div></div>
+          <Spark v={l12.map(s => s.thu)} /></div>
         <div><div className="k">Tổng chi</div><b>{money(st.chi)}</b><small><Delta cur={st.chi} prev={prev.chi} invert suffix={vsPrev} /></small>
-          <div className="g">{groups.map((x, i) => <i key={x.g} className={i ? '' : 'on'} style={{ flex: x.amount / gTot, height: 10, opacity: i ? 1 - i * .12 : 1 }} title={x.g} />)}</div></div>
+          <Spark v={l12.map(s => s.chi)} /></div>
         <div><div className="k">{st.closed ? 'Lương đã chốt' : 'Lương tạm tính'}</div><b>{money(st.closed ? st.salaryCash : st.salary)}</b>
           <small>{st.closed ? 'theo phiếu, đã nằm trong tổng chi' : gross ? 'thực nhận, lương gộp ' + short(gross) : 'chưa nhập công'}</small>
-          <div className="g"><u><i style={{ width: Math.min(100, (st.closed ? st.salaryCash : st.salary) / Math.max(1, st.thu) * 100) + '%' }} /></u></div></div>
+          <Spark v={l12.map(s => (s.closed ? s.salaryCash : s.salary))} /></div>
         <div><div className="k">Lũy kế từ tháng 1</div><b>{money(cumTotal)}</b><small>{run.length} tháng có dữ liệu trong năm {y}</small>
-          <div className="g">{run.map((v, i) => <i key={i} className={i === run.length - 1 ? 'on' : ''} style={{ height: Math.max(6, Math.abs(v) / rMax * 100) + '%' }} />)}</div></div>
+          <Spark v={run} /></div>
       </div>
 
       <div>
@@ -1990,11 +2628,33 @@ function ReportPage() {
           </div></div>
         )}
 
+        {!st.empty && <div className="g12">
+          <Fig c="c8" title={'Dòng tiền tháng ' + m} views={[['cum', 'Cộng dồn'], ['day', 'Theo ngày']]}
+            sub={'Đường chấm là thu tháng ' + pm + '. Rê hoặc chạm để xem từng ngày'}
+            table={() => ({ h: ['Ngày', 'Thu', 'Chi', 'Thu cộng dồn', 'Chi cộng dồn', 'Thu trừ chi'], r: fl.thu.map((v, i) => [dayName(i), money(v), money(fl.chi[i]), money(cumT[i]), money(cumC[i]), money(cumT[i] - cumC[i])]),
+              f: ['Cả tháng', money(sumOf(fl.thu)), money(sumOf(fl.chi)), '', '', money(sumOf(fl.thu) - sumOf(fl.chi))] })}>
+            {(v, big) => <Wave h={big ? 340 : 262} n={fl.n} at0={v === 'cum' ? fl.thu.length - 1 : peak} ax={(i) => (i === 0 || (i + 1) % 5 === 0 ? String(i + 1) : '')}
+              layers={v === 'cum' ? [{ tone: 'thu', v: cumT }, { tone: 'chi', v: cumC }] : [{ tone: 'thu', v: fl.thu }, { tone: 'chi', v: fl.thu.map(() => 0) }]}
+              line={pf.thu.some(x => x) ? (v === 'cum' ? cumP : pf.thu) : null} when={dayName}
+              read={(i) => (v === 'cum'
+                ? [['Thu', trieu(cumT[i]), 'thu'], ['Chi', trieu(cumC[i]), 'chi'], ['Thu trừ chi', trieu(cumT[i] - cumC[i])], ...(cumP[i] ? [['Thu tháng ' + pm, trieu(cumP[i]), 'ln']] : [])]
+                : [['Thu', trieu(fl.thu[i]), 'thu'], ...(fl.chi[i] ? [['Chi', trieu(fl.chi[i])]] : []), ...(pf.thu[i] ? [['Thu ngày ' + (i + 1) + '/' + pm, trieu(pf.thu[i]), 'ln']] : [])])} />}
+          </Fig>
+          <Fig c="c4" title={part ? 'Ước cả tháng' : 'Kết quả tháng'} sub={(lastY.empty ? 'Vạch đen là tháng ' + pm : 'Vạch đen là tháng ' + m + '/' + (y - 1)) + (part ? ', phần nhạt là ước' : '')}>
+            {() => <Gauge got={st.thu} est={est} mark={lastY.empty ? prev.thu : lastY.thu} big={trieu(est || st.thu)}
+              sub={part ? 'ước thu cả tháng' : 'tổng thu'}
+              kv={[part ? ['Đã thu tới ngày ' + part, trieu(st.thu)] : null, ['Trung bình mỗi ngày', trieu(st.thu / Math.max(1, fl.thu.length))],
+                lastY.empty ? (prev.empty ? null : ['Tháng ' + pm, trieu(prev.thu)]) : ['Tháng ' + m + '/' + (y - 1), trieu(lastY.thu)],
+                best ? ['Cao nhất, T' + best.m + '/' + best.mk.slice(0, 4), trieu(best.thu)] : null]} />}
+          </Fig>
+        </div>}
+
         <div className="g12">
-          <div className="card c7">
-            <div className="card-h"><CopyCard /><div><h3>Từ thu xuống {st.profit < 0 ? 'lỗ' : 'lãi'}</h3><p>Mỗi nhóm chi xén bớt một bậc, đơn vị triệu đồng</p></div></div>
-            <div className="card-b">{st.empty ? <div className="empty">Chưa có số để vẽ.</div> : <Cliff key={mk} thu={st.thu} groups={groups} profit={st.profit} />}</div>
-          </div>
+          <Fig c="c7" title={'Từ thu xuống ' + (st.profit < 0 ? 'lỗ' : 'lãi')} sub={(v) => (v === '100' ? 'Cứ 100 đồng thu về thì mỗi ô là một đồng' : 'Mỗi nhóm chi xén bớt một bậc, đơn vị triệu đồng')}
+            views={st.profit > 0 ? [['bac', 'Bậc thang'], ['100', '100 đồng']] : [['bac', 'Bậc thang']]}
+            table={st.empty ? null : () => ({ h: ['Khoản', 'Số tiền', 'Trên tổng thu'], r: [['Tổng thu', money(st.thu), '100%']].concat(groups.map(g => [g.g, '−' + money(g.amount), pct1(g.amount / Math.max(1, st.thu) * 100)])), f: [st.profit < 0 ? 'Lỗ' : 'Lãi', money(st.profit), pct1(margin)] })}>
+            {(v, big) => (st.empty ? <div className="empty">Chưa có số để vẽ.</div> : v === '100' ? <Hundred thu={st.thu} groups={groups} profit={st.profit} /> : <Cliff h={big ? 380 : 0} thu={st.thu} groups={groups} profit={st.profit} />)}
+          </Fig>
           <div className="card c5">
             <div className="card-h"><CopyCard /><div><h3>Đọc nhanh</h3><p>App tự soi số, bấm để tới đúng chỗ</p></div></div>
             <div className="card-b" style={{ paddingTop: 0 }}>
@@ -2009,25 +2669,22 @@ function ReportPage() {
         </div>
 
         <div className="g12">
-          <div className="card c7">
-            <div className="card-h"><CopyCard /><div><h3>Cơ cấu chi phí</h3><p>{cats.length} loại chi, tổng {moneyD(st.chi)}{st.salary ? ', chưa gồm lương tạm tính' : ''}</p></div>
-              <div className="sp"><span className="key"><span><i /> tháng trước</span></span></div></div>
-            <div className="card-b">
-              <Bars onPick={(r) => go({ page: 'expense', mk, cat: r.key })} rows={cats.slice(0, 8).map(c => ({
-                key: c.cat, label: catLabel(c.cat), value: c.amount, pct: c.pct, prev: (prevCats.find(x => x.cat === c.cat) || {}).amount || 0,
-              }))} />
-              {cats.length > 8 && <div className="hint" style={{ marginTop: 8 }}>
+          <Fig c="c7" title="Cơ cấu chi phí" sub={cats.length + ' loại chi, tổng ' + moneyD(st.chi) + (st.salary ? ', chưa gồm lương tạm tính' : '')} views={[['thanh', 'Thanh'], ['khoi', 'Khối']]}
+            table={() => ({ h: ['Loại chi', 'Tháng này', 'Tháng trước', 'Tỷ trọng'], r: rows.map(r => [r.label, money(r.value), money(r.prev), pct1(r.pct)]), f: ['Tổng chi', money(st.chi), money(prev.chi), ''] })}>
+            {(v, big) => (v === 'khoi' ? <Tree rows={rows} onPick={toCat} h={big ? 420 : 348} /> : <>
+              <div className="key kt"><span><i /> tháng trước</span></div>
+              <Bars onPick={toCat} rows={big ? rows : rows.slice(0, 8)} />
+              {!big && cats.length > 8 && <div className="hint" style={{ marginTop: 8 }}>
                 Còn {cats.length - 8} loại nhỏ nữa, cộng lại {moneyD(cats.slice(8).reduce((a, c) => a + c.amount, 0))}.</div>}
-            </div>
-          </div>
-          <div className="card c5">
-            <div className="card-h"><CopyCard />
-              <div><h3>Báo cáo để gửi</h3><p>Chép rồi dán vào Zalo, Telegram, email</p></div>
-              <div className="sp"><button className="btn pri" onClick={() => copyReport(db, mk, toast)}><Ic.copy size={15} /> Chép báo cáo</button></div>
-            </div>
-            <div className="card-b"><div className="report">{txt}</div></div>
-          </div>
+            </>)}
+          </Fig>
+          <Fig c="c5" title="Nhịp thu trong tháng" sub={'Triệu đồng mỗi ngày, tháng ' + m} views={[['thu', 'Theo thứ'], ['lich', 'Lịch']]}
+            table={() => ({ h: ['Ngày', 'Thu'], r: fl.thu.map((v, i) => [dayName(i), money(v)]), f: ['Cộng', money(sumOf(fl.thu))] })}>
+            {(v, big) => (v === 'lich' ? <Heat days={fl.thu} n={fl.n} y={y} m={m} big={big} /> : <Caps days={fl.thu} y={y} m={m} h={big ? 260 : 0} />)}
+          </Fig>
         </div>
+
+        <SendReport db={db} mk={mk} />
       </div>
     </div>
   );
@@ -2115,17 +2772,15 @@ function ExpensePage() {
       )}
 
       <div className="g12">
-        <div className="card c7">
-          <div className="card-h"><CopyCard /><div><h3>Chi phí theo loại</h3><p>Tên loại lấy nguyên từ sổ quỹ KiotViet</p></div>
-            <div className="sp"><span className="key"><span><i /> tháng trước</span></span></div></div>
-          <div className="card-b"><Bars onPick={setPick} rows={cats.map(barOf)} /></div>
-        </div>
-        <div className="card c5">
-          <div className="card-h"><CopyCard /><div><h3>Gom theo nhóm</h3><p>Tiền thật chảy về đâu</p></div></div>
-          <div className="card-b bars-tight">
-            <Bars rows={groups.map(g => ({ key: g.g, label: g.g, value: g.amount, pct: g.pct, prev: g.prev }))} />
-          </div>
-        </div>
+        <Fig c="c7" title="Chi phí theo loại" sub="Tên loại lấy nguyên từ sổ quỹ KiotViet, bấm để xem từng phiếu" views={[['thanh', 'Thanh'], ['khoi', 'Khối']]}
+          table={() => ({ h: ['Loại chi', 'Tháng này', 'Tháng trước', 'Tỷ trọng'], r: cats.map(c => [catLabel(c.cat), money(c.amount), money(prevOf(c.cat)), pct1(c.pct)]), f: ['Tổng chi', money(st.chi), '', ''] })}>
+          {(v, big) => (v === 'khoi' ? <Tree rows={cats.map(barOf)} onPick={setPick} h={big ? 440 : 420} /> : <><div className="key kt"><span><i /> tháng trước</span></div><Bars onPick={setPick} rows={cats.map(barOf)} /></>)}
+        </Fig>
+        <Fig c="c5" title="Gom theo nhóm" sub="Tiền thật chảy về đâu" views={[['vong', 'Vòng'], ['thanh', 'Thanh']]}
+          table={() => ({ h: ['Nhóm', 'Tháng này', 'Tháng trước', 'Tỷ trọng'], r: groups.map(g => [g.g, money(g.amount), money(g.prev), pct1(g.pct)]), f: ['Tổng chi', money(st.chi), '', ''] })}>
+          {(v) => (v === 'thanh' ? <div className="bars-tight"><Bars rows={groups.map(g => ({ key: g.g, label: g.g, value: g.amount, pct: g.pct, prev: g.prev }))} /></div>
+            : <Ring total={st.chi} label="Tổng chi" rows={groups.map(g => ({ key: g.g, label: g.g, value: g.amount }))} />)}
+        </Fig>
       </div>
 
       {pick && (
@@ -2246,13 +2901,23 @@ function PnlPage() {
           sub={best ? money(best.profit) + ' đ · thấp nhất T' + worst.m + ' (' + short(worst.profit) + ')' : ''} />
       </div>
 
-      <div className="card">
-        <div className="card-h"><CopyCard /><div><h3>Lợi nhuận theo tháng</h3><p>Triệu đồng, bấm một cột để mở báo cáo tháng đó</p></div></div>
-        <div className="chart-wrap">
-          <Cols height={210} active={best ? best.m - 1 : null} onPick={(i) => go({ page: 'report', mk: mKey(y, i + 1) })}
-            data={ys.months.map(s => ({ label: 'T' + s.m, value: s.empty ? 0 : s.profit, empty: s.empty, off: s.empty }))} />
-        </div>
-      </div>
+      <Fig title={'Đường đi năm ' + y} sub="Triệu đồng, bấm một cột để mở báo cáo tháng đó" views={[['lai', 'Lợi nhuận'], ['thang', 'Thu và chi'], ['cum', 'Cộng dồn']]}
+        table={() => ({ h: ['Tháng', 'Thu', 'Chi và lương', 'Lợi nhuận', 'Lũy kế'], r: ys.months.filter(s => !s.empty).map((s, i, a) => ['Tháng ' + s.m, money(s.thu), money(s.thu - s.profit), money(s.profit), money(sumOf(a.slice(0, i + 1).map(x => x.profit)))]),
+          f: ['Cả năm', money(ys.tot.thu), money(ys.tot.thu - ys.tot.profit), money(ys.tot.profit), ''] })}>
+        {(v, big) => {
+          const old = yearStats(db, y - 1).months, k = ys.months.reduce((a, s) => (s.empty ? a : s.m), 0);
+          if (v === 'lai' || !k) return <>
+            {old.some(o => !o.empty) && <div className="key kt"><span><u /> năm {y - 1}</span></div>}
+            <Cols height={big ? 320 : 236} active={best ? best.m - 1 : null} onPick={(i) => go({ page: 'report', mk: mKey(y, i + 1) })}
+              data={ys.months.map((s, i) => ({ label: 'T' + s.m, value: s.empty ? 0 : s.profit, old: old[i].empty ? 0 : old[i].profit, empty: s.empty, off: s.empty,
+                tip: 'Tháng ' + s.m + '/' + y + (s.empty ? '\nchưa có dữ liệu' : '\nThu ' + moneyD(s.thu) + '\nLợi nhuận ' + moneyD(s.profit)) + (old[i].empty ? '' : '\nNăm trước ' + moneyD(old[i].profit)) }))} /></>;
+          const f = v === 'cum' ? cumOf : (a) => a, L = ys.months.slice(0, k), T = f(L.map(s => s.thu)), C = f(L.map(s => s.thu - s.profit));
+          const O = old.some(o => !o.empty) ? f(old.map(s => s.thu)) : null;
+          return <Wave h={big ? 340 : 236} n={12} at0={k - 1} ax={(i) => 'T' + (i + 1)} layers={[{ tone: 'thu', v: T }, { tone: 'chi', v: C }]} line={O}
+            when={(i) => (v === 'cum' ? 'Tới tháng ' : 'Tháng ') + (i + 1)}
+            read={(i) => [['Thu', trieu(T[i]), 'thu'], ['Chi và lương', trieu(C[i]), 'chi'], ['Lợi nhuận', trieu(T[i] - C[i])], ...(O && O[i] ? [['Thu năm ' + (y - 1), trieu(O[i]), 'ln']] : [])]} />;
+        }}
+      </Fig>
 
       <div className="card">
         <div className="card-h"><CopyCard />
@@ -4543,6 +5208,7 @@ function App() {
         <Dock page={page} go={go} user={user} />
         {find && <Finder onClose={() => setFind(false)} go={go} user={user} onOut={signOut} />}
         <Toast msg={msg} />
+        <TipLayer />
       </div>
     </AppCtx.Provider>
   );
