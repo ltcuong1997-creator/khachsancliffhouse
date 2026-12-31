@@ -43,7 +43,9 @@ Dựng lại dữ liệu mẫu: vào **Cấu hình → Dựng lại từ đầu*
 - **Đọc nhanh** ở trang Báo cáo: app tự soi khoản chi nhảy vọt, lũy kế so năm ngoái, tháng chưa chốt lương,
   sổ quỹ trễ, người thiếu số tài khoản. Bấm vào là tới đúng chỗ. Luật nằm ở hàm `readNumbers`.
 - Tháng đang xem dùng chung cho Báo cáo, Chi phí, Sổ quỹ (`useMonth`).
-- Ba bộ màu Ngọc (mặc định) / Biển / Hoa giấy, đổi ở nút tên mình góc phải. Thêm bộ mới: một khối `html[data-th]` trong CSS
+- Cảnh biển ở đầu trang Báo cáo, màn đăng nhập và chân trang là hàm `Sea`, `Bay`, `City`: nhìn ra vịnh thấy Hòn Tre
+  và cáp treo, nhìn vào thấy khu Cầu Đá (đồi, Cliff House, đường Trần Phú, Viện Hải dương học). Trời đổi theo giờ (`skyNow`).
+- Ba bộ màu Biển nắng (mặc định) / Biển sâu / Hoa giấy, đổi ở nút tên mình góc phải. Thêm bộ mới: một khối `html[data-th]` trong CSS
   + một dòng trong `THEMES`. Màu phải là mã hex, `html2canvas` (Copy ảnh, PDF) không đọc được `color-mix`/`oklch`.
 - Bản dịch JSX được cất trong `localStorage` theo mã băm mã nguồn, lần mở sau khỏi tải Babel.
 
