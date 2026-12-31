@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F7F5F4">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-title" content="Cliff House">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -15,53 +15,51 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=K2D:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var _t=localStorage.getItem("ch_theme");if(_t)document.documentElement.dataset.th=_t}catch(e){}</script>
 <style>
 /* =====================================================================
-   NỀN NGÀ, THẺ NỔI, KHÔNG VIỀN NGĂN
+   VÁCH ĐÁ & BIỂN (31/12/2026)
    ---------------------------------------------------------------------
-   Dựng theo đúng nguyên tắc của ZSpace: NỀN NGÀ chạy liền mạch cho cả trang, cột menu, thanh trên
-   và mọi khe hở giữa các thẻ — chỉ THẺ NỘI DUNG mới trắng tinh. Mắt tự tách được "vùng ngà =
-   điều hướng / vùng trắng = làm việc" mà không cần một đường kẻ nào, nên bỏ được toàn bộ viền.
-   Chiều sâu đến từ BÓNG NHIỀU TẦNG chứ không phải nghiêng/xoay: một tầng sát viền cho nét, hai
-   tầng rộng rất nhạt cho độ nổi. Bảng số liệu vẫn phẳng để còn gõ được.
-   Màu thương hiệu là vàng đồng của khách sạn, không lấy xanh ngọc của ZSpace.
+   Dựng theo giao diện ZSpace đang chạy: nền TRẮNG, thẻ trắng viền mảnh bo lớn, gần như không bóng;
+   cả app chỉ MỘT màu trải từ nhạt tới đậm (--v0 → --d3); số lớn đè lên sóng nhiều lớp.
+   Xanh lá / đỏ chỉ dùng khi con số có nghĩa tốt / xấu.
+   Mọi màu khai thẳng mã hex, KHÔNG dùng color-mix/oklch: html2canvas (nút Copy ảnh, PDF phiếu lương)
+   gặp hàm màu mới là ném lỗi. Thêm bộ màu: một khối html[data-th] ở đây + một dòng THEMES trong mã.
    ===================================================================== */
 :root{
-  --ink:#14181C;
-  --ink-2:#1F252B;
-  --canvas:#F7F5F4;          /* ngà ấm — nền của TẤT CẢ trừ thẻ */
-  --card:#FFFFFF;
-  --line:#E8E5E3;
-  --line-soft:#F1EFED;
-  --txt:#14181C;
-  --txt-2:#5A6068;
-  --txt-3:#8B9199;
-  --brand:#B07D2B;
-  --brand-dark:#8C6220;
-  --brand-bright:#D9A23F;
-  --brand-wash:#FAF3E4;
-  --green:#12875A;
-  --green-wash:#E6F4EE;
-  --red:#C4443C;
-  --red-wash:#FBECEB;
-  --blue:#2F6DB5;
-  --blue-wash:#EAF1FA;
-  --violet:#6C5CE7;
-  --violet-wash:#EFEDFE;
-  --amber:#D98A0B;
-  --amber-wash:#FDF3E0;
-  --r:12px; --r-l:18px; --r-xl:24px;
-  /* Ba tầng bóng: sát viền cho nét, rộng vừa cho khối, rộng rất nhạt cho độ cao */
-  --sh-1:0 1px 2px rgba(20,24,28,.05), 0 4px 10px rgba(20,24,28,.05);
-  --sh-card:0 1px 2px rgba(20,24,28,.05), 0 5px 14px rgba(20,24,28,.055), 0 16px 40px rgba(20,24,28,.05);
-  --sh-up:0 2px 4px rgba(20,24,28,.05), 0 8px 18px rgba(20,24,28,.07), 0 26px 52px rgba(20,24,28,.08);
-  --sh-brand:0 4px 12px rgba(176,125,43,.26);
+  --canvas:#fff; --card:#fff;
+  --cell:#f5f2ef; --line:#ebe6e2; --line-soft:#f3efec; --line-2:#d7cfc9;
+  --ink:#1c1713; --ink-2:#37302a; --txt:#1c1713; --txt-2:#5a5149; --txt-3:#7a716a;
+  --wash:#fbf5ec; --brand-wash:#f9eee0;
+  --v0:#f1dabb; --v0b:#e6c597; --v1:#d5a868; --v1b:#c49041; --brand:#b07d2b; --brand-bright:#e8b45e;
+  --d:#784c00; --d2:#583602; --d3:#3e2506; --brand-dark:#784c00; --shc:62,37,6;
+  --green:#12805a; --green-wash:#e7f5ee;
+  --red:#c03a33; --red-wash:#fcedeb;
+  --blue:#2f6db5; --blue-wash:#eaf1fa;
+  --violet:#784c00; --violet-wash:#f9eee0;
+  --amber:#b56f00; --amber-wash:#fdf3e0;
+  --r:14px; --r-l:24px; --r-xl:28px;
+  --sh-1:0 0 0 1px var(--line);
+  --sh-card:0 18px 34px -32px rgba(var(--shc),.4);
+  --sh-up:0 24px 54px -18px rgba(var(--shc),.34), 0 0 0 1px var(--line);
   --sans:'K2D', system-ui, -apple-system, sans-serif;
-  --nav-w:240px;
-  --top-h:64px;
-  /* Nhịp chung của mọi chuyển động chậm — cùng một đường cong thì cả app đi cùng một nhịp thở */
+  --gx:28px;
   --ease:cubic-bezier(.16,1,.3,1);
+  --sp:cubic-bezier(.3,1.25,.4,1);
 }
+@supports (transition-timing-function:linear(0,1)){:root{--sp:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017 19.4%,1.055 22.5%,1.068 25.9%,1.061 30%,1.016 41.8%,1.001 51.4%,.997 63%,1)}}
+html[data-th="bien"]{
+  --cell:#eff3f6; --line:#e2e8ec; --line-soft:#eef2f5; --line-2:#cbd2d8;
+  --ink:#121b22; --ink-2:#26333d; --txt:#121b22; --txt-2:#4b545c; --txt-3:#6c747c;
+  --wash:#f1f8fd; --brand-wash:#e4f2fd;
+  --v0:#c5e3f9; --v0b:#a4d1f1; --v1:#7bb9e4; --v1b:#59a4d6; --brand:#1f6f9e; --brand-bright:#7dc6fe;
+  --d:#135e82; --d2:#09445e; --d3:#083041; --brand-dark:#135e82; --violet:#135e82; --violet-wash:#e4f2fd; --shc:8,48,65}
+html[data-th="gach"]{
+  --cell:#f6f1f0; --line:#ede5e3; --line-soft:#f5efee; --line-2:#d9cecc;
+  --ink:#201715; --ink-2:#3b2e2a; --txt:#201715; --txt-2:#5c4f4c; --txt-3:#7c706d;
+  --wash:#fff5f2; --brand-wash:#ffebe5;
+  --v0:#ffd3c4; --v0b:#ffb79f; --v1:#f69371; --v1b:#e8764e; --brand:#c2532b; --brand-bright:#ffa37f;
+  --d:#91341c; --d2:#6a2416; --d3:#4a1a12; --brand-dark:#91341c; --violet:#91341c; --violet-wash:#ffebe5; --shc:74,26,18}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{font-family:var(--sans);background:var(--canvas);color:var(--txt);font-size:14.5px;line-height:1.5;-webkit-font-smoothing:antialiased;overscroll-behavior-y:contain}
@@ -69,229 +67,300 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 button{cursor:pointer;border:none;background:none}
 a{color:inherit;text-decoration:none}
 svg{flex-shrink:0}
-::-webkit-scrollbar{width:9px;height:9px}
-::-webkit-scrollbar-thumb{background:#DAD6D3;border-radius:9px}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:9px}
 ::-webkit-scrollbar-track{background:transparent}
-:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+:focus-visible{outline:2px solid var(--d);outline-offset:2px}
+input[type=checkbox]{accent-color:var(--d)}
 .mono{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.eyebrow{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--txt-3)}
-.hint{font-size:12px;color:var(--txt-3);line-height:1.5}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:-.01em;color:var(--txt-2)}
+.hint{font-size:12.5px;color:var(--txt-3);line-height:1.5}
+.nums{font-variant-numeric:tabular-nums}
 
-/* ================= KHUNG ================= */
-.shell{display:flex;min-height:100vh;min-height:100dvh}
-/* Đổi đúng một biến --nav-w là cả cột menu lẫn lề trái vùng làm việc đi theo */
-.shell.nav-min{--nav-w:76px}
-.nav{width:var(--nav-w);flex:0 0 var(--nav-w);background:var(--canvas);color:var(--txt);
-  display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:40;padding:4px 12px 0}
-.nav-brand{padding:16px 6px 14px;display:flex;align-items:center;gap:11px}
-.logo{width:38px;height:38px;border-radius:12px;flex:0 0 38px;overflow:hidden;
-  background:linear-gradient(150deg,var(--brand-bright),var(--brand-dark));
-  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;
-  letter-spacing:-.02em;box-shadow:var(--sh-brand)}
-/* Dùng nguyên ảnh toà nhà, không cắt xén. Ảnh gốc vuông 428x428 nên vừa khít ô vuông,
-   object-fit:cover chỉ để phòng trường hợp sau này thay bằng ảnh không vuông. */
+/* ================= THANH TRÊN: logo · viên thuốc menu · tìm + tài khoản ================= */
+.top{position:sticky;top:0;z-index:40;height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;
+  padding:0 var(--gx);background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.top-b{display:flex;align-items:center;gap:11px;min-width:0;text-align:left;padding:0;justify-self:start}
+.top-b b{display:block;font-size:16.5px;font-weight:700;letter-spacing:-.04em;line-height:1.1;white-space:nowrap}
+.top-b small{display:block;font-size:12px;color:var(--txt-3);line-height:1.3;white-space:nowrap}
+.logo{width:38px;height:38px;border-radius:12px;flex:0 0 38px;overflow:hidden;background:var(--d);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;transition:transform .5s var(--sp)}
+.top-b:hover .logo{transform:translateY(-2px)}
 .logo img{width:100%;height:100%;object-fit:cover;display:block}
-.nav-nm{min-width:0}
-.nav-brand b{font-size:15px;font-weight:700;letter-spacing:-.01em;display:block;line-height:1.15;color:var(--txt)}
-.nav-brand small{font-size:10px;color:var(--txt-3);letter-spacing:.1em;text-transform:uppercase;font-weight:600}
-.nav-min-btn{margin-left:auto;width:30px;height:30px;border-radius:9px;color:var(--txt-3);
-  display:flex;align-items:center;justify-content:center;flex:0 0 30px;transition:background .16s,color .16s}
-.nav-min-btn:hover{background:rgba(20,24,28,.06);color:var(--txt)}
-/* Bỏ hẳn thanh cuộn xám của cột menu — vẫn cuộn được bằng con lăn / vuốt */
-.nav-scroll{flex:1;overflow-y:auto;padding:0 0 14px;position:relative;scrollbar-width:none;-ms-overflow-style:none}
-.nav-scroll::-webkit-scrollbar{display:none;width:0;height:0}
-.nav-group{margin:15px 0 5px;padding:0 10px;font-size:11px;font-weight:600;letter-spacing:.02em;
-  color:var(--txt-3);white-space:nowrap;overflow:hidden}
-.nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:8px 11px;border-radius:10px;
-  color:var(--txt-2);font-weight:500;font-size:14px;margin-bottom:2px;text-align:left;
-  position:relative;z-index:1;transition:color .2s,background-color .2s}
-.nav-item:hover{background:rgba(20,24,28,.05);color:var(--txt)}
-.nav-item .ic{width:18px;height:18px;flex:0 0 18px;color:var(--txt-3);transition:color .2s}
-/* Mục đang mở KHÔNG tự tô nền — viên pill .nav-hl trượt tới nằm dưới nó mới là cái tô màu */
-.nav-item.on{background:transparent;color:#fff;font-weight:600}
-.nav-item.on .ic{color:#fff}
-.nav-lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* Viên highlight trượt: JS đo vị trí mục đang mở (useHlRect), CSS chỉ lo trượt top/height */
-.nav-hl{position:absolute;left:0;right:0;border-radius:10px;background:var(--brand);
-  box-shadow:var(--sh-brand);z-index:0;pointer-events:none;
-  transition:top .5s var(--ease),height .5s var(--ease)}
-.nav-foot{border-top:1px solid var(--line);padding:12px 2px 16px;margin-top:auto}
-.nav-user{display:flex;align-items:center;gap:10px;padding:9px;border-radius:12px;
-  background:var(--card);box-shadow:var(--sh-1)}
-.nav-user b{font-size:13px;display:block;line-height:1.25;color:var(--txt)}
-.nav-user small{font-size:11px;color:var(--txt-3);display:block}
-.av{width:30px;height:30px;border-radius:99px;flex:0 0 30px;background:var(--brand);color:#fff;
-  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
-.nav-out{margin-top:8px;width:100%;padding:8px;border-radius:10px;background:var(--card);
-  color:var(--txt-2);font-size:13px;font-weight:600;box-shadow:var(--sh-1);transition:color .16s,box-shadow .2s}
-.nav-out:hover{color:var(--red);box-shadow:var(--sh-up)}
+.pill{position:relative;display:flex;align-items:center;height:42px;padding:4px;border-radius:99px;background:#fff;
+  box-shadow:0 0 0 1px var(--line),0 8px 20px -12px rgba(var(--shc),.28)}
+.pill-hl{position:absolute;top:4px;height:34px;border-radius:99px;background:var(--d);pointer-events:none;
+  transition:left .55s var(--sp),width .55s var(--sp)}
+.pill button{position:relative;z-index:1;height:34px;padding:0 13px;border-radius:99px;display:flex;align-items:center;gap:7px;
+  font-size:13.5px;font-weight:600;letter-spacing:-.015em;color:var(--txt-2);white-space:nowrap;transition:color .25s,background-color .2s}
+.pill button .ic{width:17px;height:17px}
+.pill button:hover{color:var(--d);background:var(--cell)}
+.pill button.on,.pill button.on:hover{color:#fff;background:none}
+.pill button:active .ic{transform:scale(.88)}
+.pill .gap{width:1px;height:16px;background:var(--line);margin:0 5px;flex:none}
+.top-r{display:flex;align-items:center;justify-content:flex-end;gap:8px;position:relative}
+.rb{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--cell);color:var(--txt);
+  font-size:12.5px;font-weight:700;transition:background-color .2s,transform .18s var(--ease);flex:none}
+.rb:hover{background:var(--line)}
+.rb:active{transform:scale(.93)}
+.rb.fill{background:var(--d);color:#fff}
+.rb.fill:hover{background:var(--d2)}
+.find{height:38px;border-radius:99px;background:var(--cell);display:flex;align-items:center;gap:8px;padding:0 8px 0 13px;color:var(--txt-3);font-size:13.5px;transition:background-color .2s}
+.find:hover{background:var(--line)}
+.find kbd{font:600 11px var(--sans);background:#fff;border-radius:7px;padding:3px 7px;color:var(--txt-2)}
+@media(max-width:1330px){.find span,.find kbd{display:none}.find{width:38px;padding:0;justify-content:center;border-radius:50%;color:var(--txt)}}
+@media(max-width:1240px){.pill button{padding:0 11px}.pill button:not(.on) span{display:none}}
+/* bảng tài khoản */
+.me{position:absolute;right:0;top:48px;width:270px;background:#fff;border-radius:22px;padding:8px;box-shadow:var(--sh-up);
+  transform-origin:92% 0;animation:popIn .24s var(--ease);z-index:5}
+.me-h{padding:10px 12px 12px}
+.me-h b{display:block;font-weight:600;font-size:15px;letter-spacing:-.02em}
+.me-h small{color:var(--txt-3);font-size:12.5px}
+.me-th{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 4px 8px}
+.me-th button{border-radius:15px;padding:6px 6px 8px;font-size:12px;font-weight:500;color:var(--txt-2);transition:background-color .2s}
+.me-th button i{display:block;height:44px;border-radius:11px;margin-bottom:6px}
+.me-th button:hover{background:var(--cell)}
+.me-th button.on{background:var(--cell);color:var(--txt);font-weight:600}
+.me-i{width:100%;display:flex;align-items:center;gap:10px;height:42px;padding:0 12px;border-radius:14px;font-size:14px;font-weight:500;text-align:left}
+.me-i:hover{background:var(--cell)}
+.me-i.out{color:var(--red)}
+@keyframes popIn{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
 
-/* ---- MENU THU GỌN: chỉ còn dải icon ---- */
-.nav-min .nav-brand{flex-direction:column;gap:10px;padding:16px 0 12px}
-.nav-min .nav-nm{display:none}
-.nav-min .nav-min-btn{margin-left:0}
-.nav-min .nav-item{justify-content:center;padding:10px 0;gap:0}
-.nav-min .nav-lb{display:none}
-.nav-min .nav-hl{right:auto;width:52px}
-/* Nhãn nhóm thu lại thành một vạch mảnh — vẫn thấy ranh giới nhóm mà không tốn dòng chữ */
-.nav-min .nav-group{height:1px;padding:0;margin:10px 14px;background:var(--line);color:transparent;overflow:hidden;font-size:0}
-.nav-min .nav-foot{padding:12px 0 16px}
-.nav-min .nav-user{justify-content:center;padding:6px}
-.nav-min .nav-user .who{display:none}
-.nav-min .nav-out{font-size:0;padding:9px 0}
-.nav-min .nav-out::before{content:'⏻';font-size:14px}
-/* ---- Rê chuột vào một icon thì ĐÚNG mục đó dãn ngang ra hiện tên ----
-   Khó ở chỗ .nav-scroll phải overflow-y:auto (menu dài hơn màn hình), mà overflow-y khác visible là
-   trình duyệt ép luôn overflow-x -> nhãn dãn ra ngoài 76px bị cắt mất. Cách gỡ của ZSpace: cho vùng
-   cuộn RỘNG hẳn ra đè lên nội dung trang nhưng trong suốt và pointer-events:none — chỉ riêng từng
-   mục menu nhận chuột. Chỗ trống bên phải vẫn bấm xuyên xuống trang như thường, con lăn trên icon
-   vẫn cuộn menu vì sự kiện cuộn đi theo cây phần tử chứ không theo vùng bắt chuột. */
-@media(hover:hover) and (min-width:961px){
-  .nav-min .nav-scroll{width:340px;overflow-x:hidden;pointer-events:none;padding-right:20px}
-  /* Vùng cuộn phải rộng 340px thì nhãn mới dãn ra ngoài được, nhưng vạch ngăn nhóm là khối
-     block nên nó ăn theo luôn 340px và kẻ một đường dài tràn ra giữa trang. Chốt cứng bề ngang
-     đúng bằng dải icon: 52px pill trừ 2×14px lề = 24px, nằm gọn chính giữa cột. */
-  .nav-min .nav-group{width:24px}
-  .nav-min .nav-item{pointer-events:auto;width:fit-content;min-width:52px;max-width:52px;
-    justify-content:flex-start;padding:10px 16px 10px 17px;gap:12px;overflow:hidden;white-space:nowrap;
-    transition:max-width .42s var(--ease),background-color .2s,box-shadow .3s,color .2s}
-  .nav-min .nav-lb{display:inline;opacity:0;transform:translateX(-8px);
-    transition:opacity .18s ease,transform .38s var(--ease)}
-  .nav-min .nav-item:hover{max-width:280px;z-index:3;background:var(--card);color:var(--txt);box-shadow:var(--sh-up)}
-  .nav-min .nav-item.on:hover{background:var(--brand);color:#fff;box-shadow:var(--sh-brand)}
-  .nav-min .nav-item:hover .nav-lb{opacity:1;transform:none;transition-delay:.06s}
-}
-
-.main{flex:1;margin-left:var(--nav-w);min-width:0;display:flex;flex-direction:column}
-/* Thanh trên cùng nền ngà, không viền dưới — chỉ hơi mờ khi nội dung trượt qua bên dưới */
-.topbar{height:var(--top-h);background:rgba(247,245,244,.78);backdrop-filter:blur(14px) saturate(160%);
-  -webkit-backdrop-filter:blur(14px) saturate(160%);display:flex;align-items:center;gap:14px;
-  padding:0 22px;position:sticky;top:0;z-index:30}
-.topbar h1{font-size:20px;font-weight:700;margin:0;letter-spacing:-.02em;line-height:1.25}
-.topbar .sub{font-size:12px;color:var(--txt-3);font-weight:500;line-height:1.3}
-.top-right{margin-left:auto;display:flex;align-items:center;gap:9px}
-.top-date{font-size:13px;font-weight:600;color:var(--txt-3);background:var(--card);border-radius:99px;
-  padding:7px 13px;box-shadow:var(--sh-1);white-space:nowrap;transition:box-shadow .2s}
-.top-date:hover{box-shadow:var(--sh-up)}
-/* Vùng làm việc dùng trọn bề ngang: thu gọn menu là bảng tự rộng thêm đúng 164px */
-.page{padding:20px 22px 40px;max-width:none;width:100%}
+/* ================= ĐẦU TRANG ================= */
+.shell{min-height:100vh;min-height:100dvh}
+.ph{display:flex;align-items:flex-end;gap:14px 20px;flex-wrap:wrap;padding:20px var(--gx) 0;position:relative;z-index:6}
+.ph h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.05em;line-height:1.15}
+.ph .sub{font-size:14.5px;color:var(--txt-3);letter-spacing:-.01em;margin-top:2px}
+.ph-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ph-slot{display:contents}
+.page{padding:18px var(--gx) 56px;width:100%}
 
 /* ================= MẢNH GHÉP ================= */
-/* Thẻ: bỏ viền, nổi bằng bóng, bo tròn hơn */
-.card{background:var(--card);border:none;border-radius:var(--r-l);box-shadow:var(--sh-card);
-  margin-bottom:16px;overflow:hidden;transition:box-shadow .3s cubic-bezier(.22,1,.36,1)}
-.card:hover{box-shadow:var(--sh-up)}
-/* Thẻ lồng trong thẻ phải CHÌM xuống, không được nổi chồng lên nhau */
-.card .card{box-shadow:none;background:var(--canvas);border-radius:14px}
-.card .card:hover{box-shadow:none}
-.card-h{padding:15px 18px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.card-h h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}
-.card-h p{margin:1px 0 0;font-size:12px;color:var(--txt-3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--sh-card);margin-bottom:16px;overflow:hidden}
+.card .card{box-shadow:none;border-radius:16px}
+.card-h{padding:18px 22px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.card-h h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.03em;line-height:1.3}
+.card-h p{margin:1px 0 0;font-size:13px;color:var(--txt-3)}
 .card-h .sp{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.card-b{padding:18px}
+.card-b{padding:6px 22px 22px}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch;margin-bottom:16px}
+.g12 > .card{margin:0}
+.c5{grid-column:span 5}.c7{grid-column:span 7}.c4{grid-column:span 4}.c8{grid-column:span 8}
 
-.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:10px;
-  background:var(--card);border:1px solid transparent;font-size:13px;font-weight:600;
-  box-shadow:var(--sh-1);transition:box-shadow .22s,background .16s,color .16s;white-space:nowrap}
-.btn:hover{background:#fff;box-shadow:var(--sh-up)}
-.btn.pri{background:var(--brand);color:#fff;box-shadow:var(--sh-brand)}
-.btn.pri:hover{background:var(--brand-dark);box-shadow:0 8px 22px rgba(176,125,43,.3)}
-.btn.dark{background:var(--ink);color:#fff;box-shadow:0 4px 14px rgba(20,24,28,.2)}
-.btn.dark:hover{background:var(--ink-2);box-shadow:0 8px 22px rgba(20,24,28,.26)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 16px;border-radius:99px;
+  background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;font-weight:600;letter-spacing:-.01em;
+  transition:background-color .2s,color .2s,transform .18s var(--ease);white-space:nowrap}
+.btn:hover{background:var(--cell)}
+.btn:active:not(:disabled){transform:scale(.96)}
+.btn.pri,.btn.dark{background:var(--d);color:#fff;box-shadow:none}
+.btn.pri:hover,.btn.dark:hover{background:var(--d2)}
 .btn.danger{color:var(--red)}
 .btn.danger:hover{background:var(--red-wash)}
-.btn.sm{padding:5px 10px;font-size:12px;border-radius:9px}
-.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:var(--sh-1)}
+.btn.sm{height:32px;padding:0 13px;font-size:12.5px}
+.btn.lg{height:50px;font-size:15px;width:100%}
+.btn:disabled{opacity:.42;cursor:not-allowed}
 
-.inp{width:100%;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:#fff;
-  font-size:13.5px;transition:border-color .16s,box-shadow .16s}
-.inp:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(176,125,43,.13)}
+.inp{width:100%;height:42px;padding:0 13px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:14px;transition:border-color .16s,box-shadow .16s}
+.inp:hover{border-color:var(--line-2)}
+.inp:focus{outline:none;border-color:var(--d);box-shadow:0 0 0 3px var(--brand-wash)}
+.inp:disabled{background:var(--cell);color:var(--txt-3)}
 .inp.num{text-align:right;font-variant-numeric:tabular-nums}
-select.inp{cursor:pointer}
-select.inp:hover{border-color:#D8D3D0}
+select.inp{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:34px;background-repeat:no-repeat;background-position:right 12px center;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%237a716a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E")}
+.tb .inp{height:36px;border-radius:12px}
+.tb .r > .inp{max-width:150px;margin-left:auto;display:block}
 .fld{margin-bottom:12px}
-.fld label{display:block;font-size:12px;font-weight:600;color:var(--txt-2);margin-bottom:5px}
+.fld label{display:block;font-size:13px;font-weight:500;color:var(--txt-2);margin-bottom:5px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+/* chọn tháng: một viên liền, hai nút lật hai đầu */
+.mp{display:flex;align-items:center;height:42px;padding:4px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.mp button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;transition:background-color .2s,transform .18s var(--ease)}
+.mp button:hover:not(:disabled){background:var(--cell)}
+.mp button:active:not(:disabled){transform:scale(.9)}
+.mp button:disabled{opacity:.25;cursor:default}
+.mp button:first-child svg{transform:rotate(180deg)}
+.mp select{appearance:none;-webkit-appearance:none;border:0;background:none;height:34px;padding:0 10px;font-weight:600;font-size:14.5px;letter-spacing:-.02em;
+  text-align:center;text-align-last:center;cursor:pointer;border-radius:99px;min-width:126px}
+.mp select:hover{background:var(--cell)}
 
-.tag{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:700;white-space:nowrap}
-.t-gray{background:#EFEDEB;color:var(--txt-2)}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-gray{background:var(--cell);color:var(--txt-2)}
 .t-green{background:var(--green-wash);color:var(--green)}
 .t-red{background:var(--red-wash);color:var(--red)}
-.t-amber{background:var(--amber-wash);color:#8A6008}
+.t-amber{background:var(--amber-wash);color:#8a5500}
 .t-blue{background:var(--blue-wash);color:var(--blue)}
-.t-brand{background:var(--brand-wash);color:var(--brand-dark)}
-.t-violet{background:var(--violet-wash);color:var(--violet)}
+.t-brand,.t-violet{background:var(--brand-wash);color:var(--d)}
 
 .scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table.tb{width:100%;border-collapse:collapse;font-size:13.5px}
-table.tb th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
-  color:var(--txt-3);padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--card)}
-table.tb td{padding:10px 12px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
-table.tb tr:last-child td{border-bottom:none}
-table.tb tbody tr:hover{background:#FBFAF9}
+table.tb{width:100%;border-collapse:collapse;font-size:14px}
+table.tb th{text-align:left;font-size:12.5px;font-weight:500;color:var(--txt-3);padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--card)}
+table.tb td{padding:11px 12px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+table.tb tr > :first-child{padding-left:22px}
+table.tb tr > :last-child{padding-right:22px}
+.modal table.tb tr > :first-child{padding-left:4px}
+.modal table.tb tr > :last-child{padding-right:4px}
+table.tb tbody tr:last-child td{border-bottom:none}
+table.tb tbody tr{transition:background-color .16s}
+table.tb tbody tr:hover{background:var(--wash)}
+table.tb b{font-weight:600}
 table.tb .r{text-align:right;font-variant-numeric:tabular-nums}
-table.tb tfoot td{padding:11px 12px;border-top:2px solid var(--line);font-weight:700;background:#FBFAF9}
-.empty{padding:40px 20px;text-align:center;color:var(--txt-3);font-size:13.5px}
+table.tb tfoot td{padding:13px 12px;font-weight:600;background:var(--cell)}
+.empty{padding:44px 20px;text-align:center;color:var(--txt-3);font-size:14px}
+.av{width:36px;height:36px;border-radius:50%;flex:0 0 36px;background:var(--v0);color:var(--d2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px}
 
 /* ================= CHỈ SỐ ================= */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
-.stat{background:var(--card);border:none;border-radius:var(--r-l);padding:15px 17px;
-  box-shadow:var(--sh-card);position:relative;overflow:hidden;transition:box-shadow .3s cubic-bezier(.22,1,.36,1)}
-.stat:hover{box-shadow:var(--sh-up)}
-.stat .lb{font-size:11.5px;font-weight:500;color:var(--txt-3);display:flex;align-items:center;gap:7px;margin-bottom:7px}
-.stat .ic-sq{width:26px;height:26px;border-radius:9px;flex:0 0 26px;background:var(--canvas);
-  display:flex;align-items:center;justify-content:center;font-size:13px}
-.stat .vl{font-size:24px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15}
-.stat .dt{font-size:11.5px;color:var(--txt-3);margin-top:5px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-/* Thẻ nổi bật: khối tối đặc, là điểm neo mắt của cả hàng chỉ số */
-.stat.hero{background:linear-gradient(140deg,var(--ink),#242C33);color:#fff;box-shadow:0 2px 4px rgba(20,24,28,.1),0 10px 24px rgba(20,24,28,.18),0 28px 56px rgba(20,24,28,.16)}
-.stat.hero:hover{box-shadow:0 4px 8px rgba(20,24,28,.12),0 14px 30px rgba(20,24,28,.22),0 34px 66px rgba(20,24,28,.2)}
-.stat.hero .lb{color:#9AA4AD}
-.stat.hero .dt{color:#8D97A0}
-.stat.hero .ic-sq{background:rgba(255,255,255,.1)}
-.up{color:var(--green);font-weight:700}
-.dn{color:var(--red);font-weight:700}
-.stat.hero .up{color:#3FCB8E}
-.stat.hero .dn{color:#F08078}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px 18px 16px;min-width:0}
+.stat .lb{font-size:13px;color:var(--txt-3);margin-bottom:3px}
+.stat .vl{font-size:27px;font-weight:600;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat .dt{font-size:12.5px;color:var(--txt-3);margin-top:4px;line-height:1.45}
+.stat .pb{height:7px;border-radius:9px;background:var(--cell);margin-top:9px;overflow:hidden}
+.stat .pb i{display:block;height:100%;border-radius:9px;background:var(--brand);transition:width .8s var(--ease)}
+.stat.hero{background:var(--d);border-color:var(--d);color:#fff}
+.stat.hero .lb,.stat.hero .dt{color:var(--v0)}
+.stat.hero .pb{background:rgba(255,255,255,.22)}
+.stat.hero .pb i{background:#fff}
+.up,.dn{font-weight:600;white-space:nowrap}
+.up{color:var(--green)}.dn{color:var(--red)}
+.up svg,.dn svg{vertical-align:-1px}
+.stat.hero :is(.up,.dn),.wv :is(.up,.dn){color:#fff}
 
-/* ================= BẢNG P&L =================
-   Đọc như báo cáo kế toán: chỉ ba dòng đậm (Doanh thu · Tổng chi phí · Lợi nhuận), nhóm chi
-   nhạt hơn, loại chi thụt vào và nhạt nhất. Nền chỉ dùng cho cột Cả năm và dòng Lợi nhuận. */
-table.pnl{width:100%;min-width:1080px;border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}
-table.pnl th,table.pnl td{padding:9px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line-soft)}
-table.pnl th{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--txt-3);
-  background:var(--card);border-bottom:1px solid var(--line)}
-table.pnl .lbl{text-align:left;position:sticky;left:0;z-index:1;background:var(--card);min-width:220px;
-  box-shadow:inset -1px 0 0 var(--line-soft)}
+/* ================= SÓNG NHIỀU LỚP ================= */
+.sea{position:absolute;inset:0;overflow:hidden;pointer-events:none;transform:translateZ(0)}
+.sea > i{position:absolute;left:0;right:0;top:0;height:130%}
+.sea > i::after{content:"";position:absolute;left:0;right:0;top:149px;bottom:0;background:var(--c)}
+.sea canvas{position:absolute;left:0;top:-80px;animation:drift var(--t) linear infinite;animation-direction:var(--o);will-change:transform}
+.sea.off canvas{animation-play-state:paused}
+@keyframes drift{to{transform:translate3d(calc(-1*var(--p)),0,0)}}
+@media(prefers-reduced-motion:reduce){.sea canvas{animation:none}}
+
+/* ================= MÀN MỞ ĐẦU TRANG BÁO CÁO ================= */
+.wv{position:relative;margin:-108px calc(-1*var(--gx)) 0;padding:116px var(--gx) 0;height:812px;display:flex;flex-direction:column;overflow:hidden}
+.wv-t{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(430px,41%);gap:40px;align-items:end}
+.wv-n{display:flex;align-items:baseline;gap:14px;white-space:nowrap}
+.wv-n .vl{font-size:clamp(120px,13.6vw,204px);font-weight:700;letter-spacing:-.075em;line-height:1;margin-left:-.045em;font-variant-numeric:tabular-nums}
+.wv-n small{font-size:30px;font-weight:600;letter-spacing:-.05em}
+.wv-n.neg .vl{color:var(--red)}
+.wv-s{margin:20px 0 0;font-size:16px;letter-spacing:-.015em;color:var(--txt-2)}
+.wv .wv-s :is(.up){color:var(--green)}.wv .wv-s :is(.dn){color:var(--red)}
+.wv-b{position:relative;z-index:2;margin-top:auto;color:#fff;padding-bottom:62px}
+.wv-b h2{margin:0;font-size:clamp(34px,3.9vw,56px);font-weight:700;letter-spacing:-.055em;line-height:1.08;text-wrap:balance}
+.wv-b > p{margin:8px 0 0;font-size:16px;letter-spacing:-.01em;max-width:760px}
+.wv-b > p button{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:0;margin-left:6px}
+.wv-m{display:grid;gap:36px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.3)}
+.wv-m > div{min-width:0}
+.wv-m .g{height:30px;display:flex;align-items:flex-end;gap:2px;margin-bottom:9px}
+.wv-m .g i{flex:1;min-width:0;border-radius:2px;background:rgba(255,255,255,.45)}
+.wv-m .g i.on{background:#fff}
+.wv-m .g u{display:block;width:100%;height:10px;border-radius:6px;background:rgba(255,255,255,.3);overflow:hidden}
+.wv-m .g u i{display:block;height:100%;background:#fff;border-radius:6px}
+/* tấm trắng trồi lên trên sóng */
+.lift{position:relative;z-index:3;margin:-34px calc(-1*var(--gx)) 0;padding:26px var(--gx) 0;background:#fff;border-radius:34px 34px 0 0}
+
+/* ---- Đọc nhanh ---- */
+.rd{list-style:none;margin:0;padding:0}
+.rd li + li{border-top:1px solid var(--line-soft)}
+.rd li > *{width:100%;display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:3px 12px;align-items:center;text-align:left;padding:11px 0}
+.rd button{transition:padding .3s var(--ease)}
+.rd button:hover{padding-left:6px}
+.rd s{width:8px;height:8px;border-radius:50%;background:var(--v1);text-decoration:none}
+.rd .bad s{background:var(--red)}.rd .warn s{background:var(--brand)}.rd .good s{background:var(--green)}
+.rd b{font-weight:600;letter-spacing:-.02em;font-size:15px}
+.rd small{grid-column:2;font-size:13px;color:var(--txt-3);line-height:1.45}
+.rd .ic{color:var(--txt-3)}
+
+/* ---- Vách đá: từ thu xuống lãi ---- */
+.cliff{position:relative;display:flex;height:300px}
+.cliff > div{position:relative;flex:1;min-width:0}
+.cliff i{position:absolute;left:0;right:0;display:block;transform-origin:50% 100%}
+.cliff .rock{background:var(--v0);animation:rise .9s var(--ease) backwards;animation-delay:calc(var(--i)*60ms)}
+.cliff .cut{background:var(--v1);left:0;right:0;animation:fall .7s var(--ease) backwards;animation-delay:calc(.25s + var(--i)*80ms)}
+.cliff .peak .rock{background:var(--brand)}
+.cliff .end .rock{background:var(--d)}
+.cliff .end.neg .rock{background:var(--red)}
+.cliff b{position:absolute;left:2px;right:2px;text-align:center;font-size:14px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cliff .sea0{position:absolute;left:0;right:0;border-top:1.5px dashed var(--ink);flex:none;pointer-events:none}
+.cliff .sea0 span{position:absolute;left:0;top:3px;font-size:12px;color:var(--txt-2)}
+.cliff-x{display:flex;border-top:1px solid var(--line);padding-top:8px}
+.cliff-x span{flex:1;min-width:0;text-align:center;font-size:12.5px;color:var(--txt-2);line-height:1.3;padding:0 2px}
+.cliff-x small{display:block;color:var(--txt-3);font-size:12px}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes fall{from{opacity:0;transform:translateY(-16px)}}
+
+/* ================= CỘT 12 THÁNG ================= */
+.cols{display:flex;align-items:stretch;gap:4px}
+.cols > *{flex:1;min-width:0;padding:0 0 4px;display:flex;flex-direction:column;text-align:center;border-radius:14px;transition:background-color .2s}
+@media(hover:hover){.cols > button:hover{background:var(--cell)}.wv .cols > button:hover{background:rgba(255,255,255,.5)}}
+.cols .z{position:relative;display:block;width:100%}
+.cols .z i{position:absolute;left:15%;right:15%;border-radius:8px;background:var(--v0b);transform-origin:50% 100%;animation:rise .8s var(--ease) backwards;animation-delay:calc(var(--i)*35ms);transition:background-color .3s}
+.cols .z i.n{background:var(--red);transform-origin:50% 0;opacity:.75}
+.cols .z i.e{background:var(--line)}
+.cols .on .z i{background:var(--d);opacity:1}
+.cols .on .z i.n{background:var(--red)}
+.cols em{position:absolute;left:-6px;right:-6px;font-style:normal;font-size:12px;font-variant-numeric:tabular-nums;color:var(--txt-2);letter-spacing:-.03em;white-space:nowrap}
+.cols .on em{color:var(--txt);font-weight:700;font-size:13px}
+.cols small{font-size:13px;color:var(--txt-3);margin-top:6px}
+.cols .on small{color:var(--txt);font-weight:600}
+.wv .cols .on::after{content:"";display:block;width:26px;height:3px;border-radius:2px;background:var(--ink);margin:3px auto 0}
+.wv-y{display:flex;align-items:baseline;gap:9px;padding:0 6px 8px;font-size:14.5px}
+.wv-y b{font-weight:600;font-size:16.5px;letter-spacing:-.03em}
+.wv-y span{color:var(--txt-3)}
+
+/* ================= THANH NGANG ================= */
+.chart-wrap{padding:6px 22px 20px}
+.bar-row{display:grid;grid-template-columns:minmax(0,176px) minmax(40px,1fr) 104px 58px;gap:14px;align-items:center;width:100%;padding:8px 10px;margin:0 -10px;border-radius:14px;text-align:left;transition:background-color .16s;box-sizing:content-box;max-width:100%}
+button.bar-row:hover{background:var(--wash)}
+.bar-row .nm{font-size:14px;letter-spacing:-.015em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{position:relative;height:12px;background:var(--cell);border-radius:9px}
+.bar-fill{height:100%;border-radius:9px;background:var(--v1);animation:grow .9s var(--ease) backwards;transform-origin:0 50%}
+.bar-row:first-child .bar-fill{background:var(--d)}
+.bar-row:nth-child(2) .bar-fill,.bar-row:nth-child(3) .bar-fill{background:var(--brand)}
+.bar-track u{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:2px;background:var(--ink)}
+.bar-row .vl{text-align:right;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.bar-row .pc{text-align:right;font-size:13px;color:var(--txt-3);font-variant-numeric:tabular-nums}
+.bars-tight .bar-row{grid-template-columns:minmax(0,92px) minmax(30px,1fr) 96px 48px;gap:10px}
+@keyframes grow{from{transform:scaleX(0)}}
+.key{display:flex;gap:16px;font-size:12.5px;color:var(--txt-3);align-items:center}
+.key span{display:flex;align-items:center;gap:6px}
+.key i{width:2px;height:14px;background:var(--ink);border-radius:2px}
+.jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.jump > button{border-radius:18px;background:var(--cell);padding:13px 16px;text-align:left;transition:background-color .2s}
+.jump > button:hover{background:var(--line)}
+.jump span{display:block;font-size:13.5px;color:var(--txt-2)}
+.jump b{display:block;font-size:24px;font-weight:600;letter-spacing:-.045em;line-height:1.25}
+
+/* ================= BẢNG P&L ================= */
+table.pnl{width:100%;min-width:1080px;border-collapse:separate;border-spacing:0;font-size:13.5px;font-variant-numeric:tabular-nums}
+table.pnl th,table.pnl td{padding:10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line-soft)}
+table.pnl th{font-size:12.5px;font-weight:500;color:var(--txt-3);background:var(--card);border-bottom:1px solid var(--line)}
+table.pnl .lbl{text-align:left;position:sticky;left:0;z-index:1;background:var(--card);min-width:216px;padding-left:22px}
 table.pnl th.lbl{z-index:2}
-table.pnl .yr{background:var(--brand-wash);font-weight:700;color:var(--ink)}
-table.pnl th.yr{color:var(--brand-dark)}
-table.pnl .pc{color:var(--txt-3);font-size:12px;min-width:62px}
+table.pnl .yr{background:var(--wash);font-weight:600;color:var(--ink)}
+table.pnl .pc{color:var(--txt-3);font-size:12.5px;min-width:62px;padding-right:22px}
 table.pnl .dim{color:var(--txt-3);opacity:.45}
-table.pnl .pos{color:var(--green)}
 table.pnl .neg{color:var(--red)}
-table.pnl sup{color:var(--amber);font-weight:700;margin-left:1px}
-table.pnl .em{display:inline-block;width:22px}
-table.pnl tr.r-head td{font-weight:700;font-size:13.5px;color:var(--ink)}
-table.pnl tr.sec td{padding:16px 10px 6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--txt-3);border-bottom:none}
-table.pnl tr.r-grp td{font-weight:600;color:var(--txt)}
-table.pnl tr.r-grp td.lbl{padding-left:10px}
+table.pnl sup{color:var(--brand);font-weight:700;margin-left:1px}
+table.pnl .em{display:none}
+table.pnl tr.r-head td{font-weight:600;font-size:14px;color:var(--ink)}
+table.pnl tr.sec td{padding:16px 10px 4px;font-size:12.5px;color:var(--txt-3);border-bottom:none}
+table.pnl tr.sec td.lbl{padding-left:22px}
+table.pnl tr.r-grp td{font-weight:500}
 table.pnl tr.tap{cursor:pointer}
-table.pnl tr.tap:hover td{background:#FBFAF9}
-table.pnl tr.tap:hover td.yr{background:#F6ECD6}
-table.pnl .chev{vertical-align:-2px;margin-right:6px;color:var(--txt-3);transition:transform .2s}
+table.pnl tr.tap:hover td{background:var(--wash)}
+table.pnl tr.tap:hover td.yr{background:var(--brand-wash)}
+table.pnl .chev{vertical-align:-2px;margin-right:6px;color:var(--txt-3);transition:transform .3s var(--ease)}
 table.pnl .chev.on{transform:rotate(90deg)}
-table.pnl .cnt{margin-left:7px;font-size:10.5px;font-weight:700;color:var(--txt-3);background:var(--canvas);
-  padding:1px 7px;border-radius:99px}
-table.pnl tr.r-item td{color:var(--txt-2);font-size:12.5px;padding-top:7px;padding-bottom:7px}
-table.pnl tr.r-item td.lbl{padding-left:32px}
-table.pnl tr.r-sum td{font-weight:700;color:var(--ink);border-top:1px solid var(--line);border-bottom:none}
-table.pnl tfoot tr.r-profit td{font-weight:800;font-size:14px;background:var(--canvas);border-top:2px solid var(--ink);border-bottom:none}
-table.pnl tfoot tr.r-profit td.lbl{background:var(--canvas);color:var(--ink)}
-table.pnl tfoot tr.r-profit td.yr{background:var(--brand-wash)}
-table.pnl tfoot tr.margin td{font-size:12px;color:var(--txt-3);border-bottom:none;padding-top:6px}
+table.pnl .cnt{margin-left:7px;font-size:11.5px;font-weight:600;color:var(--txt-2);background:var(--cell);padding:1px 8px;border-radius:99px}
+table.pnl tr.r-item td{color:var(--txt-2);font-size:13px;padding-top:7px;padding-bottom:7px;animation:fade .3s}
+table.pnl tr.r-item td.lbl{padding-left:42px}
+table.pnl tr.r-sum td{font-weight:600;color:var(--ink);border-top:1px solid var(--line-2);border-bottom:none}
+table.pnl tfoot td,table.pnl tfoot tr td.lbl,table.pnl tfoot tr td.yr{background:var(--d);color:#fff;border:none}
+table.pnl tfoot tr td.yr{background:var(--d2)}
+table.pnl tfoot tr.r-profit td{font-weight:600;font-size:14.5px;padding-top:13px;padding-bottom:3px}
+table.pnl tfoot tr.r-profit td.neg{color:#ffc9c0}
+table.pnl tfoot tr.margin td{font-size:12.5px;padding-top:0;padding-bottom:13px;color:var(--v0)}
+table.pnl tfoot .pc{color:var(--v0)}
 
 /* ================= PHIẾU LƯƠNG =================
    Cùng một khối .ps dùng cho bản xem trước trong hộp thoại và bản in. Đơn vị mm/pt để
@@ -352,191 +421,197 @@ table.pnl tfoot tr.margin td{font-size:12px;color:var(--txt-3);border-bottom:non
 }
 
 /* ================= LỊCH THU CHI ================= */
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.cal-h{font-size:11px;font-weight:700;color:var(--txt-3);text-align:center;padding-bottom:2px;letter-spacing:.04em}
-.cal-d{min-height:92px;border-radius:12px;background:var(--canvas);padding:7px 8px;text-align:left;
-  display:flex;flex-direction:column;gap:1px;font-variant-numeric:tabular-nums;transition:box-shadow .18s,background .18s;min-width:0}
-.cal-d .n{font-size:12px;font-weight:700;color:var(--txt-2);margin-bottom:3px}
-.cal-d .in{font-size:13px;font-weight:700;color:var(--green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cal-d .out{font-size:13px;font-weight:700;color:var(--red);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cal-d .c{font-size:10.5px;color:var(--txt-3);margin-top:auto}
-.cal-d.has{background:#fff;box-shadow:var(--sh-1);cursor:pointer}
-.cal-d.has:hover{box-shadow:var(--sh-up)}
-.cal-d.we .n{color:var(--brand-dark)}
-.cal-d.today{outline:2px solid var(--brand);outline-offset:-2px}
-.cal-d.future{background:none;border:1px dashed var(--line)}
-.cal-d.missing{background:repeating-linear-gradient(135deg,var(--canvas) 0 7px,#EFEBE8 7px 9px)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.cal-h{font-size:13px;color:var(--txt-3);text-align:center;padding-bottom:2px}
+.cal-d{position:relative;min-height:92px;border-radius:16px;background:var(--cell);padding:9px 11px;text-align:left;overflow:hidden;
+  display:flex;flex-direction:column;gap:0;font-variant-numeric:tabular-nums;transition:transform .25s var(--ease),box-shadow .2s;min-width:0;isolation:isolate}
+.cal-d .n{font-size:15px;font-weight:600;letter-spacing:-.03em;margin-bottom:3px}
+.cal-d .in{font-size:14px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-d .out{font-size:13px;color:var(--red);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-d .c{font-size:12px;color:var(--txt-3);margin-top:auto}
+/* mực nước trong ô = thu ngày đó so với ngày cao nhất tháng */
+.cal-d .w{position:absolute;left:0;right:0;bottom:0;background:var(--v0);opacity:.75;z-index:-1}
+.cal-d.has{background:var(--wash);cursor:pointer}
+.cal-d.has .c{color:var(--txt-2)}
+.cal-d.has:hover{transform:translateY(-3px);box-shadow:0 14px 26px -16px rgba(var(--shc),.5)}
+.cal-d.today{outline:2px solid var(--ink);outline-offset:-2px}
+.cal-d.future{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.cal-d.missing{background:none;box-shadow:inset 0 0 0 1px var(--line-2)}
+.cal-d.missing .c{color:var(--red)}
 .cal-d:disabled{cursor:default}
 .cal-d i{font-style:normal}
 .cal-d .tiny{display:none}
-.cal-tot{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-top:14px;padding-top:12px;
-  border-top:1px solid var(--line-soft);font-size:13px;color:var(--txt-3);font-variant-numeric:tabular-nums}
-.cal-tot .in{color:var(--green);font-size:15px}
-.cal-tot .out{color:var(--red);font-size:15px}
+.cal-tot{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-top:16px;font-size:14px;color:var(--txt-3);font-variant-numeric:tabular-nums}
+.cal-tot .in{color:var(--txt);font-size:18px;font-weight:600;letter-spacing:-.03em}
+.cal-tot .out{color:var(--red);font-size:18px;font-weight:600;letter-spacing:-.03em}
 @media(max-width:640px){
-  .cal{gap:3px}
-  .cal-d{min-height:66px;padding:4px 4px;border-radius:8px}
-  .cal-d .n{font-size:10.5px;margin-bottom:1px}
-  .cal-d .in,.cal-d .out{font-size:10px}
+  .cal{gap:4px}
+  .cal-d{min-height:62px;padding:5px 5px;border-radius:11px}
+  .cal-d .n{font-size:12.5px;margin-bottom:0}
+  .cal-d .in,.cal-d .out{font-size:11px;letter-spacing:-.04em}
   .cal-d .c{display:none}
   .cal-d .full{display:none}
   .cal-d .tiny{display:inline}
 }
 
 /* ================= BẢNG LƯƠNG (dưới bảng công) ================= */
-.pay-head{padding:14px 18px 12px;border-bottom:1px solid var(--line-soft)}
-.pay-head h2{margin:0;text-align:center;font-size:20px;font-weight:800;letter-spacing:.04em;color:var(--brand-dark)}
-.pay-head > div{text-align:center;font-size:13px;color:var(--txt-2);margin:2px 0 10px}
-.pay-head dl{display:grid;grid-template-columns:150px 1fr;gap:2px 12px;margin:0;font-size:12.5px}
-.pay-head dt{color:var(--txt-3);text-transform:uppercase;font-size:11px;letter-spacing:.03em;padding-top:1px}
-.pay-head dd{margin:0}
-table.tb.pay{min-width:1500px;font-size:12.5px}
-table.tb.pay th{white-space:normal;line-height:1.25;vertical-align:bottom;font-size:10.5px;min-width:84px}
-table.tb.pay th.nm{min-width:150px}
+.pay-head{padding:4px 22px 16px}
+.pay-head h2{margin:0;text-align:center;font-size:22px;font-weight:700;letter-spacing:-.03em}
+.pay-head > div{text-align:center;font-size:13.5px;color:var(--txt-2);margin:2px 0 10px}
+.pay-head dl{display:grid;grid-template-columns:150px 1fr;gap:2px 12px;margin:0;font-size:13px}
+.pay-head dt{color:var(--txt-3)}
+.pay-head dd{margin:0;min-width:0;overflow-wrap:anywhere}
+@media(max-width:640px){.pay-head dl{grid-template-columns:104px minmax(0,1fr)}}
+table.tb.pay{min-width:1500px;font-size:13px}
+table.tb.pay th{white-space:normal;line-height:1.25;vertical-align:bottom;font-size:12px;min-width:84px}
+table.tb.pay th.nm{min-width:160px}
 table.tb.pay th.grp{text-align:center;border-bottom:1px solid var(--line-soft)}
-table.tb.pay td{padding:7px 8px;white-space:nowrap}
-table.tb.pay .nm{position:sticky;left:0;background:var(--card);z-index:1;min-width:150px}
-table.tb.pay tbody tr:hover .nm{background:#FBFAF9}
-table.tb.pay tfoot .nm{background:#FBFAF9}
-.pay-in{width:104px;padding:5px 8px;font-size:12.5px}
+table.tb.pay td{padding:8px 8px;white-space:nowrap}
+table.tb.pay .nm{position:sticky;left:0;background:var(--card);z-index:1;min-width:160px;padding-left:22px}
+table.tb.pay tr:nth-child(2) th:first-child{padding-left:8px}
+table.tb.pay tbody tr:hover .nm{background:var(--wash)}
+table.tb.pay tfoot .nm{background:var(--cell)}
+.tb .inp.pay-in{width:104px;height:32px;padding:0 9px;font-size:13px;border-radius:10px}
 
 /* ================= COPY ẢNH ================= */
-/* Nút copy luôn nằm cuối hàng tiêu đề thẻ */
+.shot-btn{width:34px;height:34px;padding:0;border-radius:50%;color:var(--txt-3);box-shadow:none;background:none}
+.shot-btn:hover{color:var(--txt);background:var(--cell)}
+.shot-btn.big{border-radius:99px;color:var(--txt);box-shadow:inset 0 0 0 1px var(--line)}
+.shot-btn.busy svg{animation:blink .8s infinite alternate}
 .card-h .card-shot{order:99;margin-left:auto}
 .card-h:has(.sp) .card-shot{margin-left:0}
-.shot-btn{box-shadow:none;border:1px solid var(--line);color:var(--txt-2)}
+@keyframes blink{to{opacity:.25}}
 /* Khung chụp ảnh: nằm ngoài màn hình, tắt hết hiệu ứng, bỏ khung cuộn để hiện đủ bảng */
-.shot{position:fixed;left:-30000px;top:0;padding:16px;background:var(--canvas);font-family:var(--sans);color:var(--txt)}
+.shot{position:fixed;left:-30000px;top:0;padding:20px;background:#fff;font-family:var(--sans);color:var(--txt)}
 .shot *{animation:none !important;transition:none !important}
-.shot .card,.shot .stat{box-shadow:0 1px 2px rgba(20,24,28,.06),0 4px 12px rgba(20,24,28,.06) !important}
-.shot .scroll-x,.shot .ts-wrap,.shot .modal-b{overflow:visible !important;max-height:none !important}
+.shot .card{box-shadow:none !important}
+.shot .scroll-x,.shot .ts-wrap,.shot .modal-b,.shot .report{overflow:visible !important;max-height:none !important}
 .shot .modal{max-height:none !important;box-shadow:none !important;max-width:none !important}
-.shot .btn,.shot .x,.shot .modal-f,.shot .shot-btn{display:none !important}
+.shot .btn,.shot .x,.shot .modal-f,.shot .shot-btn,.shot .wv-b > p button{display:none !important}
 .shot .page{padding:0 !important}
-/* Ô nhập / ô chọn trong ảnh hiện như chữ thường, không có khung */
+.shot .lift{margin:-34px 0 0 !important;padding:26px 0 0 !important}
 .shot input,.shot select{border:none !important;background:none !important;box-shadow:none !important;
   padding:0 !important;-webkit-appearance:none;appearance:none;color:var(--txt) !important;font-weight:600}
 .shot select{text-align:right}
 .shot input::placeholder{color:transparent}
-.shot-title{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:2px 2px 12px}
-.shot-foot{margin-top:10px;font-size:11.5px;color:var(--txt-3);text-align:right}
-
-/* ================= BIỂU ĐỒ ================= */
-.chart-wrap{padding:8px 18px 18px}
-.bar-row{display:flex;align-items:center;gap:12px;padding:6px 0;border-radius:9px;transition:background .16s}
-.bar-row .nm{width:190px;flex:0 0 190px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:7px;min-width:0}
-.bar-row .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar-track{flex:1;height:22px;background:var(--line-soft);border-radius:7px;overflow:hidden;min-width:40px}
-.bar-fill{height:100%;border-radius:7px;transition:width .9s cubic-bezier(.22,1,.36,1)}
-.bar-row .vl{width:120px;flex:0 0 120px;text-align:right;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
-.bar-row .pc{width:52px;flex:0 0 52px;text-align:right;font-size:11.5px;color:var(--txt-3);font-variant-numeric:tabular-nums}
-/* Cùng danh sách thanh ngang nhưng nằm trong cột hẹp: bóp tên lại và bỏ cột phần trăm,
-   không thì con số bên phải bị cắt mất đuôi */
-.bars-tight .nm{width:104px;flex:0 0 104px;font-size:12.5px}
-.bars-tight .vl{width:104px;flex:0 0 104px;font-size:12.5px}
-.bars-tight .pc{display:none}
+.shot-title{font-size:26px;font-weight:700;letter-spacing:-.04em;margin:2px 2px 14px}
+.shot-foot{margin-top:12px;font-size:12px;color:var(--txt-3);text-align:right}
 
 /* ================= BẢNG CÔNG ================= */
-.ts-wrap{overflow:auto;max-height:70vh;border-radius:14px;background:var(--canvas)}
-table.ts{border-collapse:separate;border-spacing:0;font-size:12.5px;white-space:nowrap;background:var(--card)}
-table.ts th,table.ts td{border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:0}
-table.ts thead th{position:sticky;top:0;z-index:3;background:var(--card);font-size:10.5px;font-weight:700;
-  color:var(--txt-3);height:34px;padding:0 4px;text-align:center;min-width:38px}
-table.ts thead th.we{background:var(--brand-wash);color:var(--brand-dark)}
-table.ts .fix{position:sticky;left:0;z-index:2;background:#fff;min-width:190px;max-width:190px;padding:7px 11px;white-space:normal}
-table.ts thead .fix{z-index:4;background:var(--card)}
-table.ts tbody tr:hover .fix{background:#FBFAF9}
-table.ts .fix b{font-size:13px;font-weight:600;display:block;line-height:1.25}
-table.ts .fix small{font-size:11px;color:var(--txt-3)}
-table.ts td.cell{text-align:center}
-table.ts td.cell input{width:100%;height:32px;border:none;background:none;text-align:center;
-  font-size:12.5px;font-variant-numeric:tabular-nums;font-weight:600;padding:0}
-table.ts td.cell input:focus{outline:2px solid var(--brand);outline-offset:-2px;background:var(--brand-wash);border-radius:5px}
-table.ts td.cell.we{background:#FDFBF6}
-table.ts td.cell.has{background:var(--green-wash)}
-table.ts td.cell.has input{color:var(--green)}
-table.ts .tot{position:sticky;right:0;z-index:2;background:#FBFAF9;min-width:86px;text-align:right;
-  padding:7px 11px;font-weight:700;font-variant-numeric:tabular-nums}
-table.ts thead .tot{z-index:4}
-table.ts th.pn,table.ts td.pn{min-width:54px;background:var(--violet-wash)}
-table.ts thead th.pn{color:var(--violet);line-height:1.1;z-index:3}
-table.ts td.cell.pn.has input{color:var(--violet)}
+.ts-wrap{overflow:auto;max-height:72vh}
+table.ts{border-collapse:separate;border-spacing:0;font-size:13px;white-space:nowrap;background:var(--card);width:100%}
+table.ts th,table.ts td{padding:0}
+table.ts thead th{position:sticky;top:0;z-index:3;background:var(--card);font-size:13px;font-weight:600;height:46px;text-align:center;min-width:33px;line-height:1.15}
+table.ts thead th div{font-size:11px;font-weight:400;color:var(--txt-3)}
+table.ts thead th.we,table.ts thead th.we div{color:var(--brand)}
+table.ts thead th.now{color:#fff}
+table.ts thead th.now::before{content:"";position:absolute;inset:4px 2px;border-radius:11px;background:var(--ink);z-index:-1}
+table.ts thead th.now div{color:#fff}
+table.ts .fix{position:sticky;left:0;z-index:2;background:#fff;min-width:186px;max-width:186px;padding:7px 11px 7px 12px;white-space:normal;text-align:left}
+table.ts thead .fix{z-index:4;font-weight:500;color:var(--txt-3)}
+table.ts .fix b{font-size:14px;font-weight:600;display:block;line-height:1.25;letter-spacing:-.02em}
+table.ts .fix small{font-size:12px;color:var(--txt-3)}
+table.ts tbody tr:hover .fix,table.ts tbody tr:hover .tot{background:var(--wash)}
+table.ts tbody tr:hover td{background:var(--wash)}
+table.ts td.cell{text-align:center;padding:2px 1.5px}
+table.ts td.cell input{display:block;width:100%;height:36px;border:none;border-radius:10px;background:var(--cell);text-align:center;font-size:13px;font-variant-numeric:tabular-nums;font-weight:600;padding:0;transition:background-color .18s}
+table.ts td.cell input:hover:not(:disabled){background:var(--line)}
+table.ts td.cell.has input{background:var(--v0);color:var(--d3)}
+table.ts td.cell.few input{background:var(--brand-wash)}
+table.ts td.cell.ot input{background:var(--d);color:#fff}
+table.ts td.cell input:focus{outline:2px solid var(--ink);outline-offset:0;background:#fff;color:var(--txt)}
+table.ts .tot{position:sticky;right:0;z-index:2;background:#fff;min-width:78px;text-align:right;padding:6px 12px;font-weight:600;font-size:15px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+table.ts .tot div{font-size:12px;font-weight:400;color:var(--txt-3);letter-spacing:0}
+table.ts thead .tot{z-index:4;font-size:13px;font-weight:500;color:var(--txt-3);letter-spacing:0;text-align:right}
+table.ts th.pn,table.ts td.pn{min-width:44px;padding-left:8px}
+table.ts thead th.pn{font-size:11.5px;font-weight:500;color:var(--txt-3)}
+table.ts tr.sum td{border-top:1px solid var(--line);height:40px;font-size:12.5px;font-weight:600;color:var(--txt-2)}
+.ts-lg{display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px 12px 4px;font-size:12.5px;color:var(--txt-3)}
+.ts-lg span{display:flex;align-items:center;gap:6px}
+.ts-lg i{width:16px;height:16px;border-radius:5px}
 
 /* ================= CHẤM CÔNG TRÊN ĐIỆN THOẠI =================
-   Bảng 31 cột không dùng được trên màn 375px: kéo ngang tìm đúng ô của đúng người là việc
-   không ai làm nổi hai lần. Trên màn hẹp đổi hẳn cách: chọn người trước, rồi gõ công cho
-   người đó trên một tờ lịch tháng — mỗi ngày một ô to, bấm trúng bằng ngón tay. */
-.ts-person{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:14px;
-  background:var(--card);box-shadow:var(--sh-1);margin-bottom:9px;text-align:left;
-  transition:box-shadow .2s}
-.ts-person:active{box-shadow:var(--sh-up)}
+   Bảng 31 cột không dùng được trên màn 375px: chọn người trước, rồi gõ công trên một tờ lịch tháng. */
+.ts-person{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;text-align:left}
+.ts-person + .ts-person{border-top:1px solid var(--line-soft)}
 .ts-person .nm{flex:1;min-width:0}
-.ts-person .nm b{display:block;font-size:14px;font-weight:600;line-height:1.3}
-.ts-person .nm small{font-size:11.5px;color:var(--txt-3)}
+.ts-person .nm b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.ts-person .nm small{font-size:12.5px;color:var(--txt-3)}
 .ts-person .hh{text-align:right;flex:0 0 auto}
-.ts-person .hh b{display:block;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
-.ts-person .hh small{font-size:10.5px;color:var(--txt-3)}
+.ts-person .hh b{display:block;font-size:20px;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.2}
+.ts-person .hh small{font-size:12px;color:var(--txt-3)}
 .ts-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.ts-cal .hd{font-size:10px;font-weight:700;color:var(--txt-3);text-align:center;padding-bottom:3px}
-.ts-cal .cel{background:var(--canvas);border-radius:11px;padding:5px 2px 4px;text-align:center}
+.ts-cal .hd{font-size:12.5px;color:var(--txt-3);text-align:center;padding-bottom:3px}
+.ts-cal .cel{background:var(--cell);border-radius:13px;padding:6px 2px 5px;text-align:center}
 .ts-cal .cel.pad{background:none}
-.ts-cal .cel.we{background:var(--brand-wash)}
-.ts-cal .cel.has{background:var(--green-wash)}
-.ts-cal .cel small{display:block;font-size:9.5px;font-weight:700;color:var(--txt-3);line-height:1}
-.ts-cal .cel input{width:100%;border:none;background:none;text-align:center;font-size:16px;
-  font-weight:700;padding:2px 0 0;font-variant-numeric:tabular-nums;color:var(--txt-3)}
-.ts-cal .cel.has input{color:var(--green)}
-.ts-cal .cel input:focus{outline:2px solid var(--brand);outline-offset:-3px;border-radius:9px}
+.ts-cal .cel.has{background:var(--v0)}
+.ts-cal .cel small{display:block;font-size:11.5px;color:var(--txt-2);line-height:1.1}
+.ts-cal .cel.we small{color:var(--brand);font-weight:600}
+.ts-cal .cel input{width:100%;border:none;background:none;text-align:center;font-size:17px;font-weight:600;padding:2px 0 0;font-variant-numeric:tabular-nums;color:var(--txt-3)}
+.ts-cal .cel.has input{color:var(--d3)}
+.ts-cal .cel:focus-within{box-shadow:0 0 0 2px var(--ink);background:#fff}
+.ts-cal .cel input:focus{outline:none}
 
 /* ================= QR ================= */
-.qr-sm{width:56px;height:56px;border-radius:9px;background:#fff;display:block;object-fit:contain;
-  cursor:zoom-in;box-shadow:var(--sh-1);transition:box-shadow .22s,transform .22s}
-.qr-sm:hover{box-shadow:var(--sh-up);transform:scale(1.06)}
-.qr-ph{width:56px;height:56px;border-radius:9px;background:var(--canvas);display:flex;align-items:center;
-  justify-content:center;font-size:9.5px;color:var(--txt-3);text-align:center;line-height:1.2;padding:4px}
+.qr-sm{width:52px;height:52px;border-radius:12px;background:#fff;display:block;margin:0 auto;object-fit:contain;cursor:zoom-in;box-shadow:0 0 0 1px var(--line);transition:transform .25s var(--ease);font-size:0}
+.qr-sm:hover{transform:scale(1.08)}
+.qr-ph{width:60px;margin:0 auto;font-size:12px;color:var(--txt-3);text-align:center;line-height:1.25}
 
 /* ================= CỬA SỔ NỔI ================= */
-.mask{position:fixed;inset:0;background:rgba(20,24,28,.4);backdrop-filter:blur(3px);z-index:80;
-  display:flex;align-items:center;justify-content:center;padding:18px;animation:fade .15s}
-.modal{background:var(--card);border-radius:var(--r-xl);box-shadow:0 30px 80px rgba(20,24,28,.28);
-  width:100%;max-width:560px;max-height:88vh;display:flex;flex-direction:column;
-  animation:pop .22s cubic-bezier(.2,.9,.3,1.1)}
+.mask{position:fixed;inset:0;background:rgba(28,23,19,.3);z-index:80;display:flex;align-items:center;justify-content:center;padding:18px;animation:fade .2s}
+.modal{background:var(--card);border-radius:var(--r-xl);box-shadow:0 30px 80px rgba(var(--shc),.3);width:100%;max-width:560px;max-height:88vh;display:flex;flex-direction:column;animation:pop .4s var(--ease)}
 .modal.wide{max-width:840px}
-.modal-h{padding:18px 22px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;gap:12px}
-.modal-h h3{margin:0;font-size:16px;font-weight:700}
-.modal-h p{margin:2px 0 0;font-size:12px;color:var(--txt-3)}
-.modal-b{padding:20px 22px;overflow-y:auto;flex:1}
-.modal-f{padding:15px 22px;border-top:1px solid var(--line-soft);display:flex;gap:9px;justify-content:flex-end}
-.x{margin-left:auto;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;
-  justify-content:center;color:var(--txt-3);transition:background .16s,color .16s}
-.x:hover{background:var(--canvas);color:var(--txt)}
+.modal-h{padding:22px 26px 14px;display:flex;align-items:center;gap:12px}
+.modal-h h3{margin:0;font-size:21px;font-weight:600;letter-spacing:-.04em;line-height:1.25}
+.modal-h p{margin:2px 0 0;font-size:13.5px;color:var(--txt-3)}
+.modal-h .shot-btn{margin-left:auto}
+.modal-b{padding:6px 26px 22px;overflow-y:auto;flex:1}
+.modal-f{padding:14px 26px 20px;display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap}
+.x{margin-left:auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--cell);transition:background-color .16s;flex:none}
+.x:hover{background:var(--line)}
+
+/* ================= TÌM NHANH (⌘K) ================= */
+.ck-mask{position:fixed;inset:0;z-index:90;background:rgba(255,255,255,.82);padding:13vh 16px 16px;animation:fade .16s}
+.ck{max-width:600px;margin:0 auto;background:#fff;border-radius:28px;box-shadow:0 40px 90px -28px rgba(var(--shc),.45),0 0 0 1px var(--line);overflow:hidden;animation:popIn .26s var(--ease)}
+.ck-i{display:flex;align-items:center;gap:12px;padding:0 22px;height:64px;border-bottom:1px solid var(--line-soft)}
+.ck-i input{flex:1;min-width:0;border:0;outline:none;font-size:18px;letter-spacing:-.02em;background:none}
+.ck-l{max-height:min(430px,58vh);overflow-y:auto;padding:8px}
+.ck-g{padding:9px 14px 4px;font-size:12.5px;color:var(--txt-3)}
+.ck-l button{width:100%;display:flex;align-items:center;gap:12px;min-height:46px;padding:5px 14px;border-radius:16px;text-align:left}
+.ck-l button.on{background:var(--cell)}
+.ck-l button .ic{color:var(--d)}
+.ck-l button b{font-weight:500;font-size:15px;letter-spacing:-.015em;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ck-l button small{font-size:13px;color:var(--txt-3);white-space:nowrap}
 
 /* ================= BÁO CÁO ================= */
-.report{background:var(--canvas);border-radius:14px;padding:22px 24px;font-size:14px;line-height:1.75;
-  white-space:pre-wrap;font-variant-numeric:tabular-nums;max-height:640px;overflow-y:auto}
+.report{background:var(--wash);border-radius:18px;padding:20px 22px;font-size:14px;line-height:1.75;white-space:pre-wrap;font-variant-numeric:tabular-nums;max-height:420px;overflow-y:auto}
 
 /* ================= ĐĂNG NHẬP ================= */
-/* Màn đăng nhập lấy chính ảnh khách sạn làm nền: mở app ra là thấy ngay cái mình đang quản lý.
-   Ảnh phủ kín, phóng nhẹ cho khỏi thấy mép, rồi phủ một lớp tối chuyển dần lên để thẻ trắng
-   ở giữa còn nổi và chữ còn đọc được. */
-.login{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;
-  padding:20px;background:#14181C;position:relative;overflow:hidden;isolation:isolate}
-.login::before{content:'';position:absolute;inset:-4%;z-index:-2;
-  background:url('/hotel.webp') center 38%/cover no-repeat;transform:scale(1.06)}
-.login::after{content:'';position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgba(20,24,28,.55),rgba(20,24,28,.72) 55%,rgba(20,24,28,.88))}
-.login-card{width:100%;max-width:410px;background:var(--card);border-radius:26px;
-  box-shadow:0 34px 90px rgba(0,0,0,.4);padding:32px 30px}
-.login-card .logo{width:54px;height:54px;border-radius:17px;font-size:19px;margin-bottom:16px}
-.login-card h2{margin:0 0 4px;font-size:22px;font-weight:800;letter-spacing:-.025em}
-.login-card p{margin:0 0 20px;font-size:13px;color:var(--txt-3)}
-.err{background:var(--red-wash);color:var(--red);padding:9px 12px;border-radius:10px;font-size:12.5px;font-weight:600;margin-bottom:12px}
+.login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;background:#fff;position:relative;overflow:hidden}
+.lg-box{position:relative;z-index:2;width:100%;max-width:880px;display:grid;grid-template-columns:380px minmax(0,1fr);background:#fff;border-radius:34px;padding:12px;box-shadow:0 50px 110px -34px rgba(var(--shc),.6),0 0 0 1px var(--line)}
+.lg-ph{border-radius:24px;overflow:hidden;min-height:440px;position:relative;background:var(--v0)}
+.lg-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%;display:block}
+.lg-f{padding:34px 34px 28px 42px;display:flex;flex-direction:column;justify-content:center}
+.lg-f h2{margin:0;font-size:46px;font-weight:700;letter-spacing:-.065em;line-height:1.02}
+.lg-f > p{margin:9px 0 24px;font-size:15px;color:var(--txt-3)}
+.lg-f .inp{height:50px;font-size:16px}
+.lg-one{max-width:460px;display:block;text-align:center;padding:42px 34px}
+.lg-one h2{margin:16px 0 0;font-size:26px;font-weight:700;letter-spacing:-.045em}
+.lg-one p{margin:8px 0 0;color:var(--txt-3)}
+.lg-one .logo{width:64px;height:64px;border-radius:20px;margin:0 auto}
+.lg-one.wait .logo{animation:float 1.6s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-8px)}}
+.err{background:var(--red-wash);color:var(--red);padding:11px 14px;border-radius:14px;font-size:13.5px;font-weight:500;margin-bottom:12px}
 
 /* ================= DẢI NHẮC ================= */
-.banner{display:flex;align-items:flex-start;gap:11px;padding:13px 16px;border-radius:14px;
-  background:var(--amber-wash);margin-bottom:16px;font-size:12.5px;color:#7A5410;line-height:1.55;
-  box-shadow:var(--sh-1)}
-.banner b{color:#5E4009}
+.banner{display:flex;align-items:flex-start;gap:11px;padding:13px 18px;border-radius:18px;background:var(--amber-wash);margin-bottom:16px;font-size:13.5px;color:#6b4508;line-height:1.55}
+.banner svg{margin-top:2px}
+.banner b{font-weight:600}
+.banner.ok{background:var(--green-wash);color:#0b5e3e}
+.banner.bad{background:var(--red-wash);color:#8a2f29}
+.banner.info{background:var(--cell);color:var(--txt-2)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:200;background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-size:14px;font-weight:500;max-width:90vw;text-align:center;box-shadow:0 18px 40px -14px rgba(0,0,0,.5);animation:toastIn .4s var(--sp)}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,20px)}}
 
 /* =====================================================================
    NHỊP CHUYỂN CẢNH
@@ -551,78 +626,142 @@ table.ts td.cell.pn.has input{color:var(--violet)}
    mà hiệu ứng này là thứ chủ app chủ động yêu cầu chứ không phải trang trí thêm.
    ===================================================================== */
 @keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes pop{from{transform:translateY(12px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:translateY(18px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
 @keyframes pageOut{to{opacity:0;transform:translateY(-6px)}}
 @keyframes pageIn{from{opacity:0}to{opacity:1}}
-@keyframes kpiIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes cardIn{from{opacity:0;transform:translateY(-14px);clip-path:inset(0 0 100% 0)}
-  to{opacity:1;transform:none;clip-path:inset(-80px)}}
+@keyframes kpiIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .page{animation:pageIn .3s ease-out backwards}
 .page.leaving{animation:pageOut .22s cubic-bezier(.4,0,1,1) forwards;pointer-events:none}
 .page .stat{animation:kpiIn .55s var(--ease) .05s backwards}
-.page .card{animation:cardIn .7s var(--ease) .18s backwards}
-.page .card:nth-child(2){animation-delay:.26s}
-.page .card:nth-child(3){animation-delay:.34s}
-.page .card:nth-child(4){animation-delay:.42s}
-.page .card:nth-child(5){animation-delay:.50s}
-.page .card:nth-child(n+6){animation-delay:.56s}
-/* Thẻ lồng trong thẻ và chỉ số trong thẻ không diễn lại lần nữa — bung hai tầng là rối mắt */
+.page .stat:nth-child(2){animation-delay:.1s}.page .stat:nth-child(3){animation-delay:.15s}.page .stat:nth-child(4){animation-delay:.2s}
+.page .card{animation:kpiIn .7s var(--ease) .16s backwards}
+.page .card:nth-child(2){animation-delay:.24s}
+.page .card:nth-child(3){animation-delay:.32s}
+.page .card:nth-child(n+4){animation-delay:.4s}
 .page .card .card,.page .card .stat{animation:none}
 .page.leaving .card,.page.leaving .stat{animation:none}
-
-/* Tiêu đề trang cuộn chữ */
-.roll{position:relative}
-.roll-out{position:absolute;left:0;right:0;top:0;pointer-events:none;
-  animation:rollOut .42s cubic-bezier(.4,0,.2,1) forwards}
+.roll{position:relative;overflow-x:clip}
+.roll-out{position:absolute;left:0;right:0;top:0;pointer-events:none;white-space:nowrap;animation:rollOut .42s cubic-bezier(.4,0,.2,1) forwards}
 .roll-in{animation:rollIn .6s var(--ease) .2s backwards}
 @keyframes rollOut{to{opacity:0;transform:translateY(80%);filter:blur(2px)}}
 @keyframes rollIn{from{opacity:0;transform:translateY(-80%);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
 
 /* ================= MÀN HÌNH HẸP ================= */
-.mob-bar{display:none}
-@media(max-width:960px){
-  .nav{display:none}
-  .main{margin-left:0}
-  /* Màn hẹp: tiêu đề chiếm trọn một dòng, mấy cái chip xuống dòng dưới. Để chung một dòng thì
-     tiêu đề bị bóp còn ba chữ một dòng, đọc như thơ. */
-  .topbar{position:static;height:auto;padding:calc(8px + env(safe-area-inset-top)) 14px 6px;
-    background:none;backdrop-filter:none;-webkit-backdrop-filter:none;flex-wrap:wrap;gap:8px}
-  .topbar > :first-child{width:100%}
-  .topbar h1{font-size:19px}
-  .top-right{margin-left:0}
-  .top-date{padding:5px 11px;font-size:12px}
-  .page{padding:4px 14px 96px}
-  .stats{grid-template-columns:1fr 1fr;gap:10px}
-  .stat{padding:13px 14px;border-radius:16px}
-  .stat .vl{font-size:19px}
-  .card{border-radius:16px}
-  .card-b{padding:15px}
-  .grid2,.grid3{grid-template-columns:1fr}
-  .bar-row .nm{width:118px;flex:0 0 118px;font-size:12px}
-  .bar-row .vl{width:96px;flex:0 0 96px;font-size:12px}
-  .bar-row .pc{display:none}
-  .mob-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;
-    background:rgba(247,245,244,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-    box-shadow:0 -6px 24px rgba(20,24,28,.08);padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:2px}
-  .mob-bar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;
-    border-radius:11px;color:var(--txt-3);font-size:9.5px;font-weight:600;transition:color .18s,background .18s}
-  .mob-bar button.on{color:#fff;background:var(--brand);box-shadow:var(--sh-brand)}
-  .modal{max-height:92vh;border-radius:20px}
+.dock{display:none}
+.all{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.all button{display:flex;align-items:center;gap:11px;min-height:58px;padding:0 15px;border-radius:18px;background:var(--cell);font-weight:600;font-size:15px;letter-spacing:-.02em;text-align:left}
+.all button.on{background:var(--d);color:#fff}
+@media(max-width:1100px){
+  .c5,.c7,.c4,.c8{grid-column:1/-1}
+  .wv-t{grid-template-columns:minmax(0,1fr) minmax(330px,44%);gap:20px}
+  .wv-m{gap:22px}
 }
-/* Hai cột báo cáo: hẹp hơn 1100px là xếp chồng, không thì bảng bên phải bị bóp nghẹt */
-@media(max-width:1100px){ .rp-grid{grid-template-columns:1fr !important} }
+@media(max-width:960px){
+  :root{--gx:18px}
+  .top{height:auto;grid-template-columns:1fr auto;padding:calc(8px + env(safe-area-inset-top)) var(--gx) 8px}
+  .pill{display:none}
+  .find{width:40px;height:40px}.rb{width:40px;height:40px}
+  .me{width:min(300px,calc(100vw - 36px))}
+  .ph{padding-top:10px;gap:12px}
+  .ph > :first-child{width:100%}
+  .ph h1{font-size:28px}
+  .ph-r{margin-left:0;width:100%}
+  .page{padding:14px var(--gx) calc(104px + env(safe-area-inset-bottom))}
+  .stats{grid-template-columns:1fr 1fr;gap:9px}
+  .stat{padding:13px 14px;border-radius:18px}
+  .stat .vl{font-size:21px}
+  .card{border-radius:22px}
+  .card-h{padding:16px 16px 12px}
+  .card-b{padding:4px 16px 18px}
+  .chart-wrap{padding:4px 12px 16px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .g12{gap:12px;margin-bottom:12px}
+  table.tb tr > :first-child{padding-left:16px}
+  .bar-row,.bars-tight .bar-row{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:9px 0;margin:0}
+  .bar-row .bar-track{grid-column:1/-1;grid-row:2}
+  .bar-row .pc{display:none}
+  .wv{height:auto;margin-top:-150px;padding-top:150px}
+  .wv-t{display:block}
+  .wv-n .vl{font-size:clamp(88px,28vw,150px)}
+  .wv-n small{font-size:22px}
+  .wv-s{font-size:14.5px;margin-top:12px}
+  .wv-y{margin-top:22px;padding:0 0 6px;flex-wrap:wrap;gap:0 9px}
+  .wv .cols{gap:1px}
+  .wv .cols em{display:none}
+  .wv .cols .on em{display:block;left:-14px;right:-14px}
+  .wv-b{padding:128px 0 56px}
+  .wv-b h2{font-size:36px}
+  .wv-m{gap:20px 24px}
+  .cliff{height:230px}
+  .cliff b{font-size:11.5px}
+  .cliff-x span{font-size:11px;letter-spacing:-.03em}
+  .cliff-x small{font-size:11px}
+  /* thanh đáy nổi */
+  .dock{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;gap:2px;padding:5px;border-radius:99px;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 0 0 1px var(--line),0 18px 40px -14px rgba(var(--shc),.5)}
+  .dock button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;height:48px;min-width:52px;padding:0 13px;border-radius:99px;color:var(--txt-2);font-size:14px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;transition:color .25s}
+  .dock button.on{color:#fff;background:var(--d)}
+  .dock button:not(.on) span{display:none}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom));width:max-content}
+  /* cửa sổ nổi thành tấm kéo từ đáy lên */
+  .mask{align-items:flex-end;padding:0}
+  .modal,.modal.wide{max-width:none;max-height:92dvh;border-radius:28px 28px 0 0;animation:sheet .42s var(--ease)}
+  .modal-h{padding:20px 18px 12px}.modal-b{padding:4px 18px 18px}
+  .modal-f{padding:12px 18px calc(16px + env(safe-area-inset-bottom))}
+  .modal-f .btn{flex:1;height:46px}
+  .ck-mask{padding:10px}
+  .ck-l{max-height:62dvh}
+  .lg-box{grid-template-columns:1fr;max-width:430px;border-radius:30px}
+  .lg-ph{min-height:210px}
+  .lg-ph img{object-position:50% 34%}
+  .lg-f{padding:24px 14px 14px}
+  .lg-f h2{font-size:40px}
+}
+/* Vuốt điện thoại: iOS tự phóng to khi ô nhập nhỏ hơn 16px */
+@media(max-width:960px) and (pointer:coarse){.inp,.mp select{font-size:16px}}
+/* ---- Chỉnh thêm ---- */
+.ph h1 em{font-style:normal;color:var(--brand)}
+.shot-btn.big{width:auto;height:42px;padding:0 16px}
+.wv-m{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wv-m .k{font-size:13.5px}
+.wv-m b{display:block;font-size:23px;font-weight:600;letter-spacing:-.045em;line-height:1.25;font-variant-numeric:tabular-nums}
+.wv-m small{display:block;font-size:13px;line-height:1.4}
+.ps-paper{background:var(--cell)}
+.hint b{font-weight:600}
+@media(max-width:960px){
+  .wv-m{grid-template-columns:1fr 1fr}
+  .wv-m b{font-size:20px}
+  .shot-btn.big{width:42px;padding:0}.shot-btn.big span{display:none}
+  .card-h{position:relative;padding-right:58px}.card-h .card-shot{position:absolute;right:10px;top:12px}
+  .card-h .sp{margin-left:0}
+  .ph-r .tag .ic{display:none}
+  .ph-r .mp{flex:1 1 160px;min-width:0}.ph-r .mp select{flex:1;min-width:0;padding:0}.ph-r .mp button{width:30px;flex:none}
+}
+/* Nút Copy ảnh: màn mở đầu bỏ phần đệm nằm dưới đầu trang, mặt nước dời lên theo */
+.shot .wv{margin:0 !important;padding-top:20px !important}
+.shot .sea{top:-96px}
+@media(max-width:960px){.shot .sea{top:-130px}}
+#boot{position:fixed;inset:0;z-index:300}
+.card-h:has(.sp) .card-shot{align-self:center}
+/* Ảnh bảng công vẫn giữ màu ô theo số giờ */
+.shot table.ts td.cell input{background:var(--cell) !important}
+.shot table.ts td.cell.has input{background:var(--v0) !important}
+.shot table.ts td.cell.few input{background:var(--brand-wash) !important}
+.shot table.ts td.cell.ot input{background:var(--d) !important;color:#fff !important}
+/* Máy rất hẹp: nhường chỗ cho ô chọn tháng, tình trạng lương vẫn ghi ở hàng chỉ số */
+@media(max-width:380px){.ph-r .tag{display:none}}
 </style>
 </head>
 <body>
 <div id="root"></div>
-<div id="boot" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#F7F5F4;font-family:'K2D',system-ui,sans-serif;color:#8D96A3;font-size:13px;z-index:200">Đang tải…</div>
+<div id="boot" class="login"><div class="lg-box lg-one wait"><div class="logo"><img src="/hotel.webp" alt=""></div><h2>Cliff House</h2><p>Đang mở…</p></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" crossorigin></script>
 <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
-<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.24.7/babel.min.js"></script>
 
 <script id="src" type="text/plain">
 const { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback, createContext, useContext } = React;
@@ -714,7 +853,7 @@ const mkIc = (d, fill) => ({ size = 18, ...p } = {}) => (
 );
 const Ic = {
   gauge: mkIc(<><path d="M12 14l4-4" /><circle cx="12" cy="14" r="8" /><path d="M4 14a8 8 0 0116 0" /></>),
-  pie: mkIc(<><path d="M21 15.5A9 9 0 118.5 3v9h12.5z" /></>),
+  pie: mkIc(<><path d="M20.4 15.6A9 9 0 118.4 3.7" /><path d="M12.5 3v8.5H21A8.5 8.5 0 0012.5 3z" /></>),
   chart: mkIc(<><path d="M3 3v18h18" /><path d="M7 15l4-5 3 3 5-7" /></>),
   clock: mkIc(<><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>),
   wallet: mkIc(<><path d="M3 7h16a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" /><path d="M3 7l2-3h12l2 3" /><circle cx="17" cy="13" r="1.3" /></>),
@@ -734,8 +873,13 @@ const Ic = {
   warn: mkIc(<><path d="M12 3l9.5 17H2.5L12 3z" /><path d="M12 9v5M12 17.5v.01" /></>),
   arrowU: mkIc(<><path d="M12 19V5M6 11l6-6 6 6" /></>),
   arrowD: mkIc(<><path d="M12 5v14M6 13l6 6 6-6" /></>),
-  panel: mkIc(<><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M9.5 4v16" /></>),
   chev: mkIc(<><path d="M9 5l7 7-7 7" /></>),
+  shot: mkIc(<><rect x="3" y="6.5" width="18" height="13" rx="3" /><path d="M8.5 6.5L10 4h4l1.5 2.5" /><circle cx="12" cy="13" r="3.3" /></>),
+  search: mkIc(<><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></>),
+  dots: mkIc(<><circle cx="5" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="19" cy="12" r="1.6" /></>, 1),
+  out: mkIc(<><path d="M14 4H6a2 2 0 00-2 2v12a2 2 0 002 2h8" /><path d="M10 12h11M17 8l4 4-4 4" /></>),
+  drop: mkIc(<><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 01-13 0C5.5 10 12 3 12 3z" /></>),
+  file: mkIc(<><path d="M6 3h8l5 5v13H6z" /><path d="M14 3v5h5M9 13h7M9 17h5" /></>),
   cal: mkIc(<><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></>),
 };
 
@@ -743,15 +887,15 @@ const Ic = {
    CHUYỂN CẢNH — ba mảnh dùng chung cho cả app
 ===================================================================== */
 /* ---- ĐO Ô ĐANG CHỌN ĐỂ VIÊN HIGHLIGHT TRƯỢT TỚI ----
-   CSS không tự biết mục nào nằm ở đâu, nên phải đo bằng JS rồi đặt top/height cho viên pill;
-   CSS chỉ còn lo phần trượt. Đo lại khi đổi mục, khi menu thu/mở, và khi cửa sổ đổi kích thước. */
+   CSS không tự biết mục nào nằm ở đâu, nên phải đo bằng JS rồi đặt left/width cho viên highlight;
+   CSS chỉ còn lo phần trượt. Đo lại khi đổi mục và khi cửa sổ đổi kích thước. */
 function useHlRect(activeKey, boxRef, extraDeps) {
   const [rect, setRect] = useState(null);
   const measure = useCallback(() => {
     const box = boxRef.current;
     const el = box && box.querySelector('[data-hlk="' + activeKey + '"]');
     if (!el) { setRect(null); return; }
-    setRect({ top: el.offsetTop, height: el.offsetHeight });
+    setRect({ left: el.offsetLeft, width: el.offsetWidth });
   }, [activeKey, ...(extraDeps || [])]);
   useLayoutEffect(measure, [measure]);
   useEffect(() => {
@@ -795,7 +939,7 @@ function RollSwap({ k, children }) {
    Nếu React đổi text giữa chừng (người dùng bấm sang tháng khác) thì bỏ node đó, không ghi đè. */
 function countUp(root) {
   if (!root) return;
-  const els = root.querySelectorAll('.stat .vl');
+  const els = root.querySelectorAll('.stat .vl,.wv-n .vl,.wv-m b');
   const jobs = [];
   els.forEach(el => {
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -1352,7 +1496,7 @@ const bankName = (bin) => (BANKS.find(b => b.bin === bin) || {}).name || bin || 
 
 /* ===================== MẢNH GHÉP GIAO DIỆN ===================== */
 /* ===================== COPY ẢNH ĐỂ GỬI ZALO =====================
-   Mọi thẻ (card) có nút "Copy ảnh" ở góc tiêu đề, thanh trên cùng có "Copy ảnh trang".
+   Mọi thẻ (card) có nút máy ảnh (Copy ảnh) ở góc tiêu đề, đầu trang có "Copy ảnh trang".
    Cách chụp: nhân bản vùng cần chụp ra một khung ẩn rộng đủ chỗ (bảng phải kéo ngang như bảng
    lương thì vẫn chụp đủ mọi cột), ẩn nút bấm, thêm dòng "chụp lúc…" ở đáy, rồi html2canvas. */
 
@@ -1360,6 +1504,9 @@ const bankName = (bin) => (BANKS.find(b => b.bin === bin) || {}).name || bin || 
 function cloneWithValues(el) {
   const c = el.cloneNode(true);
   const a = el.querySelectorAll('input,select,textarea'), b = c.querySelectorAll('input,select,textarea');
+  /* cloneNode bỏ lại nét vẽ trong canvas (sóng) — chép tay sang bản sao */
+  const ca = el.querySelectorAll('canvas'), cb = c.querySelectorAll('canvas');
+  ca.forEach((x, i) => { if (x.width && cb[i]) cb[i].getContext('2d').drawImage(x, 0, 0); });
   a.forEach((x, i) => {
     const y = b[i]; if (!y) return;
     if (x.tagName === 'SELECT') { y.value = x.value; Array.from(y.options).forEach(o => { if (o.value === x.value) o.setAttribute('selected', ''); }); }
@@ -1402,7 +1549,7 @@ async function shotPng(el, title) {
   try {
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     const scale = shotScale(box.offsetWidth, box.offsetHeight);
-    const canvas = await window.html2canvas(box, { scale, backgroundColor: '#F7F5F4', useCORS: true, logging: false });
+    const canvas = await window.html2canvas(box, { scale, backgroundColor: '#ffffff', useCORS: true, logging: false });
     return await new Promise((ok, err) => canvas.toBlob(b => (b ? ok(b) : err(new Error('Không tạo được ảnh'))), 'image/png'));
   } finally { box.remove(); }
 }
@@ -1444,8 +1591,8 @@ function ShotBtn({ pick, name, title, label, cls: c }) {
     setBusy(false);
   };
   return (
-    <button className={cls('btn sm shot-btn', c)} disabled={busy} onClick={go} title="Copy ảnh để dán qua Zalo">
-      <Ic.copy size={13} /> {busy ? 'Đang chụp…' : (label || 'Copy ảnh')}
+    <button className={cls('btn shot-btn', c, busy && 'busy')} disabled={busy} onClick={go} title="Copy ảnh để dán qua Zalo" aria-label={label || 'Copy ảnh'}>
+      <Ic.shot size={17} />{label && <span>{busy ? 'Đang chụp…' : label}</span>}
     </button>
   );
 }
@@ -1476,11 +1623,12 @@ function Modal({ title, sub, wide, onClose, children, foot, shot }) {
   );
 }
 
-function Stat({ label, value, sub, icon, tone, hero }) {
+function Stat({ label, value, sub, tone, hero, pb }) {
   return (
     <div className={cls('stat', hero && 'hero')}>
-      <div className="lb">{icon && <span className="ic-sq">{icon}</span>}{label}</div>
+      <div className="lb">{label}</div>
       <div className="vl" style={tone ? { color: 'var(--' + tone + ')' } : null}>{value}</div>
+      {pb != null && <div className="pb"><i style={{ width: Math.min(100, Math.max(0, pb)) + '%' }} /></div>}
       {sub && <div className="dt">{sub}</div>}
     </div>
   );
@@ -1489,14 +1637,16 @@ function Stat({ label, value, sub, icon, tone, hero }) {
 /* Chênh lệch so kỳ trước — im lặng khi không có gì để so */
 function Delta({ cur, prev, invert, suffix }) {
   const p = pctDiff(cur, prev);
-  if (p == null || !isFinite(p)) return <span style={{ color: 'var(--txt-3)' }}>chưa có kỳ để so</span>;
+  if (p == null || !isFinite(p)) return <span>chưa có kỳ để so</span>;
   const up = p >= 0;
   const good = invert ? !up : up;
   return (
-    <span className={good ? 'up' : 'dn'}>
-      {up ? <Ic.arrowU size={12} /> : <Ic.arrowD size={12} />}
-      {' '}{Math.abs(p).toFixed(1).replace('.', ',')}% {suffix || ''}
-    </span>
+    <>
+      <span className={good ? 'up' : 'dn'}>
+        {up ? <Ic.arrowU size={12} strokeWidth="2.6" /> : <Ic.arrowD size={12} strokeWidth="2.6" />}
+        {' '}{pct1(Math.abs(p))}
+      </span>{suffix ? ' ' + suffix : ''}
+    </>
   );
 }
 
@@ -1505,108 +1655,169 @@ function MonthPick({ value, onChange, min, max }) {
   const opts = useMemo(() => {
     const out = [];
     let k = min || '2025-01';
-    const end = max || thisMonth();
+    let end = max || thisMonth();
+    /* Tháng đang xem có thể nằm ngoài khoảng mặc định (nhảy tới từ trang khác) — nới ra cho đủ */
+    if (value < k) k = value;
+    if (value > end) end = value;
     while (k <= end) { out.push(k); k = mAdd(k, 1); }
     return out.reverse();
-  }, [min, max]);
+  }, [min, max, value]);
   const i = opts.indexOf(value);
   return (
-    <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-      <button className="btn sm" disabled={i >= opts.length - 1} onClick={() => onChange(opts[i + 1])} aria-label="Tháng trước">‹</button>
-      <select className="inp" style={{ width: 'auto', minWidth: 148, fontWeight: 600 }} value={value} onChange={e => onChange(e.target.value)}>
+    <div className="mp">
+      <button disabled={i >= opts.length - 1} onClick={() => onChange(opts[i + 1])} aria-label="Tháng trước"><Ic.chev size={16} /></button>
+      <select value={value} onChange={e => onChange(e.target.value)} aria-label="Chọn tháng">
         {opts.map(k => <option key={k} value={k}>{mLabel(k)}</option>)}
       </select>
-      <button className="btn sm" disabled={i <= 0} onClick={() => onChange(opts[i - 1])} aria-label="Tháng sau">›</button>
+      <button disabled={i <= 0} onClick={() => onChange(opts[i - 1])} aria-label="Tháng sau"><Ic.chev size={16} /></button>
     </div>
   );
 }
 
-/* Danh sách thanh ngang — dùng cho bảng chi phí theo loại */
-function Bars({ rows, max, onPick }) {
-  const top = max || Math.max(1, ...rows.map(r => Math.abs(r.value)));
+/* Danh sách thanh ngang — dùng cho bảng chi phí theo loại.
+   r.prev có thì vẽ thêm một vạch: tháng trước dừng ở đâu trên cùng thước đo. */
+function Bars({ rows, onPick }) {
+  const top = Math.max(1, ...rows.map(r => Math.max(Math.abs(r.value), r.prev || 0)));
   if (!rows.length) return <div className="empty">Tháng này chưa có khoản chi nào.</div>;
+  const Tag = onPick ? 'button' : 'div';
   return (
     <div>
       {rows.map((r, i) => (
-        <div className="bar-row" key={r.key || i} onClick={onPick ? () => onPick(r) : null}
-          style={onPick ? { cursor: 'pointer' } : null}>
-          <div className="nm" title={r.label}>
-            {r.emoji && <b style={{ fontSize: 14 }}>{r.emoji}</b>}
-            <span>{r.label}</span>
-          </div>
-          <div className="bar-track">
-            <div className="bar-fill" style={{ width: Math.max(2, Math.abs(r.value) / top * 100) + '%', background: r.color || 'var(--brand)' }} />
-          </div>
-          <div className="vl">{money(r.value)}</div>
-          <div className="pc">{r.pct != null ? r.pct.toFixed(1).replace('.', ',') + '%' : ''}</div>
-        </div>
+        <Tag className="bar-row" key={r.key || i} onClick={onPick ? () => onPick(r) : undefined}>
+          <span className="nm" title={r.label}>{r.emoji ? r.emoji + ' ' : ''}{r.label}</span>
+          <span className="bar-track">
+            <span className="bar-fill" style={{ display: 'block', width: Math.max(1, Math.abs(r.value) / top * 100) + '%', animationDelay: i * 35 + 'ms' }} />
+            {r.prev ? <u style={{ left: 'calc(' + Math.min(100, r.prev / top * 100) + '% - 1px)' }} title={'Tháng trước: ' + moneyD(r.prev)} /> : null}
+          </span>
+          <span className="vl">{money(r.value)}</span>
+          <span className="pc">{r.pct != null ? pct1(r.pct) : ''}</span>
+        </Tag>
       ))}
     </div>
   );
 }
 
-/* Biểu đồ cột 12 tháng — vẽ tay bằng SVG, không cần thư viện ngoài.
-   Có cột âm thì trục 0 tự dời xuống đúng chỗ, không vẽ đè ra ngoài khung. */
-function Columns({ data, height, fmt, colorOf, onPick, active }) {
-  const H = height || 210, PAD = 26;
+/* Biểu đồ cột 12 tháng, đơn vị triệu đồng. Dựng bằng thẻ thường chứ không SVG: chữ không bị kéo méo
+   và nút Copy ảnh chụp đúng màu. Có cột âm thì đường 0 tự dời lên. */
+const colNum = (v) => (Math.abs(v) >= 1e8 ? String(Math.round(v / 1e6)) : (v / 1e6).toFixed(1).replace('.', ',')).replace('-', '−');
+function Cols({ data, height, active, onPick }) {
+  const H = height || 200, PAD = 24;
   const vals = data.map(d => d.value);
   const hi = Math.max(0, ...vals), lo = Math.min(0, ...vals);
-  const span = (hi - lo) || 1;
-  const zeroY = PAD + (hi / span) * (H - PAD * 2);
-  const n = data.length || 1;
-  const bw = 100 / n;
+  const base = lo < 0 ? PAD : 0, room = H - PAD - base, span = (hi - lo) || 1;
+  const zero = base - lo / span * room;
   return (
-    <div style={{ overflowX: 'auto' }}>
-      <svg viewBox={'0 0 100 ' + H} preserveAspectRatio="none" style={{ width: '100%', height: H, display: 'block', minWidth: n > 8 ? 420 : 0 }}>
-        <line x1="0" x2="100" y1={zeroY} y2={zeroY} stroke="var(--line)" strokeWidth="0.3" vectorEffect="non-scaling-stroke" />
-        {data.map((d, i) => {
-          const h = Math.abs(d.value) / span * (H - PAD * 2);
-          const y = d.value >= 0 ? zeroY - h : zeroY;
-          const on = active === i;
-          return (
-            <rect key={i} x={i * bw + bw * 0.22} y={y} width={bw * 0.56} height={Math.max(1.5, h)} rx="1.4"
-              fill={colorOf ? colorOf(d, i) : (d.value >= 0 ? 'var(--brand)' : 'var(--red)')}
-              opacity={active == null || on ? 1 : 0.42}
-              style={onPick ? { cursor: 'pointer' } : null}
-              onClick={onPick ? () => onPick(i) : null} />
-          );
-        })}
-      </svg>
-      <div style={{ display: 'flex', minWidth: n > 8 ? 420 : 0 }}>
-        {data.map((d, i) => (
-          <div key={i} style={{ flex: 1, textAlign: 'center', fontSize: 10.5, color: active === i ? 'var(--txt)' : 'var(--txt-3)', fontWeight: active === i ? 700 : 500, padding: '5px 0 0', cursor: onPick ? 'pointer' : null }}
-            onClick={onPick ? () => onPick(i) : null}>
-            <div>{d.label}</div>
-            <div style={{ fontVariantNumeric: 'tabular-nums', fontSize: 10, marginTop: 1 }}>{(fmt || short)(d.value)}</div>
-          </div>
-        ))}
-      </div>
+    <div className="cols">
+      {data.map((d, i) => {
+        const h = Math.max(3, Math.abs(d.value) / span * room), neg = d.value < 0;
+        const Tag = onPick && !d.off ? 'button' : 'div';
+        return (
+          <Tag key={i} className={active === i ? 'on' : ''} title={d.empty ? d.label + ': chưa có dữ liệu' : d.label + ': ' + moneyD(d.value)}
+            onClick={onPick && !d.off ? () => onPick(i) : undefined}>
+            <span className="z" style={{ height: H }}>
+              <i className={cls(d.empty && 'e', neg && 'n')} style={{ bottom: neg ? zero - h : zero, height: h, '--i': i }} />
+              {!d.empty && <em style={{ bottom: neg ? zero - h - 20 : zero + h + 2 }}>{colNum(d.value)}</em>}
+            </span>
+            <small>{d.label}</small>
+          </Tag>
+        );
+      })}
     </div>
   );
 }
 
-/* Vòng tròn tỉ trọng — chỉ vẽ tối đa 8 lát, phần còn lại gộp thành "Khác" */
-function Donut({ slices, size }) {
-  const S = size || 168, R = S / 2 - 12, C = S / 2, CIRC = 2 * Math.PI * R;
-  const tot = slices.reduce((a, s) => a + s.value, 0) || 1;
-  let acc = 0;
+/* ---- VÁCH ĐÁ ----
+   Mép trên là tổng thu; mỗi nhóm chi xén bớt một bậc; bậc cuối cùng còn lại chính là lãi.
+   Đường đứt là mực hoà vốn: lỗ thì bậc cuối chìm xuống dưới đường đó. */
+function Cliff({ thu, groups, profit }) {
+  const cut = groups.length > 6 ? groups.slice(0, 5).concat({ g: 'Còn lại', amount: groups.slice(5).reduce((a, x) => a + x.amount, 0) }) : groups;
+  let lv = thu;
+  const steps = cut.map(x => { const from = lv; lv -= x.amount; return { ...x, from, to: lv }; });
+  const hi = Math.max(thu, 1), lo = Math.min(0, profit, ...steps.map(s => s.to));
+  const span = (hi - lo) * 1.1, foot = lo < 0 ? 5 : 0;
+  const Y = (v) => foot + (v - lo) / span * (100 - foot), px = (a, b) => ({ bottom: Y(Math.min(a, b)) + '%', height: Math.max(.6, Math.abs(Y(a) - Y(b))) + '%' });
+  const col = (v) => colNum(v);
   return (
-    <svg width={S} height={S} viewBox={'0 0 ' + S + ' ' + S} style={{ flex: '0 0 auto' }}>
-      <circle cx={C} cy={C} r={R} fill="none" stroke="var(--line-soft)" strokeWidth="18" />
-      {slices.map((s, i) => {
-        const frac = s.value / tot;
-        const dash = frac * CIRC;
-        const el = (
-          <circle key={i} cx={C} cy={C} r={R} fill="none" stroke={s.color} strokeWidth="18"
-            strokeDasharray={dash + ' ' + (CIRC - dash)} strokeDashoffset={-acc}
-            transform={'rotate(-90 ' + C + ' ' + C + ')'} strokeLinecap="butt" />
-        );
-        acc += dash;
-        return el;
-      })}
-      <text x={C} y={C - 4} textAnchor="middle" fontSize="11" fill="var(--txt-3)" fontWeight="600">Tổng chi</text>
-      <text x={C} y={C + 14} textAnchor="middle" fontSize="14" fill="var(--txt)" fontWeight="800" style={{ fontVariantNumeric: 'tabular-nums' }}>{short(tot)}</text>
-    </svg>
+    <>
+      <div className="cliff">
+        <div className="peak"><i className="rock" style={{ ...px(0, thu), '--i': 0 }} /><b style={{ bottom: Y(thu) + 1 + '%' }}>{col(thu)}</b></div>
+        {steps.map((s, i) => (
+          <div key={s.g} title={s.g + ': ' + moneyD(s.amount)}>
+            {s.to > 0 && <i className="rock" style={{ ...px(0, s.to), '--i': i + 1 }} />}
+            <i className="cut" style={{ ...px(s.from, s.to), '--i': i + 1 }} />
+            <b style={{ bottom: Y(s.from) + 1 + '%' }}>−{col(s.amount)}</b>
+          </div>
+        ))}
+        <div className={cls('end', profit < 0 && 'neg')}><i className="rock" style={{ ...px(0, profit), '--i': steps.length + 1 }} />
+          <b style={{ bottom: Y(Math.max(0, profit)) + 1 + '%' }}>{col(profit)}</b></div>
+        {lo < 0 && <div className="sea0" style={{ bottom: Y(0) + '%' }}><span>mực hoà vốn</span></div>}
+      </div>
+      <div className="cliff-x">
+        <span>Thu</span>{steps.map(s => <span key={s.g}>{s.g}</span>)}<span><b>{profit < 0 ? 'Lỗ' : 'Lãi'}</b></span>
+      </div>
+    </>
+  );
+}
+
+/* ---- SÓNG NHIỀU LỚP ----
+   Chín lớp nước từ nhạt tới đậm, mỗi lớp là một tấm canvas dài hai chu kỳ trôi ngang vòng lặp.
+   at = tỉ lệ chiều cao nơi mặt nước bắt đầu; không có at thì lấy theo khối chữ .wv-b, để chữ trắng
+   lúc nào cũng nằm trên lớp nước đủ đậm dù màn hình rộng hẹp ra sao. */
+const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const hexRgb = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mixHex = (a, b, t) => { const x = hexRgb(a), y = hexRgb(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+function Sea({ at }) {
+  const ref = useRef(null);
+  const [g, setG] = useState(null);
+  const [th, setTh] = useState(0);
+  useLayoutEffect(() => {
+    const host = ref.current.parentNode;
+    const read = () => {
+      const tx = host.querySelector('.wv-b');
+      const y = at ? host.clientHeight * at : tx ? tx.offsetTop + parseFloat(getComputedStyle(tx).paddingTop) : host.clientHeight / 2;
+      const W = host.clientWidth;
+      setG(o => (o && Math.abs(o.y - y) < 2 && Math.abs(o.W - W) < 2 ? o : { W, y }));
+    };
+    read();
+    const ro = window.ResizeObserver ? new ResizeObserver(read) : null;
+    if (ro) { ro.observe(host); const tx = host.querySelector('.wv-b'); if (tx) ro.observe(tx); }
+    const onTh = () => setTh(t => t + 1);
+    window.addEventListener('ch-theme', onTh);
+    /* Cuộn khỏi màn hình thì cho sóng đứng lại, đỡ tốn pin */
+    const io = window.IntersectionObserver ? new IntersectionObserver(es => { if (ref.current) ref.current.classList.toggle('off', !es[0].isIntersecting); }) : null;
+    if (io) io.observe(ref.current);
+    return () => { ro && ro.disconnect(); io && io.disconnect(); window.removeEventListener('ch-theme', onTh); };
+  }, []);
+  const layers = useMemo(() => {
+    const st = ['--v0', '--v0b', '--v1', '--v1b', '--brand'].map(cssVar), d = cssVar('--d');
+    st.push(mixHex(st[4], d, .55), d);
+    const pick = (t) => { const p = t * (st.length - 1), i = Math.min(st.length - 2, Math.floor(p)); return mixHex(st[i], st[i + 1], p - i); };
+    /* [độ đậm 0..1, cách mép trên khối chữ bao nhiêu px] */
+    return [[0, -122], [.14, -108], [.3, -94], [.44, -80], [.58, -66], [.72, -52], [.84, -36], [.92, 74], [1, 166]]
+      .map(([t, dy]) => ({ c: pick(t), dy }));
+  }, [th]);
+  useLayoutEffect(() => {
+    if (!g) return;
+    const P = Math.max(g.W, 640), k = g.W < 700 ? 1.5 : 1;
+    ref.current.querySelectorAll('canvas').forEach((cv, i) => {
+      cv.width = 2 * P * k; cv.height = 230 * k;
+      cv.style.width = 2 * P + 'px'; cv.style.height = '230px';
+      cv.style.setProperty('--p', P + 'px');
+      const x = cv.getContext('2d'), a = (9 + (i % 3) * 4) * (g.W < 700 ? .8 : 1.25), ph = i * 2.1, w = Math.PI * 2 / P;
+      const line = () => { x.beginPath(); for (let u = 0; u <= 2 * P; u += 6) { const v = 80 + a * Math.sin(u * w + ph) + a * .42 * Math.sin(2 * u * w + ph * 1.7); u ? x.lineTo(u, v) : x.moveTo(u, v); } };
+      x.scale(k, k);
+      const gr = x.createLinearGradient(0, 50, 0, 150);
+      gr.addColorStop(0, mixHex(layers[i].c, '#ffffff', .16)); gr.addColorStop(1, layers[i].c);
+      line(); x.lineTo(2 * P, 230); x.lineTo(0, 230); x.closePath(); x.fillStyle = gr; x.fill();
+      line(); x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 1.2; x.stroke();
+    });
+  }, [g, layers]);
+  return (
+    <div className="sea" ref={ref} aria-hidden="true">
+      {g && layers.map((l, i) => (
+        <i key={i} style={{ top: g.y + l.dy * (at ? .8 : 1), '--c': l.c, '--t': 26 + (i * 7) % 17 + 's', '--o': i % 2 ? 'reverse' : 'normal' }}><canvas /></i>
+      ))}
+    </div>
   );
 }
 
@@ -1614,15 +1825,143 @@ function Donut({ slices, size }) {
 const AppCtx = createContext(null);
 const useApp = () => useContext(AppCtx);
 
+/* ---- ĐẦU TRANG ----
+   Mỗi trang tự khai tiêu đề, và fact — điều đáng biết nhất của trang. Nút điều khiển (chọn tháng,
+   thêm người…) đặt làm con của <Head>, sẽ hiện ở góc phải đầu trang.
+   rk đổi (thường là tháng đang xem) thì tiêu đề cuộn; chỉ fact đổi thì thay chữ tại chỗ. */
+function Head({ title, fact, sub, rk, children }) {
+  const { setHead } = useApp();
+  const [slot, setSlot] = useState(null);
+  useLayoutEffect(() => { setSlot(document.getElementById('ph-slot')); }, []);
+  useLayoutEffect(() => { setHead({ title, fact, sub, rk }); }, [title, fact, sub, rk]);
+  return slot ? ReactDOM.createPortal(children, slot) : null;
+}
+
+/* Tháng đang xem dùng CHUNG cho Báo cáo, Chi phí, Sổ quỹ: lật tháng ở trang này, sang trang kia vẫn
+   đúng tháng đó. Chưa chọn gì thì lấy tháng gần nhất CÓ dữ liệu — đầu tháng mà mở ra trang trắng thì
+   rất vô duyên. */
+function useMonth() {
+  const { db, mon, setMon } = useApp();
+  const def = useMemo(() => {
+    let k = thisMonth();
+    for (let i = 0; i < 24; i++) { if (rowsOfMonth(db, k).length) return k; k = mAdd(k, -1); }
+    return thisMonth();
+  }, [db.cash]);
+  return [mon || def, setMon];
+}
+
+/* Nhảy thẳng tới một chỗ bên trong trang khác: go({ page, mk, cat, emp }). Trang đích nhận ở đây. */
+function useIntent(page, fn) {
+  const { intent, doneIntent } = useApp();
+  useEffect(() => { if (intent && intent.page === page) { fn(intent); doneIntent(); } }, [intent]);
+}
+
 function Toast({ msg }) {
-  if (!msg) return null;
-  return (
-    <div style={{
-      position: 'fixed', left: '50%', bottom: 26, transform: 'translateX(-50%)', zIndex: 200,
-      background: 'var(--ink)', color: '#fff', padding: '11px 18px', borderRadius: 12,
-      boxShadow: 'var(--sh-3)', fontSize: 13.5, fontWeight: 600, maxWidth: '90vw', textAlign: 'center',
-    }}>{msg}</div>
-  );
+  return msg ? <div className="toast" role="status">{msg}</div> : null;
+}
+
+/* =====================================================================
+   ĐỌC NHANH — app tự soi số rồi nói ra điều đáng để ý
+   ---------------------------------------------------------------------
+   Chỉ dùng số đang có trong sổ quỹ / bảng lương, không đoán mò. Câu nào là ước tính thì ghi rõ.
+===================================================================== */
+const pct1 = (v) => v.toFixed(1).replace('.', ',').replace('-', '−') + '%';
+const trieu = (v) => (Math.abs(v) >= 1e9 ? (v / 1e9).toFixed(2).replace('.', ',') + ' tỷ'
+  : (Math.abs(v) >= 1e8 ? Math.round(v / 1e6) : (v / 1e6).toFixed(1).replace('.', ',')) + ' triệu').replace('-', '−');
+
+/* Chi phí một tháng gom theo nhóm lớn; lương tạm tính (nếu chưa chốt) đứng trong Nhân sự */
+function costGroups(db, mk) {
+  const by = {}, sal = monthStats(db, mk).salary;
+  catBreak(db, mk).forEach(c => { by[c.g] = (by[c.g] || 0) + c.amount; });
+  if (sal) by['Nhân sự'] = (by['Nhân sự'] || 0) + sal;
+  return Object.keys(by).map(g => ({ g, amount: by[g] })).sort((a, b) => b.amount - a.amount);
+}
+/* Tháng đang chạy dở: sổ quỹ mới có tới ngày mấy. Tháng đã trọn thì trả null. */
+function partOf(db, mk) {
+  if (mk !== thisMonth()) return null;
+  const last = rowsOfMonth(db, mk).reduce((a, r) => (r.date > a ? r.date : a), '');
+  const { y, m } = mParse(mk), d = +last.slice(8, 10);
+  return last && d < daysIn(y, m) ? d : null;
+}
+const thuTo = (db, mk, d) => rowsOfMonth(db, mk).filter(r => r.type === 'thu' && +r.date.slice(8, 10) <= d).reduce((a, r) => a + r.amount, 0);
+
+/* Một câu nói vì sao tháng này lãi hơn / kém tháng trước: tìm khoản kéo chênh lệch mạnh nhất */
+function headline(db, mk) {
+  const st = monthStats(db, mk), pk = mAdd(mk, -1), pr = monthStats(db, pk), m = mParse(mk).m, pm = mParse(pk).m;
+  if (st.empty) return { h: 'Tháng ' + m + ' chưa có số', p: 'Sổ quỹ chưa có phiếu nào của tháng này.' };
+  const part = partOf(db, mk);
+  if (part && !pr.empty) {
+    const a = thuTo(db, mk, part), b = thuTo(db, pk, part), d = pctDiff(a, b);
+    if (d != null) return {
+      h: 'Mới ' + part + ' ngày, thu ' + (d >= 0 ? 'hơn ' : 'kém ') + Math.abs(d).toFixed(0) + '% so với cùng đoạn tháng ' + pm,
+      p: 'Tới ngày ' + part + '/' + m + ' thu ' + trieu(a) + '; tháng ' + pm + ' tới ngày ' + part + ' thu ' + trieu(b) + '.',
+    };
+  }
+  const mg = st.thu ? st.profit / st.thu * 100 : 0;
+  if (pr.empty) return { h: st.profit >= 0 ? 'Giữ lại được ' + pct1(mg) + ' doanh thu' : 'Chi vượt thu ' + trieu(-st.profit), p: 'Chưa có tháng trước để so.' };
+  const dp = st.profit - pr.profit, up = dp >= 0;
+  const cur = costGroups(db, mk), old = costGroups(db, pk);
+  const names = Array.from(new Set(cur.concat(old).map(x => x.g)));
+  const of = (L, g) => (L.find(x => x.g === g) || {}).amount || 0;
+  const pulls = [{ g: 'thu', v: st.thu - pr.thu }].concat(names.map(g => ({ g, v: of(old, g) - of(cur, g) })));
+  const top = pulls.sort((a, b) => (up ? b.v - a.v : a.v - b.v))[0];
+  const why = top.g === 'thu' ? 'thu ' + (up ? 'tăng ' : 'giảm ') + trieu(Math.abs(top.v)) : 'chi ' + top.g.toLowerCase() + ' ' + (up ? 'giảm ' : 'tăng ') + trieu(Math.abs(top.v));
+  const lead = st.profit < 0 ? 'Tháng ' + m + ' lỗ ' + trieu(-st.profit) : 'Lãi ' + (up ? 'tăng ' : 'giảm ') + trieu(Math.abs(dp)) + ' so với tháng ' + pm;
+  return {
+    h: lead,
+    p: 'Chủ yếu do ' + why + '. ' + (st.profit >= 0 ? 'Mỗi 100 đồng thu về giữ lại được ' + Math.round(mg) + ' đồng.' : ''),
+    cost: top.g !== 'thu',
+  };
+}
+
+function readNumbers(db, mk) {
+  const out = [], { y, m } = mParse(mk), st = monthStats(db, mk), part = partOf(db, mk);
+  const add = (tone, b, s, go) => out.push({ tone, b, s, go });
+  const days = part || daysIn(y, m);
+  if (!st.empty) {
+    if (part >= 5) add('', 'Cứ đà này, cả tháng thu khoảng ' + trieu(st.thu / part * daysIn(y, m)),
+      'Ước tính từ ' + part + ' ngày đầu, bình quân ' + trieu(st.thu / part) + ' mỗi ngày', { page: 'data', mk });
+
+    /* Khoản chi nhảy vọt so với bình quân 3 tháng trước (chỉ tính tháng có dữ liệu) */
+    const past = [1, 2, 3].map(i => mAdd(mk, -i)).filter(k => rowsOfMonth(db, k).length);
+    if (past.length) {
+      const pc = past.map(k => catBreak(db, k));
+      const avg = (c) => pc.reduce((a, L) => a + ((L.find(x => x.cat === c) || {}).amount || 0), 0) / past.length;
+      const jump = catBreak(db, mk).map(c => ({ ...c, avg: avg(c.cat) })).filter(c => c.avg > 0 && c.amount - c.avg >= 1e6 && c.amount >= c.avg * 1.25)
+        .sort((a, b) => (b.amount - b.avg) - (a.amount - a.avg));
+      jump.slice(0, 2).forEach(c => add('bad', catLabel(c.cat) + ' cao hơn thường lệ ' + trieu(c.amount - c.avg),
+        'Tháng này ' + trieu(c.amount) + ', bình quân ' + past.length + ' tháng trước ' + trieu(c.avg), { page: 'expense', mk, cat: c.cat }));
+      if (!jump.length && !part) add('good', 'Không khoản chi nào tăng bất thường', 'So từng loại với bình quân ' + past.length + ' tháng trước', { page: 'expense', mk });
+    }
+
+    /* Lũy kế so cùng kỳ năm trước — chỉ so khi năm trước đủ các tháng tương ứng */
+    const ks = Array.from({ length: m }, (_, i) => mKey(y, i + 1)).filter(k => rowsOfMonth(db, k).length);
+    if (!part && ks.length && ks.every(k => rowsOfMonth(db, mAdd(k, -12)).length)) {
+      const a = ks.reduce((s, k) => s + monthStats(db, k).profit, 0), b = ks.reduce((s, k) => s + monthStats(db, mAdd(k, -12)).profit, 0);
+      add(a >= b ? 'good' : 'bad', 'Lũy kế ' + ks.length + ' tháng ' + (a >= b ? 'hơn' : 'kém') + ' năm ngoái ' + trieu(Math.abs(a - b)),
+        y + ': ' + trieu(a) + ' · ' + (y - 1) + ': ' + trieu(b), { page: 'pnl' });
+    }
+
+    /* Cuối tuần so với ngày thường */
+    const we = [0, 0], wd = [0, 0];
+    const by = {}; rowsOfMonth(db, mk).forEach(r => { if (r.type === 'thu') by[+r.date.slice(8, 10)] = (by[+r.date.slice(8, 10)] || 0) + r.amount; });
+    for (let d = 1; d <= days; d++) { const t = isWeekend(y, m, d) ? we : wd; t[0] += by[d] || 0; t[1]++; }
+    const a = we[1] ? we[0] / we[1] : 0, b = wd[1] ? wd[0] / wd[1] : 0, d = pctDiff(a, b);
+    if (we[1] >= 2 && wd[1] >= 5 && b && Math.abs(d) >= 10) add('', 'Thứ Bảy, Chủ nhật thu ' + (d > 0 ? 'cao' : 'thấp') + ' hơn ngày thường ' + Math.abs(d).toFixed(0) + '%',
+      'Bình quân ' + trieu(a) + ' so với ' + trieu(b) + ' mỗi ngày', { page: 'data', mk });
+  }
+
+  /* Việc còn treo — không phụ thuộc tháng đang xem */
+  const months = Array.from(new Set((db.cash || []).map(r => String(r.date).slice(0, 7)))).sort();
+  const open = months.filter(k => k < thisMonth() && !(db.closes || {})[k] && netOf(db, k) > 0);
+  if (open.length) add('warn', open.length === 1 ? mLabel(open[0]) + ' chưa chốt lương' : open.length + ' tháng chưa chốt lương',
+    'Lãi các tháng này còn đang trừ lương tạm tính. Gần nhất là ' + mLabel(open[open.length - 1]).toLowerCase(), { page: 'payroll', mk: open[open.length - 1] });
+  const last = (db.cash || []).reduce((z, r) => (String(r.date) > z ? String(r.date) : z), '');
+  const gap = last ? Math.round((new Date(todayKey()) - new Date(last)) / 864e5) : 0;
+  if (gap >= 2) add('warn', 'Sổ quỹ trễ ' + gap + ' ngày', 'Phiếu mới nhất là ngày ' + dFull(last), { page: 'data', mk: last.slice(0, 7) });
+  const nb = (db.employees || []).filter(e => e.status === 'active' && !hasBank(e));
+  if (nb.length) add('warn', nb.length + ' người chưa có số tài khoản', nb.slice(0, 3).map(e => e.name).join(', ') + (nb.length > 3 ? '…' : '') + ' · chưa sinh được mã QR', { page: 'staff', emp: nb[0].id });
+  return out.slice(0, 6);
 }
 
 /* ===================== TRANG 1 — BÁO CÁO TỔNG HỢP ===================== */
@@ -1661,112 +2000,144 @@ function buildReport(db, mk) {
   return L.join('\n');
 }
 
+/* Chép báo cáo dạng chữ vào bộ nhớ tạm — dùng ở trang Báo cáo và trong ô tìm nhanh */
+function copyReport(db, mk, toast) {
+  const txt = buildReport(db, mk);
+  const done = () => toast('Đã chép báo cáo ' + mLabel(mk).toLowerCase() + ' — dán thẳng vào Zalo/Telegram được luôn');
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { toast('Máy không cho chép tự động — bôi đen rồi Ctrl+C'); }
+    document.body.removeChild(ta);
+  };
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done).catch(fallback);
+  else fallback();
+}
+
 function ReportPage() {
-  const { db, toast } = useApp();
-  const [mk, setMk] = useState(() => {
-    /* Mặc định mở tháng gần nhất CÓ dữ liệu — đầu tháng mà mở ra trang trắng thì rất vô duyên */
-    let k = thisMonth();
-    for (let i = 0; i < 24; i++) { if (rowsOfMonth(db, k).length) return k; k = mAdd(k, -1); }
-    return thisMonth();
-  });
+  const { db, toast, go } = useApp();
+  const [mk, setMk] = useMonth();
+  const { y, m } = mParse(mk);
   const st = useMemo(() => monthStats(db, mk), [db, mk]);
   const prev = useMemo(() => monthStats(db, mAdd(mk, -1)), [db, mk]);
   const lastY = useMemo(() => monthStats(db, mAdd(mk, -12)), [db, mk]);
-  const cats = useMemo(() => catBreak(db, mk), [db, mk]);
-  const { y, m } = mParse(mk);
+  const cats = useMemo(() => catBreak(db, mk).sort((a, b) => b.amount - a.amount), [db, mk]);
+  const prevCats = useMemo(() => catBreak(db, mAdd(mk, -1)), [db, mk]);
+  const groups = useMemo(() => costGroups(db, mk), [db, mk]);
   const ys = useMemo(() => yearStats(db, y), [db, y]);
   const txt = useMemo(() => buildReport(db, mk), [db, mk]);
+  const say = useMemo(() => headline(db, mk), [db, mk]);
+  const reads = useMemo(() => readNumbers(db, mk), [db, mk]);
+  const part = partOf(db, mk);
 
-  const cum = useMemo(() => {
-    let a = 0;
-    return ys.months.map(s => { if (!s.empty) a += s.profit; return { label: 'T' + s.m, value: s.empty ? 0 : s.profit, cum: a, empty: s.empty }; });
-  }, [ys]);
-  const cumTotal = cum.filter(c => !c.empty && mParse(mk).m >= +c.label.slice(1)).reduce((a, b) => a + b.value, 0);
-
-  const copy = () => {
-    const done = () => toast('Đã chép báo cáo — dán thẳng vào Zalo/Telegram được luôn');
-    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done).catch(() => fallback());
-    else fallback();
-    function fallback() {
-      const ta = document.createElement('textarea');
-      ta.value = txt; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { toast('Máy không cho chép tự động — bôi đen rồi Ctrl+C'); }
-      document.body.removeChild(ta);
-    }
-  };
-
+  const now = thisMonth();
+  const cols = ys.months.map(s => ({ label: 'T' + s.m, value: s.empty ? 0 : s.profit, empty: s.empty, off: s.mk > now }));
+  const cumTotal = ys.months.filter(s => !s.empty && s.m <= m).reduce((a, s) => a + s.profit, 0);
   const margin = st.thu ? st.profit / st.thu * 100 : 0;
+  const daily = useMemo(() => {
+    const a = Array(daysIn(y, m)).fill(0);
+    rowsOfMonth(db, mk).forEach(r => { if (r.type === 'thu') a[+r.date.slice(8, 10) - 1] += r.amount; });
+    return a;
+  }, [db, mk]);
+  const dMax = Math.max(1, ...daily), gTot = groups.reduce((a, g) => a + g.amount, 0) || 1;
+  const run = ys.months.filter(s => !s.empty && s.m <= m).reduce((a, s) => a.concat((a[a.length - 1] || 0) + s.profit), []);
+  const rMax = Math.max(1, ...run.map(Math.abs));
+  const big = Math.abs(st.profit) >= 1e9 ? [st.profit / 1e9, 'tỷ', 2] : [st.profit / 1e6, 'triệu', Math.abs(st.profit) >= 1e8 ? 0 : 1];
+  const gross = grossOf(db, mk);
+  const vsPrev = part ? 'so cả tháng trước' : 'so tháng trước';
 
   return (
     <div>
-      <div className="card" style={{ marginBottom: 16 }}>
-        <div className="card-h"><CopyCard />
-          <div><h3>Kỳ báo cáo</h3><p>Chọn tháng cần xem — mọi con số bên dưới đổi theo</p></div>
-          <div className="sp">
-            <MonthPick value={mk} onChange={setMk} />
-            {st.closed
-              ? <span className="tag t-green"><Ic.lock size={12} /> Đã chốt lương</span>
-              : <span className="tag t-amber"><Ic.unlock size={12} /> Lương tạm tính</span>}
+      <Head title="Báo cáo" fact={mLabel(mk).toLowerCase()} rk={mk}
+        sub={part ? 'Tháng đang chạy, sổ quỹ có tới ngày ' + part + '/' + m : 'Lãi lỗ theo tháng từ sổ quỹ KiotViet'}>
+        {st.closed
+          ? <span className="tag t-green"><Ic.lock size={12} /> Đã chốt lương</span>
+          : <span className="tag t-amber"><Ic.unlock size={12} /> Lương tạm tính</span>}
+        <MonthPick value={mk} onChange={setMk} />
+      </Head>
+
+      <section className="wv">
+        <Sea />
+        <div className="wv-t">
+          <div>
+            <div className={cls('wv-n', st.profit < 0 && 'neg')}>
+              <span className="vl">{big[0].toFixed(big[2]).replace('.', ',').replace('-', '−')}</span><small>{big[1]}</small>
+            </div>
+            <p className="wv-s">{st.profit < 0 ? 'Lỗ' : 'Lợi nhuận'} <b>{moneyD(Math.abs(st.profit))}</b>, biên {pct1(margin)}<br />
+              <Delta cur={st.profit} prev={lastY.empty ? 0 : lastY.profit} suffix={(part ? 'so cả tháng ' : 'so với tháng ') + m + '/' + (y - 1)} /></p>
+          </div>
+          <div>
+            <div className="wv-y"><b>Lợi nhuận năm {y}</b><span>triệu đồng, bấm một cột để xem tháng đó</span></div>
+            <Cols data={cols} height={172} active={m - 1} onPick={(i) => setMk(mKey(y, i + 1))} />
           </div>
         </div>
-      </div>
-
-      {st.empty && <div className="banner"><Ic.warn size={16} /><div><b>Tháng này chưa có dữ liệu sổ quỹ.</b> Vào Cấu hình bấm Đồng bộ KiotViet để kéo về.</div></div>}
-      {!!st.orphan.length && !st.closed && (
-        <div className="banner"><Ic.warn size={16} /><div>
-          <b>Cảnh báo trừ lương hai lần.</b> Sổ quỹ tháng này đã có {st.orphan.length} phiếu chi loại "{SALARY_CAT}"
-          ({moneyD(st.orphan.reduce((a, b) => a + b.amount, 0))}) nằm trong TỔNG CHI, trong khi lương tạm tính
-          cũng đang bị trừ. Đã trả lương tháng này rồi thì sang trang Bảng lương bấm <b>Chốt đã chi lương</b> —
-          báo cáo sẽ bỏ lương tạm tính, chỉ tính theo phiếu trong sổ quỹ.
-        </div></div>
-      )}
-
-      <div className="stats">
-        <Stat label="Tổng thu" value={money(st.thu)} icon={<span>💰</span>}
-          sub={<><Delta cur={st.thu} prev={prev.thu} /> so tháng trước</>} />
-        <Stat label="Tổng chi" value={money(st.chi)} icon={<span>💸</span>} tone="red"
-          sub={<><Delta cur={st.chi} prev={prev.chi} invert /> so tháng trước</>} />
-        <Stat label={st.closed ? 'Lương đã chốt (theo sổ quỹ)' : 'Lương tạm tính (thực nhận)'} value={money(st.closed ? st.salaryCash : st.salary)} icon={<span>📊</span>} tone="violet"
-          sub={st.closed ? 'phiếu lương + tạm ứng · đã nằm trong Tổng chi' : grossOf(db, mk) ? 'gộp ' + short(grossOf(db, mk)) + ' − BHXH, TNCN, tạm ứng' : 'chưa nhập công'} />
-        <Stat hero label="Lợi nhuận" value={money(st.profit)} icon={<span>{st.profit >= 0 ? '👍' : '👎'}</span>}
-          sub={<>Biên {margin.toFixed(1).replace('.', ',')}% · <Delta cur={st.profit} prev={lastY.profit} suffix={'so T' + m + '/' + (y - 1)} /></>} />
-      </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.15fr) minmax(0,1fr)', gap: 16, alignItems: 'start' }} className="rp-grid">
-        <div className="card" style={{ margin: 0 }}>
-          <div className="card-h"><CopyCard />
-            <div><h3>Lợi nhuận 12 tháng năm {y}</h3><p>Lũy kế tới {mLabel(mk).toLowerCase()}: <b style={{ color: cumTotal >= 0 ? 'var(--green)' : 'var(--red)' }}>{moneyD(cumTotal)}</b></p></div>
-          </div>
-          <div className="chart-wrap">
-            <Columns data={cum} active={m - 1} onPick={(i) => setMk(mKey(y, i + 1))}
-              colorOf={(d, i) => d.empty ? 'var(--line)' : i === m - 1 ? 'var(--ink)' : d.value >= 0 ? 'var(--brand)' : 'var(--red)'} />
+        <div className="wv-b">
+          <h2>{say.h}</h2>
+          <p>{say.p}{say.cost && <button onClick={() => go({ page: 'expense', mk })}>Xem chi phí</button>}</p>
+          <div className="wv-m">
+            <div><div className="g">{daily.map((v, i) => <i key={i} className={isWeekend(y, m, i + 1) ? 'on' : ''} style={{ height: Math.max(6, v / dMax * 100) + '%' }} />)}</div>
+              <div className="k">Tổng thu</div><b>{money(st.thu)}</b><small><Delta cur={st.thu} prev={prev.thu} suffix={vsPrev} /></small></div>
+            <div><div className="g">{groups.map((x, i) => <i key={x.g} className={i ? '' : 'on'} style={{ flex: x.amount / gTot, height: 10, opacity: i ? 1 - i * .12 : 1 }} title={x.g} />)}</div>
+              <div className="k">Tổng chi</div><b>{money(st.chi)}</b><small><Delta cur={st.chi} prev={prev.chi} invert suffix={vsPrev} /></small></div>
+            <div><div className="g"><u><i style={{ width: Math.min(100, (st.closed ? st.salaryCash : st.salary) / Math.max(1, st.thu) * 100) + '%' }} /></u></div>
+              <div className="k">{st.closed ? 'Lương đã chốt' : 'Lương tạm tính'}</div><b>{money(st.closed ? st.salaryCash : st.salary)}</b>
+              <small>{st.closed ? 'theo phiếu, đã nằm trong tổng chi' : gross ? 'thực nhận, lương gộp ' + short(gross) : 'chưa nhập công'}</small></div>
+            <div><div className="g">{run.map((v, i) => <i key={i} className={i === run.length - 1 ? 'on' : ''} style={{ height: Math.max(6, Math.abs(v) / rMax * 100) + '%' }} />)}</div>
+              <div className="k">Lũy kế từ tháng 1</div><b>{money(cumTotal)}</b><small>{run.length} tháng có dữ liệu trong năm {y}</small></div>
           </div>
         </div>
+      </section>
 
-        <div className="card" style={{ margin: 0 }}>
-          <div className="card-h"><CopyCard /><div><h3>Cơ cấu chi phí</h3><p>{cats.length} loại chi trong tháng</p></div></div>
-          <div className="card-b" style={{ display: 'flex', gap: 18, alignItems: 'center', flexWrap: 'wrap' }}>
-            <Donut slices={cats.slice(0, 8).map(c => ({ value: c.amount, color: c.c }))} />
-            <div style={{ flex: 1, minWidth: 180 }}>
-              {cats.slice(0, 6).map(c => (
-                <div key={c.cat} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '3px 0', fontSize: 12.5 }}>
-                  <i style={{ width: 10, height: 10, borderRadius: 3, background: c.c, flex: '0 0 10px' }} />
-                  <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--txt-2)' }}>{catLabel(c.cat)}</span>
-                  <b className="mono">{c.pct.toFixed(1).replace('.', ',')}%</b>
-                </div>
-              ))}
-              {cats.length > 6 && <div className="hint" style={{ marginTop: 5 }}>…và {cats.length - 6} loại nữa</div>}
+      <div className="lift">
+        {st.empty && <div className="banner"><Ic.warn size={16} /><div><b>Tháng này chưa có dữ liệu sổ quỹ.</b> Vào Cài đặt để xem robot nạp sổ quỹ, hoặc nạp tay bằng file Excel.</div></div>}
+        {!!st.orphan.length && !st.closed && (
+          <div className="banner"><Ic.warn size={16} /><div>
+            <b>Cảnh báo trừ lương hai lần.</b> Sổ quỹ tháng này đã có {st.orphan.length} phiếu chi loại "{SALARY_CAT}"
+            ({moneyD(st.orphan.reduce((a, b) => a + b.amount, 0))}) nằm trong TỔNG CHI, trong khi lương tạm tính
+            cũng đang bị trừ. Đã trả lương tháng này rồi thì sang trang Bảng lương bấm <b>Chốt đã chi lương</b> —
+            báo cáo sẽ bỏ lương tạm tính, chỉ tính theo phiếu trong sổ quỹ.
+            <button className="btn sm" style={{ marginLeft: 8 }} onClick={() => go({ page: 'payroll', mk })}>Mở bảng lương</button>
+          </div></div>
+        )}
+
+        <div className="g12">
+          <div className="card c7">
+            <div className="card-h"><CopyCard /><div><h3>Từ thu xuống {st.profit < 0 ? 'lỗ' : 'lãi'}</h3><p>Mỗi nhóm chi xén bớt một bậc, đơn vị triệu đồng</p></div></div>
+            <div className="card-b">{st.empty ? <div className="empty">Chưa có số để vẽ.</div> : <Cliff key={mk} thu={st.thu} groups={groups} profit={st.profit} />}</div>
+          </div>
+          <div className="card c5">
+            <div className="card-h"><CopyCard /><div><h3>Đọc nhanh</h3><p>App tự soi số, bấm để tới đúng chỗ</p></div></div>
+            <div className="card-b" style={{ paddingTop: 0 }}>
+              <ul className="rd">
+                {reads.map((r, i) => (
+                  <li key={i} className={r.tone}><button onClick={() => go(r.go)}><s /><b>{r.b}</b><Ic.chev size={15} /><small>{r.s}</small></button></li>
+                ))}
+                {!reads.length && <li><div><s /><b>Không có gì cần để ý</b></div></li>}
+              </ul>
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="card" style={{ marginTop: 16 }}>
-        <div className="card-h"><CopyCard />
-          <div><h3>Báo cáo để gửi</h3><p>Đúng khuôn đang dùng — bấm Chép rồi dán thẳng vào Zalo, Telegram, email</p></div>
-          <div className="sp"><button className="btn pri" onClick={copy}><Ic.copy size={15} /> Chép báo cáo</button></div>
+        <div className="g12">
+          <div className="card c7">
+            <div className="card-h"><CopyCard /><div><h3>Cơ cấu chi phí</h3><p>{cats.length} loại chi, tổng {moneyD(st.chi)}{st.salary ? ', chưa gồm lương tạm tính' : ''}</p></div>
+              <div className="sp"><span className="key"><span><i /> tháng trước</span></span></div></div>
+            <div className="card-b">
+              <Bars onPick={(r) => go({ page: 'expense', mk, cat: r.key })} rows={cats.slice(0, 8).map(c => ({
+                key: c.cat, label: catLabel(c.cat), value: c.amount, pct: c.pct, prev: (prevCats.find(x => x.cat === c.cat) || {}).amount || 0,
+              }))} />
+              {cats.length > 8 && <div className="hint" style={{ marginTop: 8 }}>
+                Còn {cats.length - 8} loại nhỏ nữa, cộng lại {moneyD(cats.slice(8).reduce((a, c) => a + c.amount, 0))}.</div>}
+            </div>
+          </div>
+          <div className="card c5">
+            <div className="card-h"><CopyCard />
+              <div><h3>Báo cáo để gửi</h3><p>Chép rồi dán vào Zalo, Telegram, email</p></div>
+              <div className="sp"><button className="btn pri" onClick={() => copyReport(db, mk, toast)}><Ic.copy size={15} /> Chép báo cáo</button></div>
+            </div>
+            <div className="card-b"><div className="report">{txt}</div></div>
+          </div>
         </div>
-        <div className="card-b"><div className="report">{txt}</div></div>
       </div>
     </div>
   );
@@ -1775,28 +2146,29 @@ function ReportPage() {
 /* ===================== TRANG 2 — CHI TIẾT CHI PHÍ ===================== */
 function ExpensePage() {
   const { db } = useApp();
-  const [mk, setMk] = useState(() => {
-    let k = thisMonth();
-    for (let i = 0; i < 24; i++) { if (rowsOfMonth(db, k).length) return k; k = mAdd(k, -1); }
-    return thisMonth();
-  });
+  const [mk, setMk] = useMonth();
   const [pick, setPick] = useState(null);
   const st = useMemo(() => monthStats(db, mk), [db, mk]);
   const prev = useMemo(() => monthStats(db, mAdd(mk, -1)), [db, mk]);
-  const cats = useMemo(() => catBreak(db, mk), [db, mk]);
+  const cats = useMemo(() => catBreak(db, mk).sort((a, b) => b.amount - a.amount), [db, mk]);
   const prevCats = useMemo(() => catBreak(db, mAdd(mk, -1)), [db, mk]);
   const prevOf = (c) => (prevCats.find(x => x.cat === c) || {}).amount || 0;
   const { y } = mParse(mk);
-
+  const barOf = (c) => ({ key: c.cat, label: catLabel(c.cat), emoji: c.e, value: c.amount, pct: c.pct, prev: prevOf(c.cat), cat: c.cat });
+  /* Từ trang Báo cáo hoặc ô tìm nhanh nhảy thẳng tới một loại chi */
+  useIntent('expense', (it) => {
+    const k = it.mk || mk, c = it.cat && catBreak(db, k).find(x => x.cat === it.cat);
+    setPick(c ? barOf(c) : null);
+  });
   /* Gom theo nhóm lớn để nhìn ra bức tranh, không chìm trong mười mấy dòng lặt vặt */
   const groups = useMemo(() => {
     const by = {};
     cats.forEach(c => { by[c.g] = (by[c.g] || 0) + c.amount; });
     return Object.keys(by).sort((a, b) => by[b] - by[a]).map(g => ({
       g, amount: by[g], pct: st.chi ? by[g] / st.chi * 100 : 0,
-      color: (cats.find(c => c.g === g) || {}).c || 'var(--brand)',
+      prev: prevCats.filter(c => c.g === g).reduce((a, c) => a + c.amount, 0),
     }));
-  }, [cats, st.chi]);
+  }, [cats, prevCats, st.chi]);
 
   /* Đường đi 12 tháng của loại chi đang chọn */
   const trend = useMemo(() => {
@@ -1805,7 +2177,7 @@ function ExpensePage() {
     for (let m = 1; m <= 12; m++) {
       const k = mKey(y, m);
       const v = catBreak(db, k).find(c => c.cat === pick.cat);
-      out.push({ label: 'T' + m, value: v ? v.amount : 0 });
+      out.push({ label: 'T' + m, value: v ? v.amount : 0, empty: !v });
     }
     return out;
   }, [pick, db, y]);
@@ -1822,57 +2194,46 @@ function ExpensePage() {
 
   return (
     <div>
-      <div className="card">
-        <div className="card-h"><CopyCard />
-          <div><h3>Kỳ xem</h3><p>Bấm vào một loại chi để xem từng phiếu và đường đi cả năm</p></div>
-          <div className="sp"><MonthPick value={mk} onChange={setMk} /></div>
-        </div>
-      </div>
+      <Head title="Chi phí" fact={trieu(st.chi) + ' trong tháng ' + mParse(mk).m} rk={mk} sub="Bấm vào một loại chi để xem từng phiếu và đường đi cả năm">
+        <MonthPick value={mk} onChange={setMk} />
+      </Head>
 
       <div className="stats">
-        <Stat label="Tổng chi trong tháng" value={money(st.chi)} icon={<span>💸</span>} tone="red"
+        <Stat hero label="Tổng chi trong tháng" value={money(st.chi)}
           sub={<><Delta cur={st.chi} prev={prev.chi} invert /> so tháng trước</>} />
-        <Stat label="Số loại chi" value={cats.length} icon={<span>📋</span>}
+        <Stat label="Số loại chi" value={cats.length}
           sub={st.chiRows.length + ' phiếu chi'} />
-        <Stat label="Khoản lớn nhất" value={biggest ? short(biggest.amount) : '—'} icon={<span>{biggest ? biggest.e : '—'}</span>}
+        <Stat label="Khoản lớn nhất" value={biggest ? short(biggest.amount) : '—'}
           sub={biggest ? catLabel(biggest.cat) + ' · ' + biggest.pct.toFixed(0) + '% tổng chi' : ''} />
-        <Stat label="Chi / Thu" value={(st.thu ? st.chi / st.thu * 100 : 0).toFixed(1).replace('.', ',') + '%'} icon={<span>⚖️</span>}
+        <Stat label="Chi / Thu" value={(st.thu ? st.chi / st.thu * 100 : 0).toFixed(1).replace('.', ',') + '%'}
           sub={'Thu ' + short(st.thu) + ' · chi ' + short(st.chi)} />
       </div>
 
       {!!jumps.length && (
         <div className="card">
           <div className="card-h"><CopyCard /><div><h3>Biến động đáng để ý</h3><p>Loại chi tăng/giảm trên 25% so với {mLabel(mAdd(mk, -1)).toLowerCase()}</p></div></div>
-          <div className="card-b" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <div className="card-b jump">
             {jumps.map(j => (
-              <div key={j.cat} style={{
-                border: '1px solid var(--line)', borderRadius: 12, padding: '10px 13px',
-                background: j.d > 0 ? 'var(--red-wash)' : 'var(--green-wash)', minWidth: 190, flex: '1 1 190px',
-              }}>
-                <div style={{ fontSize: 12.5, fontWeight: 600, marginBottom: 3 }}>{j.e} {catLabel(j.cat)}</div>
-                <div style={{ fontSize: 17, fontWeight: 800, color: j.d > 0 ? 'var(--red)' : 'var(--green)' }} className="mono">
-                  {j.d > 0 ? '+' : ''}{j.d.toFixed(0)}%
-                </div>
-                <div className="hint">{money(j.prev)} → <b>{money(j.amount)}</b></div>
-              </div>
+              <button key={j.cat} onClick={() => setPick(barOf(j))}>
+                <span>{j.e} {catLabel(j.cat)}</span>
+                <b className={j.d > 0 ? 'dn' : 'up'}>{j.d > 0 ? '+' : '−'}{Math.abs(j.d).toFixed(0)}%</b>
+                <span className="hint">{money(j.prev)} → {money(j.amount)}</span>
+              </button>
             ))}
           </div>
         </div>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.5fr) minmax(0,1fr)', gap: 16, alignItems: 'start' }} className="rp-grid">
-        <div className="card" style={{ margin: 0 }}>
-          <div className="card-h"><CopyCard /><div><h3>Chi phí theo loại</h3><p>Tên loại lấy nguyên từ sổ quỹ KiotViet</p></div></div>
-          <div className="card-b">
-            <Bars onPick={setPick} rows={cats.map(c => ({
-              key: c.cat, label: catLabel(c.cat), emoji: c.e, value: c.amount, pct: c.pct, color: c.c, cat: c.cat,
-            }))} />
-          </div>
+      <div className="g12">
+        <div className="card c7">
+          <div className="card-h"><CopyCard /><div><h3>Chi phí theo loại</h3><p>Tên loại lấy nguyên từ sổ quỹ KiotViet</p></div>
+            <div className="sp"><span className="key"><span><i /> tháng trước</span></span></div></div>
+          <div className="card-b"><Bars onPick={setPick} rows={cats.map(barOf)} /></div>
         </div>
-        <div className="card" style={{ margin: 0 }}>
+        <div className="card c5">
           <div className="card-h"><CopyCard /><div><h3>Gom theo nhóm</h3><p>Tiền thật chảy về đâu</p></div></div>
           <div className="card-b bars-tight">
-            <Bars rows={groups.map(g => ({ key: g.g, label: g.g, value: g.amount, pct: g.pct, color: g.color }))} />
+            <Bars rows={groups.map(g => ({ key: g.g, label: g.g, value: g.amount, pct: g.pct, prev: g.prev }))} />
           </div>
         </div>
       </div>
@@ -1880,9 +2241,8 @@ function ExpensePage() {
       {pick && (
         <Modal wide shot title={pick.emoji + ' ' + capFirst(pick.cat)} sub={mLabel(mk) + ' · ' + moneyD(pick.value) + ' · ' + pick.pct.toFixed(1).replace('.', ',') + '% tổng chi'}
           onClose={() => setPick(null)} foot={<button className="btn" onClick={() => setPick(null)}>Đóng</button>}>
-          <div className="eyebrow" style={{ marginBottom: 8 }}>Cả năm {y}</div>
-          <Columns data={trend} height={150} active={mParse(mk).m - 1}
-            colorOf={(d, i) => i === mParse(mk).m - 1 ? 'var(--ink)' : catMeta(pick.cat).c} />
+          <div className="eyebrow" style={{ marginBottom: 4 }}>Cả năm {y}, triệu đồng</div>
+          <Cols data={trend} height={150} active={mParse(mk).m - 1} />
           <div className="eyebrow" style={{ margin: '20px 0 8px' }}>{vouchers.length} phiếu chi trong tháng</div>
           <div className="scroll-x">
             <table className="tb">
@@ -1934,7 +2294,7 @@ function PnlRow({ kind, label, icon, vals, total, base, months, open, onToggle, 
 }
 
 function PnlPage() {
-  const { db } = useApp();
+  const { db, go } = useApp();
   const [y, setY] = useState(() => new Date().getFullYear());
   const years = useMemo(() => {
     const s = new Set();
@@ -1979,33 +2339,28 @@ function PnlPage() {
 
   return (
     <div>
-      <div className="card">
-        <div className="card-h"><CopyCard />
-          <div><h3>Báo cáo lãi lỗ năm {y}</h3><p>Doanh thu · chi phí từng loại · lợi nhuận, 12 tháng trên một bảng</p></div>
-          <div className="sp">
-            <select className="inp" style={{ width: 'auto', fontWeight: 600 }} value={y} onChange={e => setY(+e.target.value)}>
-              {years.map(v => <option key={v} value={v}>Năm {v}</option>)}
-            </select>
-          </div>
-        </div>
-      </div>
+      <Head title={'Năm ' + y} fact={(ys.tot.profit < 0 ? 'lỗ ' : 'lãi ') + trieu(Math.abs(ys.tot.profit))} rk={y} sub="Doanh thu, chi phí từng loại và lợi nhuận, 12 tháng trên một bảng">
+        <select className="inp" style={{ width: 'auto', minWidth: 132, fontWeight: 600, borderRadius: 99 }} aria-label="Chọn năm" value={y} onChange={e => setY(+e.target.value)}>
+          {years.map(v => <option key={v} value={v}>Năm {v}</option>)}
+        </select>
+      </Head>
 
       <div className="stats">
-        <Stat label={'Doanh thu ' + y} value={money(ys.tot.thu)} icon={<span>💰</span>}
+        <Stat label={'Doanh thu ' + y} value={money(ys.tot.thu)}
           sub={<><Delta cur={ys.tot.thu} prev={prevYs.tot.thu} /> so năm {y - 1}</>} />
-        <Stat label="Tổng chi phí" value={money(ys.tot.chi + ys.tot.salary)} icon={<span>💸</span>} tone="red"
+        <Stat label="Tổng chi phí" value={money(ys.tot.chi + ys.tot.salary)} tone="red"
           sub={'Gồm lương ' + short(ys.tot.salary)} />
-        <Stat hero label={'Lợi nhuận ' + y} value={money(ys.tot.profit)} icon={<span>{ys.tot.profit >= 0 ? '👍' : '👎'}</span>}
+        <Stat hero label={'Lợi nhuận ' + y} value={money(ys.tot.profit)}
           sub={<>Biên {(ys.tot.thu ? ys.tot.profit / ys.tot.thu * 100 : 0).toFixed(1).replace('.', ',')}% · <Delta cur={ys.tot.profit} prev={prevYs.tot.profit} /></>} />
-        <Stat label="Tháng tốt nhất" value={best ? 'T' + best.m : '—'} icon={<span>🏆</span>} tone="green"
+        <Stat label="Tháng tốt nhất" value={best ? 'T' + best.m : '—'} tone="green"
           sub={best ? money(best.profit) + ' đ · thấp nhất T' + worst.m + ' (' + short(worst.profit) + ')' : ''} />
       </div>
 
       <div className="card">
-        <div className="card-h"><CopyCard /><div><h3>Lợi nhuận theo tháng</h3><p>Cột xám là tháng chưa có dữ liệu</p></div></div>
+        <div className="card-h"><CopyCard /><div><h3>Lợi nhuận theo tháng</h3><p>Triệu đồng, bấm một cột để mở báo cáo tháng đó</p></div></div>
         <div className="chart-wrap">
-          <Columns data={ys.months.map(s => ({ label: 'T' + s.m, value: s.empty ? 0 : s.profit, empty: s.empty }))}
-            colorOf={(d) => d.empty ? 'var(--line)' : d.value >= 0 ? 'var(--brand)' : 'var(--red)'} />
+          <Cols height={210} active={best ? best.m - 1 : null} onPick={(i) => go({ page: 'report', mk: mKey(y, i + 1) })}
+            data={ys.months.map(s => ({ label: 'T' + s.m, value: s.empty ? 0 : s.profit, empty: s.empty, off: s.empty }))} />
         </div>
       </div>
 
@@ -2245,7 +2600,7 @@ function PayTable({ mk }) {
                 <td className="r mono"><b style={{ color: r.net < 0 ? 'var(--red)' : 'var(--txt)' }}>{money(r.net)}</b></td>
                 <td style={{ textAlign: 'center' }}>
                   <button className="btn sm" disabled={!(r.base || r.net)} title={'Xem và tải phiếu lương của ' + r.emp.name} onClick={() => setSlip(r.emp.id)}>
-                    📄 PDF
+                    <Ic.file size={14} /> PDF
                   </button>
                 </td>
               </tr>
@@ -2264,7 +2619,7 @@ function PayTable({ mk }) {
               <td className="r mono">{cell(tot.tncn)}</td>
               <td className="r mono">{cell(tot.advance)}</td>
               <td className="r mono">{cell(tot.bonus)}</td>
-              <td className="r mono" style={{ color: 'var(--brand-dark)', fontSize: 14.5 }}>{money(tot.net || 0)}</td>
+              <td className="r mono" style={{ fontSize: 14.5 }}>{money(tot.net || 0)}</td>
               <td></td>
             </tr>
           </tfoot>
@@ -2288,6 +2643,7 @@ function PayTable({ mk }) {
 function TimesheetPage() {
   const { db, setCell, user } = useApp();
   const [mk, setMk] = useState(thisMonth);
+  useIntent('timesheet', (it) => { if (it.mk) setMk(it.mk); });
   const { y, m } = mParse(mk);
   const dim = daysIn(y, m);
   const st = monthStats(db, mk);
@@ -2330,31 +2686,26 @@ function TimesheetPage() {
 
   return (
     <div>
-      <div className="card">
-        <div className="card-h"><CopyCard />
-          <div><h3>Bảng công {mLabel(mk).toLowerCase()}</h3>
-            <p>{narrow ? 'Bấm vào tên người để chấm công cho người đó' : 'Gõ thẳng số giờ vào ô · Enter hoặc mũi tên để đi tiếp · để trống là ngày nghỉ'}</p></div>
-          <div className="sp">
-            <MonthPick value={mk} onChange={setMk} />
-            {locked && <span className="tag t-green"><Ic.lock size={12} /> Đã chốt — không sửa được</span>}
-          </div>
-        </div>
-      </div>
+      <Head title="Chấm công" fact={mLabel(mk).toLowerCase()} rk={mk}
+        sub={narrow ? 'Bấm vào tên người để chấm công cho người đó' : 'Gõ thẳng số giờ vào ô, Enter hoặc mũi tên để đi tiếp, để trống là ngày nghỉ'}>
+        {locked && <span className="tag t-green"><Ic.lock size={12} /> Đã chốt, không sửa được</span>}
+        <MonthPick value={mk} onChange={setMk} />
+      </Head>
 
       <div className="stats">
-        <Stat label="Tổng giờ công" value={hrs(grandH)} icon={<Ic.clock size={13} />} sub={emps.length + ' người có công'} />
+        <Stat label="Tổng giờ công" value={hrs(grandH)} sub={emps.length + ' người có công'} />
         {seePay
-          ? <Stat label="Lương tạm tính (thực nhận)" value={money(grandNet)} icon={<span>📊</span>} tone="violet"
+          ? <Stat label="Lương tạm tính (thực nhận)" value={money(grandNet)} tone="violet"
             sub={'Lương gộp ' + money(grandMoney) + ' − BHXH, TNCN, tạm ứng'} />
-          : <Stat label="Số người có công" value={emps.length} icon={<span>👥</span>}
+          : <Stat label="Số người có công" value={emps.length}
             sub="Đơn giá và thành tiền chỉ chủ xem được" />}
-        <Stat label="Giờ công bình quân" value={emps.length ? hrs(grandH / emps.length) : '0'} icon={<span>👤</span>} sub="mỗi người / tháng" />
-        <Stat label="Ngày đông nhất" value={(() => { let b = 1; days.forEach(d => { if (dayTotal(d) > dayTotal(b)) b = d; }); return dayTotal(b) ? d0(b) + '/' + m : '—'; })()}
-          icon={<span>📆</span>} sub={(() => { let b = 1; days.forEach(d => { if (dayTotal(d) > dayTotal(b)) b = d; }); return dayTotal(b) ? hrs(dayTotal(b)) + ' giờ' : ''; })()} />
+        <Stat label="Giờ công bình quân" value={emps.length ? hrs(grandH / emps.length) : '0'} sub="mỗi người / tháng" />
+        <Stat label="Ngày đông nhất" value={(() => { let b = 1; days.forEach(d => { if (dayTotal(d) > dayTotal(b)) b = d; }); return dayTotal(b) ? d0(b) + '/' + m : '—'; })()} sub={(() => { let b = 1; days.forEach(d => { if (dayTotal(d) > dayTotal(b)) b = d; }); return dayTotal(b) ? hrs(dayTotal(b)) + ' giờ' : ''; })()} />
       </div>
 
       <div className="card">
-        <div className="card-b" style={{ padding: 12 }}>
+        <div className="card-h" style={{ paddingBottom: narrow ? 0 : 8 }}><CopyCard /><div><h3>Bảng công {mLabel(mk).toLowerCase()}</h3></div></div>
+        <div className="card-b" style={{ padding: narrow ? '0 16px 16px' : '0 10px 12px' }}>
           {!emps.length
             ? <div className="empty">Chưa có nhân viên nào đang làm việc. Vào trang Nhân viên thêm người trước.</div>
             : narrow ? (
@@ -2377,10 +2728,7 @@ function TimesheetPage() {
                     </button>
                   );
                 })}
-                <div style={{
-                  display: 'flex', justifyContent: 'space-between', padding: '14px 14px 2px',
-                  fontSize: 13.5, fontWeight: 700,
-                }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '14px 0 2px', fontSize: 14.5, fontWeight: 600, borderTop: '1px solid var(--line)' }}>
                   <span>Tổng cả tháng</span>
                   <span className="mono">{hrs(grandH)} giờ{seePay ? ' · ' + money(grandMoney) + ' đ' : ''}</span>
                 </div>
@@ -2392,8 +2740,8 @@ function TimesheetPage() {
                     <tr>
                       <th className="fix">Nhân viên</th>
                       {days.map(d => (
-                        <th key={d} className={isWeekend(y, m, d) ? 'we' : ''} title={['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][dowOf(y, m, d)]}>
-                          {d}<div style={{ fontSize: 8.5, fontWeight: 600, opacity: .75 }}>{['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][dowOf(y, m, d)]}</div>
+                        <th key={d} className={cls(isWeekend(y, m, d) && 'we', mk + '-' + pad2(d) === todayKey() && 'now')} title={['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][dowOf(y, m, d)]}>
+                          {d}<div>{['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][dowOf(y, m, d)]}</div>
                         </th>
                       ))}
                       <th className="pn" title="Giờ nghỉ phép năm trong tháng — trả lương như giờ làm">Phép<br />năm</th>
@@ -2410,7 +2758,7 @@ function TimesheetPage() {
                         {days.map(d => {
                           const v = (cells[e.id] || {})[d];
                           return (
-                            <td key={d} className={cls('cell', isWeekend(y, m, d) && 'we', v && 'has')}>
+                            <td key={d} className={cls('cell', v && 'has', v > 0 && v < 6 && 'few', v > 8 && 'ot')}>
                               <input data-c={e.id + '_' + d} inputMode="decimal" disabled={locked}
                                 value={v == null ? '' : v}
                                 onKeyDown={onKey(ei, d)}
@@ -2428,23 +2776,27 @@ function TimesheetPage() {
                         <td className="tot">
                           {hrs(rowTotal(e))}
                           {seePay && (e.rate || isFixed(e))
-                            ? <div style={{ fontSize: 10.5, fontWeight: 600, color: 'var(--txt-3)' }}>{short(payBase(db, mk, e).base)}</div>
+                            ? <div>{short(payBase(db, mk, e).base)}</div>
                             : null}
                         </td>
                       </tr>
                     ))}
-                    <tr>
-                      <td className="fix" style={{ background: '#FCFBF9', fontWeight: 700 }}><b>Tổng theo ngày</b></td>
+                    <tr className="sum">
+                      <td className="fix"><b>Tổng theo ngày</b></td>
                       {days.map(d => (
-                        <td key={d} className={cls('cell', isWeekend(y, m, d) && 'we')} style={{ background: '#FCFBF9', fontWeight: 700, fontSize: 11.5, color: dayTotal(d) ? 'var(--txt-2)' : 'var(--txt-3)' }}>
+                        <td key={d} className="cell">
                           {dayTotal(d) ? hrs(dayTotal(d)) : '·'}
                         </td>
                       ))}
-                      <td className="cell pn" style={{ background: '#FCFBF9', fontWeight: 700, fontSize: 11.5 }}>{pnTotal ? hrs(pnTotal) : '·'}</td>
-                      <td className="tot" style={{ color: 'var(--brand-dark)' }}>{hrs(grandH)}</td>
+                      <td className="cell pn">{pnTotal ? hrs(pnTotal) : '·'}</td>
+                      <td className="tot">{hrs(grandH)}</td>
                     </tr>
                   </tbody>
                 </table>
+                <div className="ts-lg">
+                  <span><i style={{ background: 'var(--brand-wash)' }} /> dưới 6 giờ</span><span><i style={{ background: 'var(--v0)' }} /> 6 đến 8 giờ</span>
+                  <span><i style={{ background: 'var(--d)' }} /> trên 8 giờ</span><span><i style={{ background: 'var(--cell)' }} /> nghỉ hoặc chưa chấm</span>
+                </div>
               </div>
             )}
         </div>
@@ -2732,6 +3084,7 @@ async function downloadAllSlips(db, mk, rows, onStep) {
 function PayrollPage() {
   const { db, setPay, closeMonth, openMonth, toast } = useApp();
   const [mk, setMk] = useState(() => mAdd(thisMonth(), -1));
+  useIntent('payroll', (it) => { if (it.mk) setMk(it.mk); });
   const [zoom, setZoom] = useState(null);
   const [closing, setClosing] = useState(false);
   const [slip, setSlip] = useState(null);
@@ -2746,34 +3099,31 @@ function PayrollPage() {
   }), { hours: 0, gross: 0, bhxh: 0, advance: 0, net: 0 });
   const paidCount = rows.filter(r => r.paid).length;
   const noBank = rows.filter(r => !hasBank(r.emp));
+  /* ---- CHUYỂN LẦN LƯỢT ---- mở QR từng người chưa chuyển; bấm "Đã chuyển" là đánh dấu rồi sang người kế */
+  const queue = rows.filter(r => hasBank(r.emp) && r.net > 0 && !r.paid);
+  const z = zoom && rows.find(r => r.emp.id === zoom.emp.id);
+  const paidNext = () => {
+    const i = queue.findIndex(r => r.emp.id === z.emp.id);
+    const next = queue[i + 1] || queue.find(r => r.emp.id !== z.emp.id);
+    setPay(mk, z.emp.id, { paid: true });
+    if (next) setZoom(next);
+    else { setZoom(null); toast('Xong hết. Không còn ai chờ chuyển lương'); }
+  };
 
   return (
     <div>
-      <div className="card">
-        <div className="card-h"><CopyCard />
-          <div>
-            <h3>Bảng lương {mLabel(mk).toLowerCase()}</h3>
-            <p>Lương công + phụ cấp + thưởng − BHXH − thuế TNCN − tạm ứng = số nằm trong mã QR</p>
-          </div>
-          <div className="sp">
-            <MonthPick value={mk} onChange={setMk} />
-            {st.closed
-              ? <>
-                <span className="tag t-green"><Ic.lock size={12} /> Đã chốt</span>
-                <button className="btn sm" onClick={() => { openMonth(mk); toast('Đã mở chốt — tháng này quay lại dùng lương tạm tính'); }}>
-                  <Ic.unlock size={13} /> Mở chốt
-                </button>
-              </>
-              : <>
-                <span className="tag t-amber"><Ic.unlock size={12} /> Tạm tính</span>
-                <button className="btn dark" onClick={() => setClosing(true)}><Ic.check size={14} /> Chốt đã chi lương</button>
-              </>}
-          </div>
-        </div>
-      </div>
+      <Head title={'Lương ' + mLabel(mk).toLowerCase()} fact={trieu(tot.net)} rk={mk} sub="Lương công + phụ cấp + thưởng − BHXH − thuế TNCN − tạm ứng = số nằm trong mã QR">
+        {st.closed
+          ? <>
+            <span className="tag t-green"><Ic.lock size={12} /> Đã chốt</span>
+            <button className="btn" onClick={() => { openMonth(mk); toast('Đã mở chốt — tháng này quay lại dùng lương tạm tính'); }}><Ic.unlock size={15} /> Mở chốt</button>
+          </>
+          : <button className="btn" onClick={() => setClosing(true)}><Ic.lock size={15} /> Chốt đã chi lương</button>}
+        <MonthPick value={mk} onChange={setMk} />
+      </Head>
 
       {st.closed && (
-        <div className="banner" style={{ background: 'var(--green-wash)', borderColor: '#BFE3D0', color: '#0B5E3E' }}>
+        <div className="banner ok">
           <Ic.check size={16} />
           <div>
             <b>Tháng này đã chốt.</b> Báo cáo {mLabel(mk).toLowerCase()} không còn trừ lương tạm tính — chi phí lương lấy theo
@@ -2790,15 +3140,16 @@ function PayrollPage() {
       )}
 
       <div className="stats">
-        <Stat label="Lương gộp" value={money(tot.gross)} icon={<span>📊</span>} sub={hrs(tot.hours) + ' giờ · ' + rows.length + ' người'} />
-        <Stat label="BHXH + thuế TNCN trừ" value={money(tot.bhxh)} icon={<span>🧾</span>} tone="violet" sub="gõ tay ở bảng lương trang Chấm công" />
-        <Stat label="Tạm ứng đã lấy" value={money(tot.advance)} icon={<span>💸</span>} tone="amber" sub="chủ tự điền tay" />
-        <Stat hero label="Thực chuyển khoản" value={money(tot.net)} icon={<span>🏦</span>}
+        <Stat label="Lương gộp" value={money(tot.gross)} sub={hrs(tot.hours) + ' giờ · ' + rows.length + ' người'} />
+        <Stat label="BHXH + thuế TNCN trừ" value={money(tot.bhxh)} tone="violet" sub="gõ tay ở bảng lương trang Chấm công" />
+        <Stat label="Tạm ứng đã lấy" value={money(tot.advance)} tone="amber" sub="chủ tự điền tay" />
+        <Stat hero label="Thực chuyển khoản" value={money(tot.net)} pb={rows.length ? paidCount / rows.length * 100 : 0}
           sub={'Đã chuyển ' + paidCount + '/' + rows.length + ' người'} />
       </div>
 
       <div className="card">
-        <div className="card-h"><CopyCard /><div><h3>Chi tiết từng người</h3><p>Bấm mã QR để phóng to · tích ô cuối khi đã chuyển xong</p></div></div>
+        <div className="card-h"><CopyCard /><div><h3>Chi tiết từng người</h3><p>Bấm mã QR để phóng to, tích ô “Đã chuyển” khi xong</p></div>
+          {!!queue.length && <div className="sp"><button className="btn pri" onClick={() => setZoom(queue[0])}><Ic.qr size={15} /> Chuyển lần lượt {queue.length} người</button></div>}</div>
         <div className="scroll-x">
           <table className="tb" style={{ minWidth: 1070 }}>
             <thead>
@@ -2851,11 +3202,11 @@ function PayrollPage() {
                       : <div className="qr-ph">{hasBank(r.emp) ? 'không có tiền' : 'thiếu STK'}</div>}
                   </td>
                   <td style={{ textAlign: 'center' }}>
-                    <input type="checkbox" style={{ width: 18, height: 18, accentColor: 'var(--brand)' }}
+                    <input type="checkbox" aria-label={'Đã chuyển lương cho ' + r.emp.name} style={{ width: 18, height: 18 }}
                       checked={r.paid} onChange={e => setPay(mk, r.emp.id, { paid: e.target.checked })} />
                   </td>
                   <td style={{ textAlign: 'center' }}>
-                    <button className="btn sm" title="Xem và tải phiếu lương PDF" onClick={() => setSlip(r)}>📄 PDF</button>
+                    <button className="btn sm" title="Xem và tải phiếu lương PDF" onClick={() => setSlip(r)}><Ic.file size={14} /> PDF</button>
                   </td>
                 </tr>
               ))}
@@ -2869,7 +3220,7 @@ function PayrollPage() {
                   <td className="r mono">{money(tot.gross)}</td>
                   <td className="r mono">{money(tot.bhxh)}</td>
                   <td className="r mono">{money(tot.advance)}</td>
-                  <td className="r mono" style={{ fontSize: 15, color: 'var(--brand-dark)' }}>{money(tot.net)}</td>
+                  <td className="r mono" style={{ fontSize: 15 }}>{money(tot.net)}</td>
                   <td colSpan="3"></td>
                 </tr>
               </tfoot>
@@ -2884,19 +3235,20 @@ function PayrollPage() {
         </div>
       </div>
 
-      {zoom && (
-        <Modal title={zoom.emp.name} sub={bankName(zoom.emp.bin) + ' · ' + zoom.emp.accNo + ' · ' + moneyD(zoom.net)}
+      {z && (
+        <Modal title={z.emp.name} sub={bankName(z.emp.bin) + ' · ' + z.emp.accNo + ' · ' + moneyD(z.net)}
           onClose={() => setZoom(null)}
-          foot={<>
-            <button className="btn" onClick={() => setZoom(null)}>Đóng</button>
-            <button className={cls('btn', zoom.paid ? '' : 'pri')} onClick={() => { setPay(mk, zoom.emp.id, { paid: !zoom.paid }); setZoom(null); }}>
-              <Ic.check size={14} /> {zoom.paid ? 'Bỏ đánh dấu' : 'Đánh dấu đã chuyển'}
-            </button>
-          </>}>
+          foot={z.paid
+            ? <><button className="btn" onClick={() => setPay(mk, z.emp.id, { paid: false })}>Bỏ đánh dấu</button><button className="btn pri" onClick={() => setZoom(null)}>Đóng</button></>
+            : <>
+              <button className="btn" onClick={() => { setPay(mk, z.emp.id, { paid: true }); setZoom(null); }}>Đã chuyển, đóng</button>
+              <button className="btn pri" onClick={paidNext}><Ic.check size={15} /> {queue.length > 1 ? 'Đã chuyển, người kế tiếp' : 'Đã chuyển, xong hết'}</button>
+            </>}>
           <div style={{ textAlign: 'center' }}>
-            <img alt="Mã QR chuyển khoản" style={{ width: '100%', maxWidth: 320, borderRadius: 14, border: '1px solid var(--line)' }}
-              src={vietQr(zoom.emp, zoom.net, qrContent(zoom.emp, mk), 'compact2')} />
-            <div className="mono" style={{ fontSize: 13, color: 'var(--txt-2)', marginTop: 10 }}>{qrContent(zoom.emp, mk)}</div>
+            <img key={z.emp.id} alt="Mã QR chuyển khoản" style={{ width: '100%', maxWidth: 320, minHeight: 200, borderRadius: 18, border: '1px solid var(--line)' }}
+              src={vietQr(z.emp, z.net, qrContent(z.emp, mk), 'compact2')} />
+            <div className="mono" style={{ fontSize: 13.5, color: 'var(--txt-2)', marginTop: 10 }}>{qrContent(z.emp, mk)}</div>
+            <div className="hint" style={{ marginTop: 4 }}>Đã chuyển {paidCount}/{rows.length} người</div>
           </div>
         </Modal>
       )}
@@ -2971,22 +3323,26 @@ function StaffPage() {
   const { db, saveEmp, delEmp, toast } = useApp();
   const [edit, setEdit] = useState(null);
   const [showOff, setShowOff] = useState(false);
+  useIntent('staff', (it) => { const e = it.emp && (db.employees || []).find(x => x.id === it.emp); if (e) setEdit({ ...e }); });
   const list = (db.employees || []).filter(e => showOff || e.status === 'active');
   const mkNow = mAdd(thisMonth(), -1);
 
   return (
     <div>
+      <Head title="Nhân viên" fact={(db.employees || []).filter(e => e.status === 'active').length + ' người đang làm'} sub="Hồ sơ, đơn giá giờ và tài khoản nhận lương">
+        <button className="btn pri" style={{ height: 42 }} onClick={() => setEdit({ id: '', name: '', title: '', contract: 'Fulltime', payType: 'hour', rate: 25000, salary: 0, respAllow: 0, bhxhBase: 0, phone: '', joined: todayKey(), bin: '970436', accNo: '', accName: '', status: 'active' })}>
+          <Ic.plus size={16} /> Thêm nhân viên
+        </button>
+      </Head>
+
       <div className="card">
         <div className="card-h"><CopyCard />
-          <div><h3>Nhân viên</h3><p>{(db.employees || []).filter(e => e.status === 'active').length} người đang làm · đơn giá giờ dùng để tính lương</p></div>
+          <div><h3>Danh sách</h3><p>Đơn giá giờ dùng để tính lương</p></div>
           <div className="sp">
-            <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, color: 'var(--txt-2)', fontWeight: 600 }}>
-              <input type="checkbox" checked={showOff} onChange={e => setShowOff(e.target.checked)} style={{ accentColor: 'var(--brand)' }} />
+            <label style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13.5, color: 'var(--txt-2)', cursor: 'pointer' }}>
+              <input type="checkbox" checked={showOff} onChange={e => setShowOff(e.target.checked)} />
               Hiện cả người đã nghỉ
             </label>
-            <button className="btn pri" onClick={() => setEdit({ id: '', name: '', title: '', contract: 'Fulltime', payType: 'hour', rate: 25000, salary: 0, respAllow: 0, bhxhBase: 0, phone: '', joined: todayKey(), bin: '970436', accNo: '', accName: '', status: 'active' })}>
-              <Ic.plus size={15} /> Thêm nhân viên
-            </button>
           </div>
         </div>
         <div className="scroll-x">
@@ -3019,7 +3375,7 @@ function StaffPage() {
                   </td>
                   <td className="r mono">{hoursOf(db, mkNow, e.id) ? hrs(hoursOf(db, mkNow, e.id)) : '—'}</td>
                   <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
-                    <button className="btn sm" onClick={() => setEdit({ ...e })}><Ic.edit size={13} /></button>
+                    <button className="btn sm" aria-label={'Sửa hồ sơ ' + e.name} onClick={() => setEdit({ ...e })}><Ic.edit size={14} /></button>
                   </td>
                 </tr>
               ))}
@@ -3112,7 +3468,7 @@ function StaffModal({ emp, onClose, onSave, onDelete }) {
           <input className="inp" value={f.accName} onChange={e => set({ accName: noAccent(e.target.value).toUpperCase() })} placeholder="NGUYEN VAN A" /></div>
       </div>
       {hasBank(f) && (
-        <div style={{ display: 'flex', gap: 14, alignItems: 'center', background: '#FCFBF9', border: '1px solid var(--line)', borderRadius: 12, padding: 12 }}>
+        <div style={{ display: 'flex', gap: 14, alignItems: 'center', background: 'var(--cell)', borderRadius: 18, padding: 12 }}>
           <img alt="QR thử" style={{ width: 96, height: 96, borderRadius: 8, background: '#fff' }}
             src={vietQr(f, 0, 'THU QR ' + noAccent(f.name).toUpperCase())} />
           <div className="hint">Mã thử không kèm số tiền. Quét bằng app ngân hàng để kiểm tra xem có ra đúng
@@ -3419,12 +3775,12 @@ function ImportModal({ onClose }) {
           onDrop={e => { e.preventDefault(); setDrag(false); take(e.dataTransfer.files[0]); }}
           style={{
             display: 'block', padding: '46px 20px', textAlign: 'center', borderRadius: 16, cursor: 'pointer',
-            background: drag ? 'var(--brand-wash)' : 'var(--canvas)',
-            outline: '2px dashed ' + (drag ? 'var(--brand)' : 'var(--line)'), outlineOffset: -6,
+            background: drag ? 'var(--brand-wash)' : 'var(--cell)',
+            outline: '2px dashed ' + (drag ? 'var(--d)' : 'var(--line-2)'), outlineOffset: -8,
           }}>
           <input type="file" accept=".xlsx,.xls,.csv" style={{ display: 'none' }}
             onChange={e => take(e.target.files[0])} />
-          <div style={{ fontSize: 32, marginBottom: 8 }}>📄</div>
+          <Ic.file size={34} style={{ color: 'var(--d)', marginBottom: 8 }} />
           <b style={{ fontSize: 14.5 }}>Kéo file vào đây, hoặc bấm để chọn</b>
           <div className="hint" style={{ marginTop: 6 }}>Nhận .xlsx, .xls, .csv</div>
         </label>
@@ -3434,7 +3790,7 @@ function ImportModal({ onClose }) {
         <>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
             <b style={{ fontSize: 13.5, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              📄 {file.name}
+              {file.name}
             </b>
             <button className="btn sm" onClick={() => { setRaw(null); setFile(null); }}>Chọn file khác</button>
           </div>
@@ -3470,9 +3826,9 @@ function ImportModal({ onClose }) {
             : (
               <>
                 <div className="stats" style={{ gridTemplateColumns: 'repeat(3,1fr)', gap: 10, marginBottom: 12 }}>
-                  <Stat label="Tổng thu" value={money(sum('thu'))} icon={<span>💰</span>} />
-                  <Stat label="Tổng chi" value={money(sum('chi'))} icon={<span>💸</span>} tone="red" />
-                  <Stat label="Số phiếu" value={built.rows.length} icon={<span>📋</span>}
+                  <Stat label="Tổng thu" value={money(sum('thu'))} />
+                  <Stat label="Tổng chi" value={money(sum('chi'))} tone="red" />
+                  <Stat label="Số phiếu" value={built.rows.length}
                     sub={months.map(m => mLabel(m.mk).replace('Tháng ', 'T')).join(', ')} />
                 </div>
                 {!!built.bad.length && (
@@ -3516,7 +3872,7 @@ function ImportModal({ onClose }) {
                   </tbody>
                 </table>
                 {risky.length > 0 ? (
-                  <div className="banner" style={{ marginTop: 14, background: 'var(--red-wash)', borderColor: '#EED9D7', color: '#8A2F29' }}>
+                  <div className="banner bad" style={{ marginTop: 14 }}>
                     <Ic.warn size={16} />
                     <div>
                       <b>Khoan đã.</b> {risky.map(m => mLabel(m.mk).toLowerCase()).join(', ')} đang có nhiều phiếu hơn hẳn
@@ -3525,7 +3881,7 @@ function ImportModal({ onClose }) {
                     </div>
                   </div>
                 ) : (
-                  <div className="banner" style={{ marginTop: 14, background: 'var(--blue-wash)', borderColor: '#C9DCF2', color: '#1C4D85' }}>
+                  <div className="banner info" style={{ marginTop: 14 }}>
                     <Ic.warn size={16} />
                     <div>Nạp xong sẽ <b>thay toàn bộ</b> sổ quỹ của {months.map(m => mLabel(m.mk).toLowerCase()).join(', ')} bằng
                       nội dung file này. Những tháng khác không đụng tới.</div>
@@ -3614,7 +3970,7 @@ function DataPage() {
     cash.forEach(r => { const d = String(r.date); if (!a || d < a) a = d; if (!b || d > b) b = d; });
     return { first: a, last: b };
   }, [cash]);
-  const [mk, setMk] = useState(() => (last ? last.slice(0, 7) : thisMonth()));
+  const [mk, setMk] = useMonth();
   const [day, setDay] = useState(null);
   const { y, m } = mParse(mk);
   const dim = daysIn(y, m);
@@ -3643,22 +3999,26 @@ function DataPage() {
 
   const dayRows = day && byDay[day] ? byDay[day].rows.slice().sort((a, b) => (a.type === b.type ? b.amount - a.amount : a.type === 'thu' ? -1 : 1)) : [];
 
+  const top = Math.max(1, ...Object.values(byDay).map(x => x.thu));
+
   return (
     <div>
+      <Head title="Sổ quỹ" fact={last ? 'có tới ' + dFull(last) : 'chưa có phiếu nào'} sub="Số thô như KiotViet, từng ngày thu chi trên lịch" rk={mk}>
+        <MonthPick value={mk} onChange={(v) => { setMk(v); setDay(null); }} min={first ? first.slice(0, 7) : undefined} />
+      </Head>
       <div className="stats">
-        <Stat hero label="Sổ quỹ có dữ liệu đến" value={last ? dFull(last) : '—'} icon={<span>📅</span>}
+        <Stat hero label="Sổ quỹ có dữ liệu đến" value={last ? dFull(last) : '—'}
           sub={last ? (gap <= 0 ? 'tới hôm nay' : 'trễ ' + gap + ' ngày so với hôm nay') + ' · từ ' + dFull(first) : 'chưa có phiếu nào'} />
-        <Stat label="Robot nạp gần nhất" value={beat && beat.at ? agoText(beat.at) : '—'} icon={<span>🤖</span>}
+        <Stat label="Robot nạp gần nhất" value={beat && beat.at ? agoText(beat.at) : '—'}
           tone={!beat ? '' : beat.ok ? 'green' : 'red'}
           sub={!beat ? 'chưa chạy lần nào' : beat.ok ? beat.rows + ' phiếu · đến ' + dFull(beat.to) : 'lỗi: ' + String(beat.error || '').slice(0, 60)} />
-        <Stat label={'Thu ' + mLabel(mk).toLowerCase()} value={money(tot.thu)} icon={<span>💰</span>} tone="green" sub={tot.n + ' phiếu · ' + daysWithData + ' ngày có phiếu'} />
-        <Stat label={'Chi ' + mLabel(mk).toLowerCase()} value={money(tot.chi)} icon={<span>💸</span>} tone="red" sub="số thô của sổ quỹ" />
+        <Stat label={'Thu ' + mLabel(mk).toLowerCase()} value={money(tot.thu)} tone="green" sub={tot.n + ' phiếu · ' + daysWithData + ' ngày có phiếu'} />
+        <Stat label={'Chi ' + mLabel(mk).toLowerCase()} value={money(tot.chi)} tone="red" sub="số thô của sổ quỹ" />
       </div>
 
       <div className="card">
         <div className="card-h"><CopyCard />
-          <div><h3>Thu chi theo ngày</h3><p>Bấm vào một ngày để xem từng phiếu · ô gạch chéo là ngày chưa có dữ liệu</p></div>
-          <div className="sp"><MonthPick value={mk} onChange={(v) => { setMk(v); setDay(null); }} min={first ? first.slice(0, 7) : undefined} /></div>
+          <div><h3>Thu chi {mLabel(mk).toLowerCase()}</h3><p>Mực nước trong ô càng cao là ngày thu càng nhiều. Bấm một ngày để xem từng phiếu</p></div>
         </div>
         <div className="card-b">
           <div className="cal">
@@ -3671,6 +4031,7 @@ function DataPage() {
                 <button key={d} disabled={!x}
                   className={cls('cal-d', x && 'has', future && 'future', missing && 'missing', key === today && 'today', isWeekend(y, m, d) && 'we')}
                   onClick={() => setDay(key)}>
+                  {x && x.thu > 0 && <span className="w" style={{ height: Math.max(6, x.thu / top * 62) + '%' }} />}
                   <span className="n">{d}</span>
                   {x ? (
                     <>
@@ -3743,6 +4104,7 @@ function SettingsPage() {
 
   return (
     <div>
+      <Head title="Cài đặt" fact={DEMO ? 'đang dùng dữ liệu mẫu' : 'máy chủ ' + FB_CFG.projectId} sub="Robot nạp sổ quỹ, nạp tay và tình trạng dữ liệu" />
       {DEMO ? (
         <div className="banner">
           <Ic.warn size={16} />
@@ -3753,7 +4115,7 @@ function SettingsPage() {
           </div>
         </div>
       ) : (
-        <div className="banner" style={{ background: 'var(--green-wash)', borderColor: '#BFE3D0', color: '#0B5E3E' }}>
+        <div className="banner ok">
           <Ic.check size={16} />
           <div>
             <b>Đang chạy trên máy chủ thật.</b> Project <b>{FB_CFG.projectId}</b> · đăng nhập bằng
@@ -3825,7 +4187,7 @@ function SettingsPage() {
                 <tr key={c.cat}>
                   <td style={{ fontSize: 18, textAlign: 'center' }}>{c.e}</td>
                   <td><b>{c.cat}</b></td>
-                  <td><span className="tag" style={{ background: c.c + '1a', color: c.c }}>{c.g}</span></td>
+                  <td><span className="tag t-brand">{c.g}</span></td>
                   <td className="r mono">{money(c.total)}</td>
                 </tr>
               ))}
@@ -3885,10 +4247,10 @@ const PAGES = [
   { k: 'report', l: 'Báo cáo tổng hợp', s: 'Báo cáo', ic: Ic.gauge, g: 'Báo cáo', t: ['Báo cáo tổng hợp', 'Lãi lỗ theo tháng từ sổ quỹ KiotViet'], C: ReportPage },
   { k: 'expense', l: 'Chi tiết chi phí', s: 'Chi phí', ic: Ic.pie, g: 'Báo cáo', t: ['Chi tiết chi phí', 'Tiền chảy đi đâu, khoản nào bất thường'], C: ExpensePage },
   { k: 'pnl', l: 'P&L theo năm', s: 'P&L', ic: Ic.chart, g: 'Báo cáo', t: ['Báo cáo P&L', 'Doanh thu, chi phí từng loại và lợi nhuận 12 tháng'], C: PnlPage },
-  { k: 'data', l: 'Dữ liệu sổ quỹ', s: 'Dữ liệu', ic: Ic.cal, g: 'Báo cáo', t: ['Dữ liệu sổ quỹ', 'Đã có tới ngày nào, và thu chi từng ngày trên lịch'], C: DataPage },
-  { k: 'timesheet', l: 'Chấm công', s: 'Công', ic: Ic.clock, g: 'Nhân sự', t: ['Chấm công', 'Bảng giờ công theo ngày'], C: TimesheetPage },
-  { k: 'payroll', l: 'Bảng lương', s: 'Lương', ic: Ic.wallet, g: 'Nhân sự', t: ['Bảng lương', 'Giờ công × đơn giá, trừ BHXH và tạm ứng, chuyển khoản bằng QR'], C: PayrollPage },
-  { k: 'staff', l: 'Nhân viên', s: 'Nhân sự', ic: Ic.users, g: 'Nhân sự', t: ['Nhân viên', 'Hồ sơ và tài khoản nhận lương'], C: StaffPage },
+  { k: 'data', l: 'Dữ liệu sổ quỹ', s: 'Sổ quỹ', ic: Ic.cal, g: 'Báo cáo', t: ['Dữ liệu sổ quỹ', 'Đã có tới ngày nào, và thu chi từng ngày trên lịch'], C: DataPage },
+  { k: 'timesheet', l: 'Chấm công', s: 'Chấm công', ic: Ic.clock, g: 'Nhân sự', t: ['Chấm công', 'Bảng giờ công theo ngày'], C: TimesheetPage },
+  { k: 'payroll', l: 'Bảng lương', s: 'Bảng lương', ic: Ic.wallet, g: 'Nhân sự', t: ['Bảng lương', 'Giờ công × đơn giá, trừ BHXH và tạm ứng, chuyển khoản bằng QR'], C: PayrollPage },
+  { k: 'staff', l: 'Nhân viên', s: 'Nhân viên', ic: Ic.users, g: 'Nhân sự', t: ['Nhân viên', 'Hồ sơ và tài khoản nhận lương'], C: StaffPage },
   { k: 'settings', l: 'Cấu hình', s: 'Cài đặt', ic: Ic.settings, g: 'Hệ thống', t: ['Cấu hình', 'Kết nối KiotViet và tình trạng dữ liệu'], C: SettingsPage },
 ];
 /* Kế toán / quản lý không thấy tiền lương và lợi nhuận — xem lại quyết định này ở trang Cấu hình
@@ -3900,48 +4262,169 @@ const ROLE_PAGES = {
 };
 const ROLE_LABEL = { owner: 'Chủ khách sạn', acct: 'Kế toán / Quản lý' };
 
-function Nav({ page, go, user, onOut, min, onToggle }) {
-  const allow = ROLE_PAGES[user.role] || [];
-  const items = PAGES.filter(p => allow.includes(p.k));
-  const groups = items.reduce((a, p) => (a.includes(p.g) ? a : a.concat(p.g)), []);
-  const scrollRef = useRef(null);
-  /* Đo lại cả khi menu thu/mở và khi số mục đổi (vai trò khác nhau thấy số mục khác nhau) */
-  const [hl] = useHlRect(page, scrollRef, [min, items.length]);
+/* ---- BỘ MÀU ---- mỗi bộ là một khối html[data-th] trong CSS; ở đây chỉ khai tên và màu xem thử */
+const THEMES = [
+  { k: 'dong', l: 'Đồng', c: ['#f1dabb', '#c49041', '#784c00'] },
+  { k: 'bien', l: 'Biển', c: ['#c5e3f9', '#59a4d6', '#135e82'] },
+  { k: 'gach', l: 'Gạch', c: ['#ffd3c4', '#e8764e', '#91341c'] },
+];
+const TH_KEY = 'ch_theme';
+const themeNow = () => document.documentElement.dataset.th || 'dong';
+const setTheme = (k) => {
+  document.documentElement.dataset.th = k;
+  try { localStorage.setItem(TH_KEY, k); } catch (e) { }
+  window.dispatchEvent(new Event('ch-theme'));
+};
+
+/* Bảng nhỏ dưới chữ cái tên mình: ai đang đăng nhập, đổi màu, đăng xuất */
+function MeMenu({ user, onOut, onClose }) {
+  const [th, setTh] = useState(themeNow);
+  const ref = useRef(null);
+  useEffect(() => {
+    const off = (e) => { if (e.type === 'keydown' ? e.key === 'Escape' : !ref.current.parentNode.contains(e.target)) onClose(); };
+    document.addEventListener('mousedown', off); document.addEventListener('keydown', off);
+    return () => { document.removeEventListener('mousedown', off); document.removeEventListener('keydown', off); };
+  }, []);
   return (
-    <nav className="nav">
-      <div className="nav-brand">
-        <Logo />
-        <div className="nav-nm"><b>{BRAND.name}</b><small>{BRAND.sub}</small></div>
-        {/* Thu gọn cột menu còn dải icon — trang nào có bảng rộng (P&L, chấm công) thì lấy lại
-            được 164px bề ngang mà vẫn đi lại được giữa các chức năng */}
-        <button className="nav-min-btn" onClick={onToggle}
-          title={min ? 'Mở rộng thanh menu' : 'Thu gọn thanh menu'}
-          aria-label={min ? 'Mở rộng thanh menu' : 'Thu gọn thanh menu'}>
-          <Ic.panel size={17} />
-        </button>
-      </div>
-      <div className="nav-scroll" ref={scrollRef}>
-        {hl && <i className="nav-hl" style={{ top: hl.top, height: hl.height }} />}
-        {groups.map(g => (
-          <div key={g}>
-            <div className="nav-group">{g}</div>
-            {items.filter(p => p.g === g).map(p => (
-              <button key={p.k} data-hlk={p.k} aria-label={p.l}
-                className={cls('nav-item', page === p.k && 'on')} onClick={() => go(p.k)}>
-                <p.ic /> <span className="nav-lb">{p.l}</span>
-              </button>
-            ))}
-          </div>
+    <div className="me" ref={ref}>
+      <div className="me-h"><b>{user.name}</b><small>{ROLE_LABEL[user.role]}{DEMO ? ', dữ liệu mẫu' : ''}</small></div>
+      <div className="me-th">
+        {THEMES.map(t => (
+          <button key={t.k} className={th === t.k ? 'on' : ''} aria-pressed={th === t.k} onClick={() => { setTheme(t.k); setTh(t.k); }}>
+            <i style={{ background: 'linear-gradient(165deg,' + t.c[0] + ' 30%,' + t.c[1] + ' 31%,' + t.c[1] + ' 58%,' + t.c[2] + ' 59%)' }} />{t.l}
+          </button>
         ))}
       </div>
-      <div className="nav-foot">
-        <div className="nav-user" title={user.name + ' — ' + ROLE_LABEL[user.role]}>
-          <div className="av">{initials(user.name)}</div>
-          <div className="who" style={{ minWidth: 0 }}><b>{user.name}</b><small>{ROLE_LABEL[user.role]}</small></div>
-        </div>
-        <button className="nav-out" onClick={onOut} title="Đăng xuất">Đăng xuất</button>
+      <button className="me-i out" onClick={onOut}><Ic.out size={17} /> Đăng xuất</button>
+    </div>
+  );
+}
+
+function Top({ page, go, user, onOut, onFind }) {
+  const items = PAGES.filter(p => (ROLE_PAGES[user.role] || []).includes(p.k));
+  const box = useRef(null);
+  const [me, setMe] = useState(false);
+  /* Đo lại khi số mục đổi (vai trò khác nhau thấy số mục khác nhau) */
+  const [hl] = useHlRect(page, box, [items.length]);
+  const t = new Date();
+  return (
+    <header className="top">
+      <button className="top-b" onClick={() => go(items[0] && items[0].k)} aria-label={BRAND.name + ' — về trang đầu'}>
+        <Logo />
+        <span><b>{BRAND.name}</b><small>{DEMO ? 'Dữ liệu mẫu' : ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'][t.getDay()] + ', ' + pad2(t.getDate()) + '/' + pad2(t.getMonth() + 1)}</small></span>
+      </button>
+      <nav className="pill" ref={box}>
+        {hl && <i className="pill-hl" style={{ left: hl.left, width: hl.width }} />}
+        {items.map((p, i) => (
+          <React.Fragment key={p.k}>
+            {i > 0 && items[i - 1].g !== p.g && <i className="gap" />}
+            <button data-hlk={p.k} className={page === p.k ? 'on' : ''} title={p.t[1]} aria-label={p.l} aria-current={page === p.k ? 'page' : undefined} onClick={() => go(p.k)}>
+              <p.ic /><span>{p.s}</span>
+            </button>
+          </React.Fragment>
+        ))}
+      </nav>
+      <div className="top-r">
+        <button className="find" onClick={onFind} aria-label="Tìm nhanh"><Ic.search size={17} /><span>Tìm nhanh</span><kbd>{/Mac|iP/.test(navigator.platform) ? '⌘K' : 'Ctrl K'}</kbd></button>
+        <button className="rb fill" onClick={() => setMe(v => !v)} aria-label="Tài khoản" aria-expanded={me}>{initials(user.name)}</button>
+        {me && <MeMenu user={user} onOut={onOut} onClose={() => setMe(false)} />}
       </div>
-    </nav>
+    </header>
+  );
+}
+
+/* Thanh đáy trên điện thoại: bốn trang hay dùng, còn lại nằm trong tấm "Tất cả" */
+function Dock({ page, go, user }) {
+  const items = PAGES.filter(p => (ROLE_PAGES[user.role] || []).includes(p.k));
+  const main = items.length > 5 ? ['report', 'expense', 'timesheet', 'payroll'].map(k => items.find(p => p.k === k)).filter(Boolean) : items;
+  const [all, setAll] = useState(false);
+  const cur = items.find(p => p.k === page);
+  const outside = cur && !main.includes(cur);
+  return (
+    <>
+      <nav className="dock">
+        {main.map(p => (
+          <button key={p.k} data-dk={p.k} className={page === p.k ? 'on' : ''} aria-label={p.l} onClick={() => go(p.k)}><p.ic size={20} /><span>{p.s}</span></button>
+        ))}
+        {items.length > main.length && (
+          <button data-dk="all" className={outside ? 'on' : ''} aria-label="Tất cả trang" onClick={() => setAll(true)}>
+            {outside ? <cur.ic size={20} /> : <Ic.dots size={20} />}<span>{outside ? cur.s : 'Tất cả'}</span>
+          </button>
+        )}
+      </nav>
+      {all && (
+        <Modal title="Tất cả trang" onClose={() => setAll(false)}>
+          <div className="all">
+            {items.map(p => (
+              <button key={p.k} data-all={p.k} className={page === p.k ? 'on' : ''} onClick={() => { setAll(false); go(p.k); }}><p.ic size={19} />{p.s}</button>
+            ))}
+          </div>
+        </Modal>
+      )}
+    </>
+  );
+}
+
+/* ---- TÌM NHANH (Ctrl K, ⌘K hoặc phím /) ----
+   Gõ tên trang, tháng ("t8", "8/2026"), tên nhân viên, loại chi — Enter là tới.
+   Chỉ bày thứ mà vai trò đang đăng nhập được xem. */
+const norm = (s) => noAccent(s).toLowerCase().trim();
+function Finder({ onClose, go, user, onOut }) {
+  const { db, toast } = useApp();
+  const [mk] = useMonth();
+  const [q, setQ] = useState('');
+  const [at, setAt] = useState(0);
+  const list = useRef(null);
+  const all = useMemo(() => {
+    const allow = ROLE_PAGES[user.role] || [], owner = allow.includes('report');
+    const months = Array.from(new Set((db.cash || []).map(r => String(r.date).slice(0, 7)))).sort().reverse();
+    return [].concat(
+      PAGES.filter(p => allow.includes(p.k)).map(p => ({ g: 'Trang', ic: p.ic, b: p.l, s: p.g, w: p.s + ' ' + p.t[1], run: () => go(p.k) })),
+      owner ? [{ g: 'Làm ngay', ic: Ic.copy, b: 'Chép báo cáo ' + mLabel(mk).toLowerCase(), s: 'để dán Zalo', w: 'copy gui', run: () => copyReport(db, mk, toast) }] : [],
+      THEMES.map(t => ({ g: 'Làm ngay', ic: Ic.drop, b: 'Đổi màu ' + t.l, s: 'giao diện', w: 'theme', more: 1, run: () => setTheme(t.k) })),
+      [{ g: 'Làm ngay', ic: Ic.out, b: 'Đăng xuất', s: '', more: 1, run: onOut }],
+      months.map((k, i) => { const s = monthStats(db, k), p = mParse(k); return {
+        g: 'Tháng', ic: Ic.cal, b: mLabel(k), mk: p, w: 't' + p.m, more: i > 3,
+        s: owner ? (s.profit < 0 ? 'lỗ ' : 'lãi ') + trieu(Math.abs(s.profit)) : 'chi ' + trieu(s.chi), run: () => go({ page: owner ? 'report' : 'expense', mk: k }) }; }),
+      allow.includes('staff') ? (db.employees || []).map(e => ({ g: 'Nhân viên', ic: Ic.users, b: e.name, s: e.title || '', more: 1, run: () => go({ page: 'staff', emp: e.id }) })) : [],
+      allow.includes('expense') ? catBreak(db, mk).map(c => ({ g: 'Chi phí ' + mLabel(mk).toLowerCase(), ic: Ic.pie, b: catLabel(c.cat), s: money(c.amount) + ' đ', w: 'chi phi ' + c.g, more: 1, run: () => go({ page: 'expense', mk, cat: c.cat }) })) : [],
+    );
+  }, [db, mk, user]);
+  const hits = useMemo(() => {
+    const k = norm(q);
+    if (!k) return all.filter(x => !x.more);
+    const t = k.match(/^(?:t|thang)?\s*(\d{1,2})(?:\s*[\/\-. ]\s*(\d{2}|\d{4}))?$/);
+    if (t && +t[1] >= 1 && +t[1] <= 12) return all.filter(x => x.mk && x.mk.m === +t[1] && (!t[2] || x.mk.y % 100 === +t[2] % 100));
+    const ws = k.split(/\s+/);
+    return all.map(x => { const b = norm(x.b), f = b + ' ' + norm(x.w || '') + ' ' + norm(x.s); return { x, r: ws.every(w => f.includes(w)) ? (b.startsWith(k) ? 0 : b.includes(k) ? 1 : 2) : 9 }; })
+      .filter(o => o.r < 9).sort((a, b) => a.r - b.r).slice(0, 24).map(o => o.x);
+  }, [q, all]);
+  useEffect(() => { setAt(0); }, [q]);
+  useEffect(() => { const e = list.current && list.current.querySelector('.on'); if (e) e.scrollIntoView({ block: 'nearest' }); }, [at]);
+  const run = (x) => { if (x) { onClose(); x.run(); } };
+  const key = (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setAt(i => Math.min(hits.length - 1, i + 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setAt(i => Math.max(0, i - 1)); }
+    else if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); run(hits[at]); }
+    else if (e.key === 'Escape') { e.stopPropagation(); e.nativeEvent.stopImmediatePropagation(); onClose(); }
+  };
+  return (
+    <div className="ck-mask" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="ck" role="dialog" aria-label="Tìm nhanh">
+        <div className="ck-i"><Ic.search size={20} />
+          <input autoFocus value={q} onChange={e => setQ(e.target.value)} onKeyDown={key} placeholder="Tên trang, tháng 8/2026, nhân viên, loại chi…" aria-label="Tìm nhanh" />
+          <button className="x" onClick={onClose} aria-label="Đóng"><Ic.x size={16} /></button></div>
+        <div className="ck-l" ref={list}>
+          {hits.map((x, i) => (
+            <React.Fragment key={x.g + x.b}>
+              {(!i || hits[i - 1].g !== x.g) && <div className="ck-g">{x.g}</div>}
+              <button className={i === at ? 'on' : ''} onMouseMove={() => setAt(i)} onClick={() => run(x)}><x.ic size={18} /><b>{x.b}</b><small>{x.s}</small></button>
+            </React.Fragment>
+          ))}
+          {!hits.length && <div className="empty">Không thấy gì khớp “{q}”.</div>}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -3961,39 +4444,32 @@ function Login({ onDemo }) {
   };
   return (
     <div className="login">
-      <div className="login-card">
-        <Logo />
-        <h2>{BRAND.name}</h2>
-        <p>Quản trị khách sạn — báo cáo, chấm công và bảng lương</p>
-        {err && <div className="err">{err}</div>}
-        {DEMO ? (
-          <>
-            <div className="banner" style={{ marginBottom: 16 }}>
-              <Ic.warn size={16} />
-              <div><b>Bản demo.</b> Dữ liệu mẫu nằm trong trình duyệt này, không đụng tới máy chủ.</div>
-            </div>
-            <button className="btn pri" style={{ width: '100%', justifyContent: 'center', padding: 12, marginBottom: 9 }}
-              onClick={() => onDemo({ name: 'Chủ khách sạn', role: 'owner' })}>Vào với quyền Chủ — thấy hết</button>
-            <button className="btn" style={{ width: '100%', justifyContent: 'center', padding: 12 }}
-              onClick={() => onDemo({ name: 'Kế toán', role: 'acct' })}>Vào với quyền Kế toán — không thấy lương &amp; lợi nhuận</button>
-          </>
-        ) : (
-          <form onSubmit={submit}>
-            <div className="fld"><label>Email</label>
-              <input className="inp" type="email" value={em} autoComplete="username"
-                onChange={e => setEm(e.target.value)} autoFocus required /></div>
-            <div className="fld"><label>Mật khẩu</label>
-              <input className="inp" type="password" value={pw} autoComplete="current-password"
-                onChange={e => setPw(e.target.value)} required /></div>
-            <button className="btn pri" disabled={busy}
-              style={{ width: '100%', justifyContent: 'center', padding: 12, marginTop: 6 }}>
-              {busy ? 'Đang kiểm tra…' : 'Đăng nhập'}
-            </button>
-            <div className="hint" style={{ marginTop: 14, textAlign: 'center' }}>
-              Quên mật khẩu hoặc cần thêm người dùng thì nhờ quản trị cấp trong Firebase Console.
-            </div>
-          </form>
-        )}
+      <Sea at={.56} />
+      <div className="lg-box">
+        <div className="lg-ph"><img src={BRAND.logo} alt="Khách sạn Cliff House, 12B Trần Phú, Nha Trang" /></div>
+        <div className="lg-f">
+          <h2>{BRAND.name}</h2>
+          <p>{DEMO ? 'Bản xem thử. Dữ liệu mẫu nằm trong trình duyệt này, không đụng tới máy chủ.' : 'Sổ quỹ, chấm công và bảng lương của khách sạn.'}</p>
+          {err && <div className="err" role="alert">{err}</div>}
+          {DEMO ? (
+            <>
+              <button className="btn pri lg" style={{ marginBottom: 9 }} onClick={() => onDemo({ name: 'Chủ khách sạn', role: 'owner' })}>Vào với quyền Chủ</button>
+              <button className="btn lg" onClick={() => onDemo({ name: 'Kế toán', role: 'acct' })}>Vào với quyền Kế toán</button>
+              <div className="hint" style={{ marginTop: 14 }}>Kế toán không thấy lương và lợi nhuận.</div>
+            </>
+          ) : (
+            <form onSubmit={submit}>
+              <div className="fld"><label htmlFor="lg-em">Email</label>
+                <input id="lg-em" className="inp" type="email" value={em} autoComplete="username"
+                  onChange={e => setEm(e.target.value)} autoFocus required /></div>
+              <div className="fld"><label htmlFor="lg-pw">Mật khẩu</label>
+                <input id="lg-pw" className="inp" type="password" value={pw} autoComplete="current-password"
+                  onChange={e => setPw(e.target.value)} required /></div>
+              <button className="btn pri lg" disabled={busy} style={{ marginTop: 6 }}>{busy ? 'Đang kiểm tra…' : 'Đăng nhập'}</button>
+              <div className="hint" style={{ marginTop: 14 }}>Quên mật khẩu hoặc cần thêm người dùng thì nhờ quản trị cấp trong Firebase Console.</div>
+            </form>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -4003,10 +4479,11 @@ function Login({ onDemo }) {
 function Splash({ title, sub, action }) {
   return (
     <div className="login">
-      <div className="login-card" style={{ textAlign: 'center' }}>
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 16 }}><Logo /></div>
+      <Sea at={.62} />
+      <div className={cls('lg-box lg-one', !action && 'wait')}>
+        <Logo />
         <h2>{title}</h2>
-        <p style={{ marginBottom: action ? 18 : 0 }}>{sub}</p>
+        <p style={{ marginBottom: action ? 20 : 0 }}>{sub}</p>
         {action}
       </div>
     </div>
@@ -4024,8 +4501,18 @@ function App() {
   const [page, setPage] = useState('report');
   const [shown, setShown] = useState('report');
   const [leaving, setLeaving] = useState(false);
-  /* Mở app là menu THU GỌN. Rê chuột vào icon là mục đó dãn ra hiện tên; muốn menu đầy đủ thì bấm nút. */
-  const [navMin, setNavMin] = useState(true);
+  const [mon, setMon] = useState(null);        /* tháng đang xem, dùng chung — xem useMonth */
+  const [intent, setIntent] = useState(null);  /* chỗ cần mở trong trang đích — xem useIntent */
+  const [head, setHead] = useState(null);      /* tiêu đề do trang đang mở khai — xem Head */
+  const [find, setFind] = useState(false);
+  const go = useCallback((to) => {
+    if (!to) return;
+    const o = typeof to === 'string' ? { page: to } : to;
+    if (o.mk && ['report', 'expense', 'data'].includes(o.page)) setMon(o.mk);
+    setIntent(typeof to === 'string' ? null : o);
+    setPage(o.page);
+    window.scrollTo({ top: 0 });
+  }, []);
   const [msg, setMsg] = useState('');
   const tRef = useRef(null);
 
@@ -4069,7 +4556,8 @@ function App() {
   }), []);
 
   const api = useMemo(() => ({
-    db, toast, user,
+    db, toast, user, go, mon, setMon, intent, setHead,
+    doneIntent: () => setIntent(null),
     reload: async () => { if (!DEMO) { setDb(await cloudLoad()); toast('Đã tải lại số liệu từ máy chủ'); } },
     setCell: (mk, empId, day, raw) => commit(d => {
       const v = String(raw).replace(',', '.').replace(/[^\d.]/g, '');
@@ -4116,7 +4604,7 @@ function App() {
     resetDemo: () => { const fresh = seedDb(); saveDb(fresh); setDb(fresh); },
     seedCloud: async (onStep) => { await seedToCloud(onStep); setDb(await cloudLoad()); },
     wipeCloud: async () => { await wipeCloud(); setDb(await cloudLoad()); },
-  }), [db, commit, toast, user]);
+  }), [db, commit, toast, user, go, mon, intent]);
 
   useEffect(() => {
     if (!user) return;
@@ -4138,7 +4626,19 @@ function App() {
     return () => clearTimeout(t);
   }, [shown, phase]);
 
+  /* Ctrl K / ⌘K ở đâu cũng mở được ô tìm; phím / thì chỉ khi không đang gõ vào ô nào */
+  useEffect(() => {
+    if (!user) return;
+    const k = (e) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '');
+      if ((e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey)) { e.preventDefault(); setFind(v => e.key === '/' || !v); }
+    };
+    document.addEventListener('keydown', k);
+    return () => document.removeEventListener('keydown', k);
+  }, [user]);
+
   const signOut = () => {
+    setPage('report'); setMon(null); setFind(false); setIntent(null);
     if (DEMO) { setUser(null); setPhase('login'); return; }
     flushWrites();
     AUTH.signOut();
@@ -4155,38 +4655,28 @@ function App() {
   const allow = ROLE_PAGES[user.role] || [];
   const cur = PAGES.find(p => p.k === shown && allow.includes(p.k)) || PAGES.find(p => allow.includes(p.k));
   const Body = cur ? cur.C : () => <div className="empty">Vai trò này chưa được mở trang nào.</div>;
-  const today = new Date();
+  const h = head || { title: cur ? cur.t[0] : BRAND.name, sub: cur ? cur.t[1] : '' };
 
   return (
     <AppCtx.Provider value={api}>
-      <div className={cls('shell', navMin && 'nav-min')}>
-        <Nav page={page} go={setPage} user={user} min={navMin} onToggle={() => setNavMin(v => !v)} onOut={signOut} />
-        <div className="main">
-          <div className="topbar">
-            <div style={{ minWidth: 0 }}>
-              {/* Tiêu đề cuộn: chữ cũ trượt xuống mờ đi, chữ mới trượt từ trên xuống vào chỗ */}
-              <RollSwap k={shown}>
-                <h1>{cur ? cur.t[0] : BRAND.name}</h1>
-                <div className="sub">{cur ? cur.t[1] : ''}</div>
-              </RollSwap>
-            </div>
-            <div className="top-right">
-              {DEMO && <span className="tag t-amber">DEMO — dữ liệu mẫu</span>}
-              <ShotBtn pick={() => document.querySelector('.page')} label="Copy ảnh trang"
-                name={cur ? cur.t[0] : BRAND.name} title={cur ? cur.t[0] : BRAND.name} />
-              <span className="top-date">{pad2(today.getDate())}/{pad2(today.getMonth() + 1)}/{today.getFullYear()}</span>
-            </div>
+      <div className="shell">
+        <Top page={page} go={go} user={user} onOut={signOut} onFind={() => setFind(true)} />
+        <div className="ph">
+          {/* Tiêu đề cuộn: chữ cũ trượt xuống mờ đi, chữ mới trượt từ trên xuống vào chỗ */}
+          <RollSwap k={shown + '|' + (h.rk || '')}>
+            <h1>{h.title}{h.fact && <> · <em>{h.fact}</em></>}</h1>
+            <div className="sub">{h.sub}</div>
+          </RollSwap>
+          <div className="ph-r">
+            <div className="ph-slot" id="ph-slot" />
+            <ShotBtn pick={() => document.querySelector('.page')} label="Copy ảnh trang" cls="big"
+              name={cur ? cur.t[0] : BRAND.name} title={h.title + (h.fact ? ' · ' + h.fact : '')} />
           </div>
-          {/* key={shown} để React tháo hẳn trang cũ và lắp trang mới — có vậy hiệu ứng mới chạy lại */}
-          <div key={shown} className={cls('page', leaving && 'leaving')}><Body /></div>
         </div>
-        <div className="mob-bar">
-          {PAGES.filter(p => allow.includes(p.k)).map(p => (
-            <button key={p.k} className={cls(page === p.k && 'on')} onClick={() => setPage(p.k)}>
-              <p.ic size={19} /><span>{p.s}</span>
-            </button>
-          ))}
-        </div>
+        {/* key={shown} để React tháo hẳn trang cũ và lắp trang mới — có vậy hiệu ứng mới chạy lại */}
+        <main key={shown} className={cls('page', leaving && 'leaving')}><Body /></main>
+        <Dock page={page} go={go} user={user} />
+        {find && <Finder onClose={() => setFind(false)} go={go} user={user} onOut={signOut} />}
         <Toast msg={msg} />
       </div>
     </AppCtx.Provider>
@@ -4201,35 +4691,59 @@ if (boot) boot.remove();
 <script>
 /* ---------------------------------------------------------------
    Bộ nạp: dịch JSX bằng Babel ngay trong trình duyệt rồi chạy.
-   File này nhỏ nên dịch xong trong khoảng một phần mười giây —
-   không cần npm, không cần build, sửa file là F5 thấy liền.
+   Không cần npm, không cần build, sửa file là F5 thấy liền.
+   Bản dịch được cất trong localStorage theo mã băm của mã nguồn: lần
+   mở sau khỏi tải Babel (~3MB) và khỏi dịch lại; mã nguồn đổi một chữ
+   là mã băm khác, tự dịch bản mới.
    Dịch hỏng thì in lỗi ra giữa màn hình chứ không để trang trắng.
 --------------------------------------------------------------- */
 (function () {
+  var KEY = 'ch_build', BABEL = 'https://cdn.jsdelivr.net/npm/@babel/standalone@7.24.7/babel.min.js';
   var show = function (title, detail) {
     var b = document.getElementById('boot');
     if (!b) { console.error(title, detail); return; }
     b.innerHTML =
       '<div style="max-width:720px;padding:24px;font-family:system-ui,sans-serif">'
-      + '<div style="font-size:15px;font-weight:700;color:#C4443C;margin-bottom:8px">' + title + '</div>'
-      + '<pre style="white-space:pre-wrap;font-size:12px;color:#5C6572;line-height:1.6;margin:0">'
+      + '<div style="font-size:16px;font-weight:700;color:#C03A33;margin-bottom:8px">' + title + '</div>'
+      + '<pre style="white-space:pre-wrap;font-size:13px;color:#5A5149;line-height:1.6;margin:0">'
       + String(detail).replace(/[<>&]/g, function (c) { return ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c]; })
       + '</pre></div>';
   };
   if (!window.React || !window.ReactDOM) return show('Không tải được React', 'Máy đang không có mạng, hoặc cdn.jsdelivr.net bị chặn. App cần mạng ở lần tải đầu.');
-  if (!window.Babel) return show('Không tải được Babel', 'Máy đang không có mạng, hoặc cdn.jsdelivr.net bị chặn.');
   var src = document.getElementById('src').textContent;
-  var code;
-  try {
-    code = Babel.transform(src, { presets: [['react', { runtime: 'classic' }]], sourceType: 'script' }).code;
-  } catch (e) {
-    return show('Lỗi cú pháp trong mã nguồn', e.message);
+  /* cyrb53 — băm nhanh 53 bit, đủ để nhận ra mã nguồn đã đổi */
+  var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (var i = 0; i < src.length; i++) {
+    var ch = src.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677);
   }
-  try {
-    (0, eval)(code);
-  } catch (e) {
-    return show('Lỗi khi chạy app', (e && e.stack) || e);
-  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  var sign = src.length + '-' + (h2 >>> 0).toString(36) + (h1 >>> 0).toString(36);
+
+  var run = function (code) {
+    try { (0, eval)(code); }
+    catch (e) {
+      try { localStorage.removeItem(KEY); } catch (e2) { }
+      show('Lỗi khi chạy app', (e && e.stack) || e);
+    }
+  };
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }
+  if (saved && saved.sign === sign && saved.code) return run(saved.code);
+
+  var s = document.createElement('script');
+  s.src = BABEL;
+  s.onerror = function () { show('Không tải được Babel', 'Máy đang không có mạng, hoặc cdn.jsdelivr.net bị chặn.'); };
+  s.onload = function () {
+    var code;
+    try { code = Babel.transform(src, { presets: [['react', { runtime: 'classic' }]], sourceType: 'script' }).code; }
+    catch (e) { return show('Lỗi cú pháp trong mã nguồn', e.message); }
+    /* Hết chỗ hoặc bị chặn lưu thì thôi, lần sau dịch lại */
+    try { localStorage.setItem(KEY, JSON.stringify({ sign: sign, code: code })); } catch (e) { }
+    run(code);
+  };
+  document.head.appendChild(s);
 })();
 </script>
 </body>
