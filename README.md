@@ -36,6 +36,21 @@ Dựng lại dữ liệu mẫu: vào **Cấu hình → Dựng lại từ đầu*
 | Nhân viên | Hồ sơ + tài khoản nhận lương |
 | Cấu hình | Khóa KiotViet, tình trạng dữ liệu, bảng loại chi phí |
 
+## Giao diện
+
+- Menu ở giữa thanh trên; điện thoại dùng thanh đáy, bốn trang hay dùng + nút Tất cả.
+- **Ctrl K / ⌘K / phím `/`**: tìm nhanh trang, tháng (`t8`, `8/2026`), nhân viên, loại chi.
+- **Đọc nhanh** ở trang Báo cáo: app tự soi khoản chi nhảy vọt, lũy kế so năm ngoái, tháng chưa chốt lương,
+  sổ quỹ trễ, người thiếu số tài khoản. Bấm vào là tới đúng chỗ. Luật nằm ở hàm `readNumbers`.
+- **Biểu đồ** nằm ở khối `BỘ BIỂU ĐỒ`: `Wave` (dòng tiền), `Gauge`, `Cliff`, `Hundred`, `Ring`, `Tree`, `Caps`, `Heat`, `Spark`, `Cols`,
+  bọc trong `Fig` (nút gạt kiểu xem, phóng to kèm bảng số, Copy ảnh). Nhãn nổi: gắn `data-tip="dòng đầu\ndòng sau"`.
+  Trong SVG ghi màu hex thẳng và để chữ ra ngoài thành HTML, không thì ảnh chụp mất màu, mất phông.
+- **Tờ báo cáo** (`Paper`): xem, copy ảnh hoặc tải PDF khổ A4. Bản chữ dán Zalo vẫn do `buildReport` sinh ra.
+- Tháng đang xem dùng chung cho Báo cáo, Chi phí, Sổ quỹ (`useMonth`).
+- Một tông xanh pastel, khai ở khối `:root` đầu phần CSS. Màu phải là mã hex, `html2canvas` (Copy ảnh, PDF) không đọc được
+  `color-mix`/`oklch`.
+- Bản dịch JSX được cất trong `localStorage` theo mã băm mã nguồn, lần mở sau khỏi tải Babel.
+
 ## Quy tắc tính tiền
 
 ```
