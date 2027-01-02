@@ -47,7 +47,7 @@ Dựng lại dữ liệu mẫu: vào **Cấu hình → Dựng lại từ đầu*
   Trong SVG ghi màu hex thẳng và để chữ ra ngoài thành HTML, không thì ảnh chụp mất màu, mất phông.
 - **Tờ báo cáo** (`Paper`): xem, copy ảnh hoặc tải PDF khổ A4. Bản chữ dán Zalo vẫn do `buildReport` sinh ra.
 - Tháng đang xem dùng chung cho Báo cáo, Chi phí, Sổ quỹ (`useMonth`).
-- Một tông xanh pastel, khai ở khối `:root` đầu phần CSS. Màu phải là mã hex, `html2canvas` (Copy ảnh, PDF) không đọc được
+- Một dải xanh đậm rồi nhạt dần: màu chung khai ở `:root`, màu biểu đồ ở `RAMP` và `TONE`, phần đậm nhạt của thẻ ở cuối khối CSS. Màu phải là mã hex, `html2canvas` (Copy ảnh, PDF) không đọc được
   `color-mix`/`oklch`.
 - Bản dịch JSX được cất trong `localStorage` theo mã băm mã nguồn, lần mở sau khỏi tải Babel.
 
