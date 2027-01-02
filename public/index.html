@@ -25,16 +25,16 @@
    gặp hàm màu mới là ném lỗi.
    ===================================================================== */
 :root{
-  --canvas:#f4f8fc; --card:#fff;
-  --cell:#eef4fa; --line:#dde7f0; --line-soft:#eaf1f7; --line-2:#c3d1de;
+  --canvas:#f6f9fd; --card:#fff;
+  --cell:#edf3fa; --line:#dde7f0; --line-soft:#eaf1f7; --line-2:#c3d1de;
   --ink:#111b23; --ink-2:#29343f; --txt:#111b23; --txt-2:#4a545d; --txt-3:#68717a;
-  --wash:#f3f8fd; --brand-wash:#e6f0fa;
-  --v0:#d3e5f6; --v0b:#b9d5ef; --v1:#97c0e6; --v1b:#78abdb; --brand:#4f8fca; --brand-bright:#85c4ff;
-  --d:#2d6ca5; --d2:#1f5484; --d3:#203a52; --brand-dark:#2d6ca5; --shc:32,58,82;
+  --wash:#f4f8fd; --brand-wash:#e3ecf7;
+  --v0:#cfdff1; --v0b:#b0cbe8; --v1:#82aedb; --v1b:#4a86c6; --brand:#1f5fa8; --brand-bright:#82aedb;
+  --d:#15498c; --d2:#0f3b75; --d3:#0b2a57; --brand-dark:#15498c; --shc:11,42,87;
   --green:#12805a; --green-wash:#e7f5ee;
   --red:#c03a33; --red-wash:#fcedeb;
-  --blue:#2f6db5; --blue-wash:#eaf1fa;
-  --violet:#2d6ca5; --violet-wash:#e6f0fa;
+  --blue:#1f5fa8; --blue-wash:#e3ecf7;
+  --violet:#15498c; --violet-wash:#e3ecf7;
   --amber:#a86a08; --amber-wash:#fcf3df;
   --r:9px; --r-l:14px; --r-xl:18px; --rb:10px;
   --sh-1:0 0 0 1px var(--line);
@@ -341,7 +341,7 @@ table.pnl tfoot .pc{color:var(--txt-2)}
 .ps-brand b{display:block;font-size:14pt;font-weight:800;letter-spacing:-.01em}
 .ps-brand span{display:block;font-size:8.5pt;color:#5A6068;line-height:1.35}
 .ps-title{text-align:right}
-.ps-title h2{margin:0;font-size:17pt;font-weight:800;letter-spacing:.06em;color:#2d6ca5}
+.ps-title h2{margin:0;font-size:17pt;font-weight:800;letter-spacing:.06em;color:#15498c}
 .ps-title div{font-size:10.5pt;font-weight:600}
 .ps-info{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-bottom:12px}
 .ps-info .w2{grid-column:1/-1}
@@ -352,7 +352,7 @@ table.pnl tfoot .pc{color:var(--txt-2)}
 .ps-tb td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .ps-tb tr.b td{font-weight:700}
 .ps-tb tr.note td{font-size:9pt;color:#8B9199;font-style:italic}
-.ps-tb tr.net td{font-size:13pt;font-weight:800;border-top:1.5px solid #14181C;border-bottom:1.5px solid #14181C;padding:7px 0;color:#2d6ca5}
+.ps-tb tr.net td{font-size:13pt;font-weight:800;border-top:1.5px solid #14181C;border-bottom:1.5px solid #14181C;padding:7px 0;color:#15498c}
 .ps-words{font-size:9.5pt;color:#5A6068;margin-bottom:12px}
 .ps-sec{font-size:9pt;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#5A6068;margin:12px 0 6px}
 .ps-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
@@ -361,7 +361,7 @@ table.pnl tfoot .pc{color:var(--txt-2)}
 .ps-cal .c small{font-size:7.5pt;color:#8B9199}
 .ps-cal .c b{font-size:9.5pt;font-variant-numeric:tabular-nums;color:#C4C8CD}
 .ps-cal .c.has b{color:#14181C}
-.ps-cal .c.we{background:#e6f0fa}
+.ps-cal .c.we{background:#e3ecf7}
 .ps-list{width:100%;border-collapse:collapse;font-size:9.5pt}
 .ps-list td{padding:3px 0;border-bottom:1px dotted #dde7f0}
 .ps-list td:first-child{width:78px;color:#5A6068}
@@ -896,6 +896,69 @@ table.ts tr.sum td{border-top:1px solid var(--line);height:40px;font-size:12.5px
   .modal .tb.fig-t{font-size:12.5px}.fig-t td{padding:7px 8px !important}
 }
 @media print{*{animation:none !important}}
+/* ================= TÔNG XANH ĐẬM NHẠT DẦN =================
+   Một sắc xanh duy nhất, đậm ở chỗ quan trọng nhất rồi nhạt dần, như dải màu của ZSpace. */
+.tn-red{color:var(--red)}.tn-green{color:var(--green)}.tn-amber{color:var(--amber)}
+.pill-hl,.sg::before{background:var(--d);box-shadow:none}
+.pill button.on,.pill button.on:hover,.sg button.on{color:#fff}
+.dock button.on{background:var(--d);color:#fff}
+/* bốn thẻ chỉ số: trái đậm, phải nhạt */
+.stats .stat,.wv-m > div{border-color:transparent}
+:is(.stats,.wv-m) > :nth-child(n){background:linear-gradient(160deg,#dfe9f5,#cfdff1)}
+:is(.stats,.wv-m) > :nth-child(3){background:linear-gradient(160deg,#bdd3ec,#a3c2e4)}
+:is(.stats,.wv-m) > :nth-child(2){background:linear-gradient(160deg,#2f6fb8,#1f5fa8)}
+:is(.stats,.wv-m) > :nth-child(1){background:linear-gradient(160deg,#15498c,#0b2a57)}
+:is(.stats,.wv-m) > :nth-child(n) :is(.lb,.dt,.k,small){color:#29405c}
+:is(.stats,.wv-m) > :nth-child(-n+2){color:#fff}
+:is(.stats,.wv-m) > :nth-child(-n+2) :is(.lb,.dt,.k,small){color:#dbe7f4}
+:is(.stats,.wv-m) > :nth-child(-n+2) :is(.up,.dn){color:#fff}
+:is(.stats,.wv-m) > :nth-child(3) .up{color:#0a5237}:is(.stats,.wv-m) > :nth-child(3) .dn{color:#8f1f19}
+:is(.stats,.wv-m) > :nth-child(-n+2) :is(.tn-amber,.tn-violet,.tn-blue){color:#fff}
+.stats > :nth-child(-n+2) .tn-red{color:#ffd3ce}.stats > :nth-child(-n+2) .tn-green{color:#c9f2dc}
+.stats > :nth-child(3) .tn-red{color:#8f1f19}.stats > :nth-child(3) .tn-green{color:#0a5237}.stats > :nth-child(3) .tn-amber{color:#6e4504}
+.stat .pb,.stat.hero .pb{background:#fff}
+.wv-m .spk i{background:var(--d);border-color:#fff;box-shadow:none}
+/* số lợi nhuận và câu kết luận */
+.wv-n .vl{color:var(--d2)}.wv-n.neg .vl{color:var(--red)}
+.wv-b > div{background:linear-gradient(100deg,#cfdff1,#edf3fa)}
+/* cột, vách, thanh, viên */
+.cols .z i{background:linear-gradient(#3a78bd,#b0cbe8)}
+.cols .on .z i{background:linear-gradient(#0b2a57,#1f5fa8)}
+.cliff .rock{background:#eef4fb}
+.cliff .peak .rock{background:linear-gradient(#0b2a57,#1f5fa8)}
+.cliff .end .rock{background:linear-gradient(#0b2a57,#1f5fa8)}
+.bar-row:first-child .bar-fill{background:linear-gradient(90deg,#0f3b75,#1f5fa8)}
+.cp-b{background:#e8eff8}
+.cp-b i{background:linear-gradient(#3a78bd,#5c94cd 55%,#b0cbe8)}.cp-b i::before{background:#3a78bd}
+.cp .mx .cp-b i{background:linear-gradient(#0b2a57,#1f5fa8 60%,#4a86c6)}.cp .mx .cp-b i::before{background:#0b2a57}
+.cp b.wt{color:#fff}
+/* dải nước */
+.wq stop{transition:stop-color .8s var(--ease)}
+.wq-r .thu{background:#b0cbe8}.wq-r .chi{background:#15498c}.wq-r .day{background:#15498c}
+.wq-v i,.wq-v i.thu{background:#6c9fd3}.wq-v i.day{background:#0b2a57}.wq-v i.c1{background:#1f5fa8}
+.wq-t{position:absolute;transform:translate(-50%,-50%);font-size:13px;white-space:nowrap;pointer-events:none;animation:fade .5s .9s backwards;font-variant-numeric:tabular-nums}
+.wq-t b{font-weight:700;margin-left:3px}
+/* bảng P&L, lịch, bảng công */
+table.pnl tfoot td,table.pnl tfoot tr td.lbl{background:#15498c;color:#fff}
+table.pnl tfoot tr td.yr{background:#0b2a57;color:#fff}
+table.pnl tfoot tr.margin td,table.pnl tfoot .pc{color:#dbe7f4}
+table.pnl tfoot tr.r-profit td.neg{color:#ffc4be}
+table.pnl .yr{background:var(--cell)}
+.cal-d .w{background:linear-gradient(#b0cbe8,#cfdff1);opacity:.7}
+/* đăng nhập */
+.login{background:linear-gradient(165deg,#0b2a57,#1f5fa8 42%,#82aedb 74%,#dbe7f4)}
+.lg-box{border:none}
+/* tờ báo cáo */
+.paper{border-top:none;position:relative;overflow:hidden}
+.paper::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:linear-gradient(90deg,#0b2a57,#1f5fa8 45%,#82aedb 78%,#cfdff1)}
+.pp-k{border:none;gap:3px;overflow:visible;border-radius:0}
+.pp-k > div,.pp-k > div:nth-child(n+3){border:none;border-radius:9px;background:#e3ecf7}
+.pp-k > div:nth-child(3){background:#b0cbe8}.pp-k > div:nth-child(2){background:#cfdff1}
+.pp-k > div.hi{background:linear-gradient(150deg,#15498c,#0b2a57)}.pp-k > div.hi.neg{background:#a52d26}
+.pp-k > div:not(.hi) :is(span,small){color:#29405c}
+.paper td u i{background:#4a86c6}
+.shot .wq-t,.shot .wq-v{opacity:1}
+@media(min-width:761px){.cols .two em{left:calc(43% - 16px);right:calc(8% - 16px)}}
 </style>
 </head>
 <body>
@@ -1775,7 +1838,7 @@ function Stat({ label, value, sub, tone, hero, pb }) {
   return (
     <div className={cls('stat', hero && 'hero')}>
       <div className="lb">{label}</div>
-      <div className="vl" style={tone ? { color: 'var(--' + tone + ')' } : null}>{value}</div>
+      <div className={cls('vl', tone && 'tn-' + tone)}>{value}</div>
       {pb != null && <div className="pb"><i style={{ width: Math.min(100, Math.max(0, pb)) + '%' }} /></div>}
       {sub && <div className="dt">{sub}</div>}
     </div>
@@ -1834,7 +1897,7 @@ function Bars({ rows, onPick }) {
         <Tag className="bar-row" key={r.key || i} data-tip={r.label + '\n' + moneyD(r.value) + (r.pct != null ? ', ' + pct1(r.pct) : '') + (r.prev ? '\nTháng trước ' + moneyD(r.prev) : '')} onClick={onPick ? () => onPick(r) : undefined}>
           <span className="nm">{r.emoji ? r.emoji + ' ' : ''}{r.label}</span>
           <span className="bar-track">
-            <span className="bar-fill" style={{ display: 'block', width: Math.max(1, Math.abs(r.value) / top * 100) + '%', '--i': i }} />
+            <span className="bar-fill" style={{ display: 'block', background: 'linear-gradient(90deg,' + rampOf(Math.min(i, 3)) + ',' + rampOf(Math.min(i + 1, 4)) + ')', width: Math.max(1, Math.abs(r.value) / top * 100) + '%', '--i': i }} />
             {r.prev ? <u style={{ left: 'calc(' + Math.min(100, r.prev / top * 100) + '% - 1px)', '--i': i }} /> : null}
           </span>
           <span className="vl">{money(r.value)}</span>
@@ -1879,9 +1942,10 @@ function Cols({ data, height, active, onPick }) {
    Quy ước chung: hình vẽ bằng thẻ thường hoặc SVG ghi màu thẳng (không qua biến CSS), chữ luôn là HTML,
    để nút Copy ảnh và PDF chụp ra đúng như trên màn hình.
    Mọi hiệu ứng đều chạy TỪ trạng thái đầu VỀ hình cuối, nên tắt hiệu ứng là thấy ngay hình cuối. */
-const RAMP = ['#2d6ca5', '#5a97cf', '#8dbae2', '#aecdea', '#c8ddf1', '#d9e7f4', '#e5eef7'];
+/* Một dải xanh: đậm nhất cho khoản lớn nhất, nhạt dần theo thứ hạng */
+const RAMP = ['#0f3b75', '#1f5fa8', '#4a86c6', '#82aedb', '#b0cbe8', '#cfdff1', '#e3ecf7'];
 const rampOf = (i) => RAMP[Math.min(i, RAMP.length - 1)];
-const inkOn = (i) => (i < 1 ? '#fff' : '#111b23');
+const inkOn = (i) => (i < 2 ? '#fff' : '#111b23');
 const WDS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
 const cumOf = (a) => { let t = 0; return a.map(x => (t += x)); };
 const sumOf = (a) => a.reduce((x, y) => x + y, 0);
@@ -2003,10 +2067,22 @@ function softLine(y, n, end) {
   });
 }
 const wPath = (e, y) => y.map((v, j) => (j ? 'L' : 'M') + (j / (WM - 1) * e * 1000).toFixed(1) + ' ' + v.toFixed(1)).join('');
+/* Lớp nằm đáy đậm nhất, càng lên trên càng nhạt. ink = màu chữ đặt trong lớp */
 const TONE = {
-  thu: { a: '#b4d2ee', b: '#e3eef9', s: '#5a97cf' },
-  chi: { a: '#2d6ca5', b: '#6ba3d6', s: '#1f5484' },
+  thu: { a: '#dbe7f4', b: '#82aedb', s: '#6c9fd3', ink: '#0b2a57' },
+  c1: { a: '#82aedb', b: '#6398cf', s: '#e6eff9', ink: '#0b2a57' },
+  c2: { a: '#3a78bd', b: '#1f5fa8', s: '#a9c6e6', ink: '#ffffff' },
+  c3: { a: '#15498c', b: '#0b2a57', s: '#6f9fd2', ink: '#ffffff' },
+  day: { a: '#15498c', b: '#8fb6df', s: '#0f3b75', ink: '#ffffff' },
 };
+/* Tách chi thành ba lớp: nhóm lớn nhất nằm đáy, nhóm nhì, rồi phần còn lại. per = [{ nhóm: tiền }] theo từng ngày hoặc từng tháng.
+   Luôn trả đủ ba lớp để đổi kiểu xem thì lớp cũ chảy sang lớp mới. */
+function chiLayers(per, f, n) {
+  const sum = {}; per.forEach(x => Object.keys(x).forEach(g => { sum[g] = (sum[g] || 0) + x[g]; }));
+  const [A, B] = Object.keys(sum).sort((a, b) => sum[b] - sum[a]), L = per.length ? per : Array(n || 1).fill({});
+  const of = (g) => L.map(x => x[g] || 0), a = f(of(A)), b = f(of(B)), all = f(L.map(x => sumOf(Object.values(x)))), ab = a.map((x, i) => x + b[i]);
+  return [{ tone: 'c1', name: 'Chi khác', v: all, own: all.map((x, i) => x - ab[i]) }, { tone: 'c2', name: B, v: ab, own: b }, { tone: 'c3', name: A, v: a, own: a }];
+}
 
 /* ---- DẢI NƯỚC ----
    Các lớp vẽ chồng từ cùng một đáy (không cộng dồn lên nhau): lớp thu nằm sau, lớp chi nằm trước.
@@ -2046,7 +2122,19 @@ function Wave({ n, layers, line, h, at0, when, read, ax, unit }) {
   useEffect(() => setHv(null), [key]);
   const at = Math.max(0, Math.min(k - 1, hv == null ? at0 : hv)), X = (i) => (i + .5) / n * 100;
   const pick = (e) => { const r = svg.current.getBoundingClientRect(); setHv(Math.max(0, Math.min(k - 1, Math.floor((e.clientX - r.left) / r.width * n)))); };
+  const ldE = line && line.length ? Math.min(1, line.length / n) : 1;
   const ld = line && line.length ? softLine(line.slice(0, n).map(Y), n, Math.min(1, line.length / n)) : null;
+  /* Tên lớp đặt ngay trong lớp, ở chỗ dày nhất. Lớp mỏng quá thì thôi, rê vào vẫn có số ở dòng trên. */
+  const tags = layers.map((l, i) => {
+    if (!l.name || !l.v.some(x => x)) return null;
+    const up = goal[i].y; let lo = 0, at = 0, mid = 0;
+    for (let j = 34; j < 106; j++) { const dn = Math.min(H, ...goal.slice(i + 1).map(g => g.y[j]));
+      /* đường chấm cắt ngang lớp thì chữ né sang nửa dày hơn */
+      const q = ld ? ld[Math.min(WM - 1, Math.round(j * end / ldE))] : -1, cut = q > up[j] && q < dn ? [[up[j], q], [q, dn]] : [[up[j], dn]];
+      cut.forEach(([y0, y1]) => { if (y1 - y0 > lo) { lo = y1 - y0; at = j; mid = (y0 + y1) / 2; } });
+    }
+    return lo > 25 && end > .3 ? { x: at / (WM - 1) * end * 100, y: mid } : null;
+  });
   return (
     <div className="wq">
       <div className="wq-r"><b>{when(at)}</b>{read(at).map(([l, v, t]) => <span key={l}>{t && <i className={t} />}{l} <b>{v}</b></span>)}</div>
@@ -2062,12 +2150,13 @@ function Wave({ n, layers, line, h, at0, when, read, ax, unit }) {
               <path className="f" data-d={fill(ds[i])} d={fill(ds[i])} fill={'url(#' + gid + i + ')'} />
             </g>)}
             {layers.map((l, i) => <g key={'l' + i} className="wl" opacity={l.v.some(x => x) ? 1 : 0}>
-              <path className="l" data-d={ds[i]} d={ds[i]} fill="none" stroke={TONE[l.tone].s} strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+              <path className="l" data-d={ds[i]} d={ds[i]} fill="none" stroke={TONE[l.tone].s} strokeWidth={i ? 1.2 : 2} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
             </g>)}
             {ld && <path className="p" d={wPath(Math.min(1, line.length / n), ld)} fill="none" stroke="#29343f" strokeWidth="1.7" strokeDasharray="1.5 6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
           </svg>
+          {tags.map((t, i) => t && <span key={key.length + '-' + i} className="wq-t" style={{ left: t.x + '%', top: t.y, color: TONE[layers[i].tone].ink }}>{layers[i].name} <b>{trieu(layers[i].own[at])}</b></span>)}
           <div className="wq-v" style={{ left: X(at) + '%' }}>
-            {layers.map((l, i) => (l.v[at] > 0 ? <i key={i} className={l.tone} style={{ top: Y(l.v[at]) }} /> : null))}
+            {layers.map((l, i) => (l.v[at] > 0 && i < 2 ? <i key={i} className={l.tone} style={{ top: Y(l.v[at]) }} /> : null))}
           </div>
         </div>
       </div>
@@ -2081,7 +2170,7 @@ function Wave({ n, layers, line, h, at0, when, read, ax, unit }) {
 }
 
 /* Đường nhỏ trong thẻ chỉ số, chấm ở điểm cuối */
-function Spark({ v }) {
+function Spark({ v, dark }) {
   if (v.length < 2) return <div className="spk" />;
   const hi = Math.max(...v), lo = Math.min(0, ...v), Y = (x) => 36 - (x - lo) / ((hi - lo) || 1) * 31;
   const pts = softLine(v.map(Y), v.length, 1).map((y, j) => [Math.max(0, Math.min(200, (j / (WM - 1) * v.length - .5) / (v.length - 1) * 200)), y]);
@@ -2089,8 +2178,8 @@ function Spark({ v }) {
   return (
     <div className="spk" aria-hidden="true">
       <svg width="100%" height="40" viewBox="0 0 200 40" preserveAspectRatio="none">
-        <path className="sf" d={d + 'V40H0Z'} fill="#e6f0fa" />
-        <path className="sl" d={d} fill="none" stroke="#5a97cf" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
+        <path className="sf" d={d + 'V40H0Z'} fill={dark ? '#ffffff' : '#15498c'} fillOpacity=".14" />
+        <path className="sl" d={d} fill="none" stroke={dark ? '#ffffff' : '#15498c'} strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
       </svg>
       <i style={{ top: Y(v[v.length - 1]) }} />
     </div>
@@ -2101,14 +2190,16 @@ function Spark({ v }) {
 function Gauge({ got, est, mark, big, sub, kv }) {
   const mx = Math.max(got, est || 0, mark || 0, 1) * 1.08, R = 88, C = Math.PI * R;
   const A = 'M22 108A' + R + ' ' + R + ' 0 0 1 198 108', on = (v) => ({ strokeDasharray: (Math.min(1, v / mx) * C).toFixed(1) + ' ' + (C + 20).toFixed(1) });
+  const gid = useMemo(() => 'g' + Math.random().toString(36).slice(2, 8), []);
   const g = Math.PI * (1 - (mark || 0) / mx), P = (r) => (110 + r * Math.cos(g)).toFixed(1) + ' ' + (108 - r * Math.sin(g)).toFixed(1);
   return (
     <div className="gg">
       <div className="gg-a">
         <svg width="100%" viewBox="0 0 220 116" aria-hidden="true">
-          <path d={A} fill="none" stroke="#eaf1f8" strokeWidth="17" />
-          {est > got && <path className="ga" d={A} fill="none" stroke="#b4d2ee" strokeWidth="17" style={on(est)} />}
-          <path className="ga" d={A} fill="none" stroke="#2d6ca5" strokeWidth="17" style={on(got)} />
+          <defs><linearGradient id={gid} gradientUnits="userSpaceOnUse" x1="22" y1="0" x2="198" y2="0"><stop offset="0" stopColor="#0b2a57" /><stop offset=".5" stopColor="#1f5fa8" /><stop offset="1" stopColor="#6c9fd3" /></linearGradient></defs>
+          <path d={A} fill="none" stroke="#e8eff8" strokeWidth="17" />
+          {est > got && <path className="ga" d={A} fill="none" stroke="#b0cbe8" strokeWidth="17" style={on(est)} />}
+          <path className="ga" d={A} fill="none" stroke={'url(#' + gid + ')'} strokeWidth="17" style={on(got)} />
           {mark > 0 && <path className="gm" d={'M' + P(74) + 'L' + P(102)} stroke="#111b23" strokeWidth="2.4" strokeLinecap="round" />}
         </svg>
         <div className="gg-n"><b>{big}</b><small>{sub}</small></div>
@@ -2136,7 +2227,7 @@ function Cliff({ thu, groups, profit, h }) {
         {steps.map((s, i) => (
           <div key={i} data-tip={s.g + '\n' + moneyD(s.amount) + '\n' + pc(s.amount) + '\nCòn lại ' + moneyD(s.to)}>
             {s.to > 0 && <i className="rock" style={{ ...px(0, s.to), '--i': i + 1 }} />}
-            <i className="cut" style={{ ...px(s.from, s.to), '--i': i + 1 }} />
+            <i className="cut" style={{ ...px(s.from, s.to), '--i': i + 1, background: 'linear-gradient(' + rampOf(Math.min(i + 1, 5)) + ',' + rampOf(Math.min(i + 2, 5)) + ')' }} />
             <b style={{ bottom: Y(s.from) + 1 + '%', '--i': i + 1 }}>−{colNum(s.amount)}</b>
             <u style={{ bottom: Y(s.to) + '%', '--i': i + 1 }} />
           </div>
@@ -2158,7 +2249,7 @@ function Hundred({ thu, groups, profit }) {
   const L = [{ g: 'Giữ lại', amount: profit, keep: 1 }].concat(groups.length > 6 ? groups.slice(0, 5).concat({ g: 'Còn lại', amount: sumOf(groups.slice(5).map(x => x.amount)) }) : groups);
   const raw = L.map(x => x.amount / thu * 100), cnt = raw.map(Math.floor), miss = 100 - sumOf(cnt);
   raw.map((r, i) => [r - cnt[i], i]).sort((a, b) => b[0] - a[0]).slice(0, miss).forEach(([, i]) => { cnt[i]++; });
-  const col = (i) => (i ? RAMP[Math.min(i, RAMP.length - 1)] : '#1f5484');
+  const col = (i) => (i ? RAMP[Math.min(i, RAMP.length - 1)] : '#0b2a57');
   const cells = L.flatMap((_, i) => Array(cnt[i]).fill(i));
   return (
     <div className="hd" onPointerLeave={() => setOn(null)}>
@@ -2179,7 +2270,7 @@ function Ring({ rows, total, label }) {
     <div className="rg" onPointerLeave={() => setOn(null)}>
       <div className="rg-a">
         <svg width="100%" viewBox="0 0 200 200">
-          <circle cx="100" cy="100" r="80" fill="none" stroke="#eaf1f8" strokeWidth="25" />
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#e8eff8" strokeWidth="25" />
           {arcs.map(x => { const C = 2 * Math.PI * 80, w = Math.max(.8, x.p / 100 * C - (arcs.length > 1 ? 2.5 : 0)); return <circle key={x.key} className={cls('ra', c && c.i !== x.i && 'dim')} cx="100" cy="100" r="80" fill="none" stroke={rampOf(x.i)} strokeWidth="25" transform={'rotate(' + (-90 + x.s * 3.6) + ' 100 100)'} style={{ strokeDasharray: w.toFixed(1) + ' ' + C.toFixed(1), '--i': x.i }} onPointerEnter={() => setOn(x.i)} />; })}
         </svg>
         <div className="rg-n"><small>{c ? c.label : label}</small><b>{trieu(c ? c.value : total)}</b><small>{c ? pct1(c.p) : rows.length + ' nhóm'}</small></div>
@@ -2231,7 +2322,7 @@ function Caps({ days, y, m, h }) {
 }
 
 /* Lịch đậm nhạt: ngày thu càng nhiều ô càng đậm */
-const heatOf = (q) => (q <= 0 ? ['#f3f8fd', '#68717a'] : q < .3 ? ['#e3eef9', '#111b23'] : q < .5 ? ['#cadff3', '#111b23'] : q < .7 ? ['#a5c9ea', '#111b23'] : q < .87 ? ['#7fb0de', '#111b23'] : ['#2d6ca5', '#fff']);
+const heatOf = (q) => (q <= 0 ? ['#f4f8fd', '#68717a'] : q < .3 ? ['#dbe7f4', '#111b23'] : q < .5 ? ['#b0cbe8', '#111b23'] : q < .68 ? ['#82aedb', '#111b23'] : q < .85 ? ['#1f5fa8', '#fff'] : ['#0f3b75', '#fff']);
 function Heat({ days, n, y, m, big }) {
   const mx = Math.max(1, ...days), lead = (dowOf(y, m, 1) + 6) % 7;
   return (
@@ -2249,10 +2340,10 @@ function Heat({ days, n, y, m, big }) {
 
 /* Thu, chi từng ngày của một tháng. Tháng đang chạy dở thì dừng ở ngày cuối cùng có phiếu. */
 function dayFlow(db, mk) {
-  const { y, m } = mParse(mk), n = daysIn(y, m), thu = Array(n).fill(0), chi = Array(n).fill(0);
-  rowsOfMonth(db, mk).forEach(r => { const i = +r.date.slice(8, 10) - 1; if (r.type === 'thu') thu[i] += r.amount; else if (r.type === 'chi') chi[i] += r.amount; });
+  const { y, m } = mParse(mk), n = daysIn(y, m), thu = Array(n).fill(0), chi = Array(n).fill(0), by = Array.from({ length: n }, () => ({}));
+  rowsOfMonth(db, mk).forEach(r => { const i = +r.date.slice(8, 10) - 1; if (r.type === 'thu') thu[i] += r.amount; else if (r.type === 'chi') { const g = catMeta(r.cat).g; chi[i] += r.amount; by[i][g] = (by[i][g] || 0) + r.amount; } });
   const k = partOf(db, mk) || n;
-  return { n, thu: thu.slice(0, k), chi: chi.slice(0, k) };
+  return { n, thu: thu.slice(0, k), chi: chi.slice(0, k), by: by.slice(0, k) };
 }
 /* Ước tổng thu cả tháng: phần đã có + mỗi ngày còn lại lấy trung bình đúng thứ đó trong 5 tuần gần nhất */
 function thuEst(db, mk, part) {
@@ -2272,7 +2363,7 @@ function Paper({ db, mk }) {
   const groups = costGroups(db, mk), say = headline(db, mk), part = partOf(db, mk);
   const ms = yearStats(db, y).months.filter(s => s.m <= m && !s.empty), run = cumOf(ms.map(s => s.profit)), mTop = Math.max(1, ...ms.map(s => Math.abs(s.profit)));
   const seg = (st.profit > 0 ? [{ g: 'Giữ lại', amount: st.profit }] : []).concat(groups), sT = sumOf(seg.map(x => x.amount)) || 1;
-  const col = (i) => (st.profit > 0 ? (i ? rampOf(i) : '#1f5484') : rampOf(i));
+  const col = (i) => (st.profit > 0 ? (i ? rampOf(i) : '#0b2a57') : rampOf(i));
   const d = (a, b, l) => { const p = b.empty ? null : pctDiff(a, b.v); return p == null ? 'chưa có kỳ để so' : (p >= 0 ? '+' : '−') + pct1(Math.abs(p)) + ' ' + l; };
   const vs = part ? 'so cả tháng ' + mParse(mAdd(mk, -1)).m : 'so tháng ' + mParse(mAdd(mk, -1)).m;
   return (
@@ -2606,9 +2697,9 @@ function ReportPage() {
       </section>
       <div className="wv-m">
         <div><div className="k">Tổng thu</div><b>{money(st.thu)}</b><small><Delta cur={st.thu} prev={prev.thu} suffix={vsPrev} /></small>
-          <Spark v={l12.map(s => s.thu)} /></div>
+          <Spark dark v={l12.map(s => s.thu)} /></div>
         <div><div className="k">Tổng chi</div><b>{money(st.chi)}</b><small><Delta cur={st.chi} prev={prev.chi} invert suffix={vsPrev} /></small>
-          <Spark v={l12.map(s => s.chi)} /></div>
+          <Spark dark v={l12.map(s => s.chi)} /></div>
         <div><div className="k">{st.closed ? 'Lương đã chốt' : 'Lương tạm tính'}</div><b>{money(st.closed ? st.salaryCash : st.salary)}</b>
           <small>{st.closed ? 'theo phiếu, đã nằm trong tổng chi' : gross ? 'thực nhận, lương gộp ' + short(gross) : 'chưa nhập công'}</small>
           <Spark v={l12.map(s => (s.closed ? s.salaryCash : s.salary))} /></div>
@@ -2634,11 +2725,11 @@ function ReportPage() {
             table={() => ({ h: ['Ngày', 'Thu', 'Chi', 'Thu cộng dồn', 'Chi cộng dồn', 'Thu trừ chi'], r: fl.thu.map((v, i) => [dayName(i), money(v), money(fl.chi[i]), money(cumT[i]), money(cumC[i]), money(cumT[i] - cumC[i])]),
               f: ['Cả tháng', money(sumOf(fl.thu)), money(sumOf(fl.chi)), '', '', money(sumOf(fl.thu) - sumOf(fl.chi))] })}>
             {(v, big) => <Wave h={big ? 340 : 262} n={fl.n} at0={v === 'cum' ? fl.thu.length - 1 : peak} ax={(i) => (i === 0 || (i + 1) % 5 === 0 ? String(i + 1) : '')}
-              layers={v === 'cum' ? [{ tone: 'thu', v: cumT }, { tone: 'chi', v: cumC }] : [{ tone: 'thu', v: fl.thu }, { tone: 'chi', v: fl.thu.map(() => 0) }]}
+              layers={v === 'cum' ? [{ tone: 'thu', v: cumT, name: 'Thu trừ chi', own: cumT.map((x, i) => x - cumC[i]) }, ...chiLayers(fl.by, cumOf)] : [{ tone: 'day', v: fl.thu }, ...chiLayers([], cumOf, fl.thu.length)]}
               line={pf.thu.some(x => x) ? (v === 'cum' ? cumP : pf.thu) : null} when={dayName}
               read={(i) => (v === 'cum'
                 ? [['Thu', trieu(cumT[i]), 'thu'], ['Chi', trieu(cumC[i]), 'chi'], ['Thu trừ chi', trieu(cumT[i] - cumC[i])], ...(cumP[i] ? [['Thu tháng ' + pm, trieu(cumP[i]), 'ln']] : [])]
-                : [['Thu', trieu(fl.thu[i]), 'thu'], ...(fl.chi[i] ? [['Chi', trieu(fl.chi[i])]] : []), ...(pf.thu[i] ? [['Thu ngày ' + (i + 1) + '/' + pm, trieu(pf.thu[i]), 'ln']] : [])])} />}
+                : [['Thu', trieu(fl.thu[i]), 'day'], ...(fl.chi[i] ? [['Chi', trieu(fl.chi[i])]] : []), ...(pf.thu[i] ? [['Thu ngày ' + (i + 1) + '/' + pm, trieu(pf.thu[i]), 'ln']] : [])])} />}
           </Fig>
           <Fig c="c4" title={part ? 'Ước cả tháng' : 'Kết quả tháng'} sub={(lastY.empty ? 'Vạch đen là tháng ' + pm : 'Vạch đen là tháng ' + m + '/' + (y - 1)) + (part ? ', phần nhạt là ước' : '')}>
             {() => <Gauge got={st.thu} est={est} mark={lastY.empty ? prev.thu : lastY.thu} big={trieu(est || st.thu)}
@@ -2913,7 +3004,7 @@ function PnlPage() {
                 tip: 'Tháng ' + s.m + '/' + y + (s.empty ? '\nchưa có dữ liệu' : '\nThu ' + moneyD(s.thu) + '\nLợi nhuận ' + moneyD(s.profit)) + (old[i].empty ? '' : '\nNăm trước ' + moneyD(old[i].profit)) }))} /></>;
           const f = v === 'cum' ? cumOf : (a) => a, L = ys.months.slice(0, k), T = f(L.map(s => s.thu)), C = f(L.map(s => s.thu - s.profit));
           const O = old.some(o => !o.empty) ? f(old.map(s => s.thu)) : null;
-          return <Wave h={big ? 340 : 236} n={12} at0={k - 1} ax={(i) => 'T' + (i + 1)} layers={[{ tone: 'thu', v: T }, { tone: 'chi', v: C }]} line={O}
+          return <Wave h={big ? 340 : 236} n={12} at0={k - 1} ax={(i) => 'T' + (i + 1)} layers={[{ tone: 'thu', v: T, name: 'Lợi nhuận', own: T.map((x, i) => x - C[i]) }, ...chiLayers(L.map(s => Object.fromEntries(costGroups(db, s.mk).map(g => [g.g, g.amount]))), f)]} line={O}
             when={(i) => (v === 'cum' ? 'Tới tháng ' : 'Tháng ') + (i + 1)}
             read={(i) => [['Thu', trieu(T[i]), 'thu'], ['Chi và lương', trieu(C[i]), 'chi'], ['Lợi nhuận', trieu(T[i] - C[i])], ...(O && O[i] ? [['Thu năm ' + (y - 1), trieu(O[i]), 'ln']] : [])]} />;
         }}
